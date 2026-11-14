@@ -1,0 +1,30 @@
+'use client'
+
+import { useRouter } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
+import { cardEmail, parseCardHash } from '@/lib/card'
+import { createClient } from '@/lib/supabase/client'
+
+// P1: the QR card opens /k#<code>.<password>. The secret only exists in the browser, never on the server.
+export function CardLogin({ checking, invalid }: { checking: string; invalid: string }) {
+  const router = useRouter()
+  const [failed, setFailed] = useState(false)
+  const started = useRef(false)
+
+  useEffect(() => {
+    if (started.current) return // dev Strict Mode runs effects twice; the hash is gone the second time
+    started.current = true
+    const card = parseCardHash(window.location.hash)
+    history.replaceState(null, '', '/k') // keep the secret out of the address bar and history
+    const login = card
+      ? createClient().auth.signInWithPassword({ email: cardEmail(card.code), password: card.password })
+      : Promise.resolve({ error: true })
+    login.then(({ error }) => (error ? setFailed(true) : router.replace('/home')))
+  }, [router])
+
+  return (
+    <p className={failed ? 'error lead' : 'lead'} role="status">
+      {failed ? invalid : checking}
+    </p>
+  )
+}
