@@ -1,21 +1,27 @@
+import { CircleCheck } from 'lucide-react'
 import { requireRole } from '@/lib/auth'
 import { approve } from './actions'
 
-type Item = { id: number; label: string; detail: string; approved_at: string | null; profiles: { name: string } | null }
+type Item = { id: number; label: string; detail: string; approved_at: string | null; approver: string | null; audio?: string }
 
 function ApprovalList({ title, table, items }: { title: string; table: string; items: Item[] }) {
+  const waiting = items.filter((i) => !i.approved_at).length
   return (
     <section className="stack">
-      <h2>{title}</h2>
-      {items.length === 0 && <p className="muted">None yet.</p>}
+      <div className="row between">
+        <h2>{title}</h2>
+        <span className={`badge ${waiting ? 'gold' : ''}`}>{waiting ? `${waiting} waiting` : 'all approved'}</span>
+      </div>
+      {items.length === 0 && <p className="muted">None yet. Admins add these under Content.</p>}
       {items.map((item) => (
-        <div key={item.id} className="card">
+        <div key={item.id} className="card stack-sm">
           <strong>{item.label}</strong>
-          <span className="notes muted">{item.detail}</span>
+          <p className="notes muted small">{item.detail}</p>
+          {item.audio && <audio controls preload="none" src={item.audio} />}
           {item.approved_at ? (
-            <span className="success">
-              ✓ Approved by {item.profiles?.name ?? 'unknown'} on {new Date(item.approved_at).toLocaleDateString('en-MY')}
-            </span>
+            <p className="success row small">
+              <CircleCheck size={20} aria-hidden /> Approved by {item.approver ?? 'unknown'} on {new Date(item.approved_at).toLocaleDateString('en-MY')}
+            </p>
           ) : (
             <form action={approve}>
               <input type="hidden" name="table" value={table} />
@@ -29,33 +35,36 @@ function ApprovalList({ title, table, items }: { title: string; table: string; i
   )
 }
 
+// T10: nothing reaches participants until a teacher signs it off; the approver and date are recorded.
 export default async function Approve() {
   const { supabase } = await requireRole('teacher', 'admin')
-  const [topics, audio] = await Promise.all([
+  const [topics, audio, exercises] = await Promise.all([
     supabase.from('topics').select('id, title_en, notes_ms, notes_en, approved_at, profiles(name)').order('id'),
     supabase.from('model_audio').select('id, surah, url, reciter, approved_at, profiles(name), topics(title_en)').order('topic_id'),
+    supabase.from('exercises').select('id, body_ms, body_en, approved_at, profiles(name), topics(title_en)').order('topic_id'),
   ])
+  const name = (p: unknown) => (p as { name: string } | null)?.name ?? null
+  const title = (p: unknown) => (p as { title_en: string } | null)?.title_en ?? ''
   return (
     <>
-      <h1>Approve content</h1>
-      <p>Participants only see notes and audio after a teacher approves them.</p>
+      <div className="stack-sm">
+        <h1>Approve content</h1>
+        <p className="muted">Participants only see notes, audio and exercises after a teacher approves them. Editing an item later needs a fresh approval.</p>
+      </div>
       <ApprovalList
         title="Topic notes"
         table="topics"
-        items={((topics.data ?? []) as unknown as (Item & { title_en: string; notes_ms: string; notes_en: string })[]).map((t) => ({
-          ...t,
-          label: `${t.id}. ${t.title_en}`,
-          detail: `BM: ${t.notes_ms}\nEN: ${t.notes_en}`,
-        }))}
+        items={(topics.data ?? []).map((t) => ({ id: t.id, label: `${t.id}. ${t.title_en}`, detail: `BM: ${t.notes_ms}\nEN: ${t.notes_en}`, approved_at: t.approved_at, approver: name(t.profiles) }))}
       />
       <ApprovalList
         title="Model audio"
         table="model_audio"
-        items={((audio.data ?? []) as unknown as (Item & { surah: string; url: string; reciter: string; topics: { title_en: string } })[]).map((a) => ({
-          ...a,
-          label: `${a.surah} (${a.reciter})`,
-          detail: `${a.topics.title_en} · ${a.url}`,
-        }))}
+        items={(audio.data ?? []).map((a) => ({ id: a.id, label: `${a.surah} (${a.reciter})`, detail: `${title(a.topics)} · ${a.url}`, approved_at: a.approved_at, approver: name(a.profiles), audio: a.url }))}
+      />
+      <ApprovalList
+        title="Extra exercises"
+        table="exercises"
+        items={(exercises.data ?? []).map((e) => ({ id: e.id, label: title(e.topics), detail: `BM: ${e.body_ms}\nEN: ${e.body_en}`, approved_at: e.approved_at, approver: name(e.profiles) }))}
       />
     </>
   )

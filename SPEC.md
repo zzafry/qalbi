@@ -142,14 +142,14 @@ DB:     npx supabase db push   # apply migrations in supabase/migrations
 
 ```
 app/
-  (participant)/       → home, learn, listen, submit, passport, feedback
-  teacher/             → dashboard, queue, review, live-log, day1, day2, logbook
-  admin/               → participants, content, reports, privacy
+  (participant)/       → home, today, learn, listen, submit, passport, exercises, feedback
+  teacher/             → dashboard, queue, review, live-log, day1 (attendance), independent, day2, logbook, approve
+  admin/               → participants, content, rubric, reports (+ CSV), privacy, settings
   k/page.tsx           → QR card login (client component)
   login/page.tsx       → staff email + password login
   api/cron/            → keep-alive and retention purge (Vercel Cron)
   manifest.ts          → home-screen manifest
-components/            → BigButton, Recorder, LangSwitch, PrintButton
+components/            → AppBar, TabBar, StaffShell, Recorder, LoginCard, AssessmentFields
 lib/supabase/          → client.ts (browser), server.ts (server components, actions)
 lib/progression.ts     → level-unlock rules (pure functions, unit-tested)
 lib/strings.ts         → ms / en strings

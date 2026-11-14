@@ -51,7 +51,7 @@ C1–C3 content track runs in parallel; not code.
 
 ## Task List (details in `todo.md`)
 
-> **Skeleton (15 Nov 2026):** the whole schema (`supabase/migrations/…_init.sql`) and every screen in the flow exist. Tasks 1, 2, 4, 5, 6, 7, 8, 9, 12 and 14 have working first versions, and the other screens are placeholders. Tick a task only after its acceptance criteria pass against the real Supabase project and on real phones.
+> **Status (16 Nov 2026):** every feature in the SPEC has a working first version (Tasks 1–21), with a mobile-first UI. Task 22 (Playwright E2E) is not written yet. Tick a task only after its acceptance criteria pass against the real Supabase project and on real phones.
 
 ### Phase 0: Foundation (target 22 Nov)
 - [ ] 1 Scaffold, lint, test and deploy to Vercel

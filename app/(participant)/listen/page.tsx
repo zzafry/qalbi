@@ -1,7 +1,7 @@
+import { Music } from 'lucide-react'
 import { requireRole } from '@/lib/auth'
 import { getStrings } from '@/lib/i18n'
 import { isUnlocked, type Level } from '@/lib/progression'
-import { BackHome } from '../BackHome'
 
 type Audio = {
   id: number
@@ -25,19 +25,28 @@ export default async function Listen() {
   const topics = [...new Map(audio.map((a) => [a.topics!.id, a.topics!])).values()]
   return (
     <>
-      <BackHome />
-      <h1>{t.homeListen}</h1>
-      {topics.length === 0 && <p>{t.nothingYet}</p>}
+      <div className="stack-sm">
+        <h1>{t.homeListen}</h1>
+        <p className="muted">{t.listenIntro}</p>
+      </div>
+      {topics.length === 0 && <p className="card">{t.nothingYet}</p>}
       {topics.map((topic) => (
         <section key={topic.id} className="stack">
-          <h2>{topic[`title_${lang}`]}</h2>
+          <h2 className="section-title">{topic[`title_${lang}`]}</h2>
           {audio
             .filter((a) => a.topics!.id === topic.id)
             .map((a) => (
-              <div key={a.id} className="card">
-                <strong>{a.surah}</strong>
-                <span className="muted">{a.reciter}</span>
-                <audio controls preload="none" src={a.url} />
+              <div key={a.id} className="card stack-sm">
+                <div className="list-item" style={{ minHeight: 0 }}>
+                  <span className="icon-circle gold" aria-hidden>
+                    <Music size={24} />
+                  </span>
+                  <span className="grow">
+                    <strong>{a.surah}</strong>
+                    <span className="muted small">{a.reciter}</span>
+                  </span>
+                </div>
+                <audio controls preload="none" src={a.url} aria-label={a.surah} />
               </div>
             ))}
         </section>

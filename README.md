@@ -8,6 +8,16 @@ A private website that supports the QALBI tajweed programme for elderly learners
 
 Stack: Next.js (App Router) + TypeScript, Supabase (database, login, private audio storage, RLS), hosted on Vercel.
 
+## New here? Read in this order
+
+1. **`SPEC.md`**: who uses QALBI, every feature (P1–P10, T1–T10, A1–A5) and the decisions behind them.
+2. **"How the core flow works"** below: the journey from registering a participant to their Passport.
+3. **`supabase/migrations/`**: the database tables and the rules about who can read or change what.
+4. **`app/`**: one folder per screen. `(participant)` is the elderly learners' side, `teacher` and `admin` are the staff side.
+5. **`tasks/plan.md`**: what's done, what's next, and the deadlines.
+
+To run it you need the `.env.local` values from the project owner. They are never committed.
+
 ## Run it locally
 
 ```
@@ -60,7 +70,9 @@ Add 2 test participants (register them in **Admin → Participants**; their emai
 5. **Teacher** reviews it in the **Queue**: scores the rubric, chooses a decision, writes feedback. Ticking "checkpoint decision" with **Proficient** moves the participant up a level.
 6. **Participant** sees the outcome and feedback in **My Passport**.
 
-Screens marked "being built" are placeholders for later tasks in `tasks/todo.md`.
+Also built: Today's target and practice ticks, extra exercises, the feedback form (after graduating), live/paper hearings, Day 1 attendance and baseline, independent-use checklist, Day 2 follow-up, Log Book, rubric editor, reports with CSV, privacy deletes and settings.
+
+**Testing locally:** a QR card points at `localhost`, which a phone can't reach. Use **Copy link** under the card and paste it into a private browser window to log in as that participant.
 
 ## Team rules
 
@@ -73,14 +85,14 @@ Screens marked "being built" are placeholders for later tasks in `tasks/todo.md`
 ## Project layout
 
 ```
-app/(participant)/   home, learn, listen, submit, passport (+ today, exercises, feedback placeholders)
-app/teacher/         dashboard, queue, review/[id], approve (+ live-log, day1, day2, logbook, independent)
-app/admin/           participants, content (+ rubric, reports, privacy)
+app/(participant)/   home, today, learn, listen, submit, passport, exercises, feedback
+app/teacher/         dashboard, queue, review/[id], live-log, day1 (attendance), independent, day2, logbook, approve
+app/admin/           participants, content, rubric, reports (+ csv), privacy, settings
 app/k/               QR card login
 app/login/           staff login
 app/api/cron/        keep-alive for the free Supabase project
-components/          Header, Recorder, LoginCard, ...
-lib/                 auth, card, progression, strings, supabase clients
+components/          AppBar, TabBar, StaffShell, Recorder, LoginCard, AssessmentFields
+lib/                 auth, assess, card, checkpoint, privacy, progression, reports, strings, supabase clients
 supabase/migrations/ SQL schema + RLS policies + seed
 tests/               Vitest
 ```

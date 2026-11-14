@@ -10,7 +10,10 @@ export default async function ParticipantsPage() {
     .order('name')
   return (
     <>
-      <h1 className="no-print">Participants</h1>
+      <div className="stack-sm no-print">
+        <h1>Participants</h1>
+        <p className="muted">Record consent, then print the QR card. Participants scan it once and stay logged in.</p>
+      </div>
       <Participants rows={data ?? []} />
     </>
   )
