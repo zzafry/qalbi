@@ -4,9 +4,15 @@ A private website that supports the QALBI tajweed programme for elderly learners
 
 - What it does and why: [`SPEC.md`](SPEC.md)
 - Build order and tasks: [`tasks/plan.md`](tasks/plan.md), [`tasks/todo.md`](tasks/todo.md)
-- Flow diagram: `qalbi-system-flow.excalidraw` (open at excalidraw.com)
+- Flow diagram: [`qalbi-system-flow.png`](qalbi-system-flow.png), shown below
 
 Stack: Next.js (App Router) + TypeScript, Supabase (database, login, private audio storage, RLS), hosted on Vercel.
+
+## Current system flow
+
+This is the current flow of QALBI: what participants, teachers and admins can do, how a recording moves from submission to a teacher's decision, and how a participant moves up a level.
+
+![QALBI system flow](qalbi-system-flow.png)
 
 ## New here? Read in this order
 

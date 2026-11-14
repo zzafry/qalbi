@@ -1,6 +1,6 @@
 # Implementation Plan: QALBI website
 
-Spec: `../SPEC.md` · Flow: `../qalbi-system-flow.excalidraw` · Task list: `todo.md`
+Spec: `../SPEC.md` · Flow: `../qalbi-system-flow.png` · Task list: `todo.md`
 
 ## Overview
 QALBI is a private website that elderly participants can add to their home screen. Participants learn the 9 tajweed topics, replay model audio, practise, and submit recordings. Teachers assess the recordings, record decisions and give feedback. Admins register participants, manage content and pull the KPI reports.

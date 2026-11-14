@@ -1,7 +1,7 @@
 # Spec: QALBI — Digital Qur'an Companion website
 
 Source of truth for requirements: `references/QALBI .pdf` (section numbers below refer to it).
-Flow diagram: `qalbi-system-flow.excalidraw`.
+Flow diagram: `qalbi-system-flow.png` (the current flow).
 
 ## Decisions (from review on 13 Nov 2026)
 
