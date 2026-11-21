@@ -1,6 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
 import { requireRole } from '@/lib/auth'
 
 // T9: per participant and SBL session, "used QALBI without help?" yes / no / not recorded.
@@ -22,4 +23,5 @@ export async function saveIndependentUse(form: FormData) {
   }
   for (const r of cleared) await supabase.from('independent_use').delete().eq('participant_id', r.participant_id).eq('sbl', r.sbl)
   revalidatePath('/teacher/independent')
+  redirect('/teacher/independent?saved=1')
 }

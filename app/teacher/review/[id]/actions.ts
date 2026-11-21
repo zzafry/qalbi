@@ -16,5 +16,9 @@ export async function reviewSubmission(form: FormData) {
   await saveAssessment(supabase, form, { participantId: sub.participant_id, source: 'submission', topicId: sub.topic_id, submissionId: sub.id })
   // Marked reviewed last, so a failure above leaves it in the queue.
   await supabase.from('submissions').update({ status: 'reviewed' }).eq('id', sub.id)
+  if (form.get('next')) {
+    const { data: next } = await supabase.from('submissions').select('id').eq('status', 'submitted').order('created_at').limit(1).maybeSingle()
+    if (next) redirect(`/teacher/review/${next.id}`)
+  }
   redirect('/teacher/queue')
 }

@@ -1,4 +1,6 @@
 import { Trash2 } from 'lucide-react'
+import { ConfirmButton } from '@/components/ConfirmButton'
+import { SubmitButton } from '@/components/SubmitButton'
 import { requireRole } from '@/lib/auth'
 import { SESSIONS, type Session } from '@/lib/reports'
 import { SESSION_LABEL } from '@/lib/sessions'
@@ -44,7 +46,7 @@ export default async function Logbook() {
           Notes
           <textarea name="notes" rows={3} />
         </label>
-        <button>Add to Log Book</button>
+        <SubmitButton pendingLabel="Saving…">Add to Log Book</SubmitButton>
       </form>
       <div className="stack">
         {entries?.map((e) => {
@@ -58,9 +60,9 @@ export default async function Logbook() {
                 </div>
                 <form action={deleteLogEntry}>
                   <input type="hidden" name="id" value={e.id} />
-                  <button className="secondary pill" aria-label="Delete entry">
+                  <ConfirmButton aria-label="Delete entry" message="Delete this Log Book entry?" confirmLabel="Yes, delete" pendingLabel="Deleting…">
                     <Trash2 size={18} aria-hidden />
-                  </button>
+                  </ConfirmButton>
                 </form>
               </div>
               {e.notes && <p className="notes">{e.notes}</p>}

@@ -2,9 +2,11 @@ import { ChevronLeft } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { AssessmentFields } from '@/components/AssessmentFields'
+import { AudioPlayer } from '@/components/AudioPlayer'
+import { SubmitButton } from '@/components/SubmitButton'
 import { requireRole } from '@/lib/auth'
 import { getChecklists } from '@/lib/checkpoint'
-import type { Level } from '@/lib/progression'
+import { type Level, LEVEL_LABEL } from '@/lib/progression'
 import { reviewSubmission } from './actions'
 
 export default async function Review({ params }: PageProps<'/teacher/review/[id]'>) {
@@ -34,14 +36,14 @@ export default async function Review({ params }: PageProps<'/teacher/review/[id]
         <h1>{participant.name}</h1>
         <div className="row">
           <span className="badge">{topic.title_en}</span>
-          <span className="badge grey">topic: {topic.level}</span>
-          <span className="badge gold">participant: {participant.level}</span>
+          <span className="badge grey">Topic: {LEVEL_LABEL[topic.level]}</span>
+          <span className="badge gold">Participant: {LEVEL_LABEL[participant.level]}</span>
           {sub.status === 'reviewed' && <span className="badge grey">already reviewed</span>}
         </div>
         <p className="muted small">Sent {new Date(sub.created_at).toLocaleString('en-MY')}</p>
       </div>
       <div className="card">
-        {signed?.data ? <audio controls src={signed.data.signedUrl} /> : <p className="error">Audio not available (deleted or missing).</p>}
+        {signed?.data ? <AudioPlayer src={signed.data.signedUrl} label={`${participant.name}: ${topic.title_en}`} t={{ play: 'Play', pause: 'Pause', replay: 'Play from the start' }} /> : <p className="error">Audio not available (deleted or missing).</p>}
       </div>
       <form action={reviewSubmission} className="stack">
         <input type="hidden" name="submission_id" value={sub.id} />
@@ -51,7 +53,14 @@ export default async function Review({ params }: PageProps<'/teacher/review/[id]
           checklist={checklists.get(sub.participant_id)}
           allowCheckpoint={topic.level === participant.level}
         />
-        <button className="big">Save review</button>
+        <div className="grid-2">
+          <SubmitButton className="big" name="next" value="1" pendingLabel="Saving…">
+            Save and next recording
+          </SubmitButton>
+          <SubmitButton className="big secondary" pendingLabel="Saving…">
+            Save and back to list
+          </SubmitButton>
+        </div>
       </form>
     </>
   )

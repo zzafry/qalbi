@@ -1,4 +1,7 @@
 import { Trash2 } from 'lucide-react'
+import { AutoSubmitForm } from '@/components/AutoSubmitForm'
+import { ConfirmButton } from '@/components/ConfirmButton'
+import { SubmitButton } from '@/components/SubmitButton'
 import { requireRole } from '@/lib/auth'
 import { addAudio, addExercise, deleteItem, saveTopic } from './actions'
 
@@ -13,9 +16,9 @@ function DeleteButton({ table, id }: { table: string; id: number }) {
     <form action={deleteItem}>
       <input type="hidden" name="table" value={table} />
       <input type="hidden" name="id" value={id} />
-      <button className="secondary pill" aria-label="Remove">
+      <ConfirmButton aria-label="Remove" message="Remove this item? Participants will no longer see it." confirmLabel="Yes, remove" pendingLabel="Removing…">
         <Trash2 size={18} aria-hidden />
-      </button>
+      </ConfirmButton>
     </form>
   )
 }
@@ -40,7 +43,7 @@ export default async function Content({ searchParams }: PageProps<'/admin/conten
         <h1>Content</h1>
         <p className="muted">Changes stay hidden from participants until a teacher approves them.</p>
       </div>
-      <form className="row">
+      <AutoSubmitForm className="row">
         <label style={{ flex: 1, minWidth: '14rem' }}>
           Topic
           <select name="topic" defaultValue={topic.id}>
@@ -54,7 +57,7 @@ export default async function Content({ searchParams }: PageProps<'/admin/conten
         <button className="secondary" style={{ alignSelf: 'end' }}>
           Open
         </button>
-      </form>
+      </AutoSubmitForm>
 
       <section className="card stack">
         <div className="row between">
@@ -76,7 +79,7 @@ export default async function Content({ searchParams }: PageProps<'/admin/conten
               <textarea name="notes_en" rows={8} defaultValue={topic.notes_en} />
             </label>
           </div>
-          <button>Save notes</button>
+          <SubmitButton pendingLabel="Saving…">Save notes</SubmitButton>
         </form>
       </section>
 
@@ -105,7 +108,9 @@ export default async function Content({ searchParams }: PageProps<'/admin/conten
             Audio link
             <input name="url" type="url" placeholder="https://…mp3" required />
           </label>
-          <button className="secondary">Add audio</button>
+          <SubmitButton className="secondary" pendingLabel="Adding…">
+            Add audio
+          </SubmitButton>
         </form>
       </section>
 
@@ -134,7 +139,9 @@ export default async function Content({ searchParams }: PageProps<'/admin/conten
               <textarea name="body_en" rows={3} required />
             </label>
           </div>
-          <button className="secondary">Add exercise</button>
+          <SubmitButton className="secondary" pendingLabel="Adding…">
+            Add exercise
+          </SubmitButton>
         </form>
       </section>
     </>

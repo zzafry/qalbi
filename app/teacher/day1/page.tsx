@@ -1,5 +1,8 @@
 import { CircleCheck } from 'lucide-react'
 import Link from 'next/link'
+import { AutoSubmitForm } from '@/components/AutoSubmitForm'
+import { CheckAllButton } from '@/components/CheckAllButton'
+import { SubmitButton } from '@/components/SubmitButton'
 import { requireRole } from '@/lib/auth'
 import { SESSIONS, type Session } from '@/lib/reports'
 import { SESSION_LABEL } from '@/lib/sessions'
@@ -8,7 +11,7 @@ import { saveAttendance } from './actions'
 // T6: attendance for every session, with the Day 1 baseline status beside it.
 export default async function Attendance({ searchParams }: PageProps<'/teacher/day1'>) {
   const { supabase } = await requireRole('teacher', 'admin')
-  const q = (await searchParams) as { session?: string; saved?: string }
+  const q = (await searchParams) as { session?: string; saved?: string; attendance?: string }
   const session: Session = (SESSIONS as readonly string[]).includes(q.session ?? '') ? (q.session as Session) : 'day1'
   const [{ data: participants }, { data: attendance }, { data: baselines }] = await Promise.all([
     supabase.from('profiles').select('id, name').eq('role', 'participant').order('name'),
@@ -29,7 +32,12 @@ export default async function Attendance({ searchParams }: PageProps<'/teacher/d
           <CircleCheck aria-hidden /> Baseline saved.
         </p>
       )}
-      <form className="row">
+      {q.attendance && (
+        <p className="card soft success row" role="status">
+          <CircleCheck aria-hidden /> Attendance saved.
+        </p>
+      )}
+      <AutoSubmitForm className="row">
         <label style={{ flex: 1, minWidth: '14rem' }}>
           Session
           <select name="session" defaultValue={session}>
@@ -43,13 +51,16 @@ export default async function Attendance({ searchParams }: PageProps<'/teacher/d
         <button className="secondary" style={{ alignSelf: 'end' }}>
           Show
         </button>
-      </form>
+      </AutoSubmitForm>
 
       <form action={saveAttendance} className="stack">
         <input type="hidden" name="session" value={session} />
-        <p>
-          <strong>{present.size}</strong> of {participants?.length ?? 0} marked present
-        </p>
+        <div className="row between">
+          <p>
+            <strong>{present.size}</strong> of {participants?.length ?? 0} marked present
+          </p>
+          <CheckAllButton prefix="present_">Mark all present</CheckAllButton>
+        </div>
         <div className="table-wrap">
           <table className="stackable">
             <thead>
@@ -87,7 +98,9 @@ export default async function Attendance({ searchParams }: PageProps<'/teacher/d
             </tbody>
           </table>
         </div>
-        <button className="big">Save attendance</button>
+        <SubmitButton className="big" pendingLabel="Saving…">
+          Save attendance
+        </SubmitButton>
       </form>
     </>
   )

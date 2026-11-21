@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { requireRole } from '@/lib/auth'
 import { getChecklists } from '@/lib/checkpoint'
 import { myDaysAgo } from '@/lib/participant'
-import type { Level } from '@/lib/progression'
+import { type Level, LEVEL_LABEL } from '@/lib/progression'
 
 // T1 + T4: what needs attention, and each participant's checkpoint checklist and practice ticks (P5).
 export default async function TeacherDashboard() {
@@ -18,7 +18,7 @@ export default async function TeacherDashboard() {
   const checklists = await getChecklists(supabase, participants)
   const ready = participants.filter((p) => p.level !== 'graduated' && checklists.get(p.id)?.complete)
   const ticks = (id: string) => (practice.data ?? []).filter((r) => r.participant_id === id).length
-  const tick = (ok?: boolean) => <span className={`badge ${ok ? '' : 'grey'}`}>{ok ? '✓ done' : '✗ not yet'}</span>
+  const tick = (ok?: boolean) => <span className={`badge ${ok ? '' : 'grey'}`}>{ok ? '✓ Done' : '✗ Not yet'}</span>
 
   return (
     <>
@@ -73,7 +73,7 @@ export default async function TeacherDashboard() {
                     <td data-label="">
                       <strong>{p.name}</strong>
                     </td>
-                    <td data-label="Level">{p.level}</td>
+                    <td data-label="Level">{LEVEL_LABEL[p.level]}</td>
                     <td data-label="Recording">{p.level === 'graduated' ? '—' : tick(c?.recording)}</td>
                     <td data-label="Live hearing">{p.level === 'graduated' ? '—' : tick(c?.liveHearing)}</td>
                     <td data-label="Practice (7 days)">{ticks(p.id)}×</td>

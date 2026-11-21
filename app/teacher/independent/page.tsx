@@ -1,7 +1,10 @@
+import { CircleCheck } from 'lucide-react'
+import { SubmitButton } from '@/components/SubmitButton'
 import { requireRole } from '@/lib/auth'
 import { saveIndependentUse } from './actions'
 
-export default async function IndependentUse() {
+export default async function IndependentUse({ searchParams }: PageProps<'/teacher/independent'>) {
+  const { saved } = (await searchParams) as { saved?: string }
   const { supabase } = await requireRole('teacher', 'admin')
   const [{ data: participants }, { data: rows }] = await Promise.all([
     supabase.from('profiles').select('id, name').eq('role', 'participant').order('name'),
@@ -17,6 +20,11 @@ export default async function IndependentUse() {
         <h1>Independent-use checklist</h1>
         <p className="muted">For each self-based learning (SBL) session: did the participant use QALBI without help?</p>
       </div>
+      {saved && (
+        <p className="card soft success row" role="status">
+          <CircleCheck aria-hidden /> Checklist saved.
+        </p>
+      )}
       <form action={saveIndependentUse} className="stack">
         <div className="table-wrap">
           <table className="stackable">
@@ -49,7 +57,9 @@ export default async function IndependentUse() {
             </tbody>
           </table>
         </div>
-        <button className="big">Save checklist</button>
+        <SubmitButton className="big" pendingLabel="Saving…">
+          Save checklist
+        </SubmitButton>
       </form>
     </>
   )

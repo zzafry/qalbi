@@ -1,3 +1,4 @@
+import { SubmitButton } from '@/components/SubmitButton'
 import { requireRole } from '@/lib/auth'
 import { addCriterion, saveCriterion } from './actions'
 
@@ -45,13 +46,15 @@ export default async function Rubric() {
         <form key={c.id} action={saveCriterion} className={`card stack ${c.active ? '' : 'soft'}`}>
           <input type="hidden" name="id" value={c.id} />
           <CriterionFields c={c} />
-          <button className="secondary">Save</button>
+          <SubmitButton className="secondary" pendingLabel="Saving…">
+            Save
+          </SubmitButton>
         </form>
       ))}
       <form action={addCriterion} className="card stack">
         <h2>Add a criterion</h2>
         <CriterionFields c={{ position: criteria.length + 1, name_ms: '', name_en: '', max_score: 3, active: true }} />
-        <button>Add criterion</button>
+        <SubmitButton pendingLabel="Adding…">Add criterion</SubmitButton>
       </form>
     </>
   )

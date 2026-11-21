@@ -15,6 +15,9 @@ const NEXT: Record<Level, Level> = {
 
 export const LEVELS: Level[] = ['basic', 'intermediate', 'advanced', 'graduated']
 
+// Display names for staff screens (participants get theirs from lib/strings.ts).
+export const LEVEL_LABEL: Record<Level, string> = { basic: 'Basic', intermediate: 'Intermediate', advanced: 'Advanced', graduated: 'Graduated' }
+
 // A topic is open when its level is at or below the participant's level (SPEC P3).
 export function isUnlocked(topicLevel: Level, participantLevel: Level): boolean {
   return LEVELS.indexOf(topicLevel) <= LEVELS.indexOf(participantLevel)

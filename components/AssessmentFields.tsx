@@ -1,5 +1,5 @@
 import type { Checklist } from '@/lib/checkpoint'
-import type { Level } from '@/lib/progression'
+import { type Level, LEVEL_LABEL } from '@/lib/progression'
 
 type Criterion = { id: number; name_en: string; name_ms: string; max_score: number }
 
@@ -23,17 +23,19 @@ export function AssessmentFields({
         <legend>Rubric</legend>
         <div className="grid-2">
           {criteria.map((c) => (
-            <label key={c.id}>
-              {c.name_en} <span className="hint">{c.name_ms}</span>
-              <select name={`score_${c.id}`} required defaultValue="">
-                <option value="" disabled>
-                  Score 1–{c.max_score}
-                </option>
+            <fieldset key={c.id} className="score-group">
+              <legend>
+                {c.name_en} <span className="hint">{c.name_ms}</span>
+              </legend>
+              <div className="scores" style={{ gridTemplateColumns: `repeat(${c.max_score}, minmax(0, 1fr))` }}>
                 {Array.from({ length: c.max_score }, (_, i) => (
-                  <option key={i + 1}>{i + 1}</option>
+                  <label key={i + 1} className="choice score">
+                    <input type="radio" name={`score_${c.id}`} value={i + 1} required className="visually-hidden" />
+                    {i + 1}
+                  </label>
                 ))}
-              </select>
-            </label>
+              </div>
+            </fieldset>
           ))}
         </div>
         <label className="choice">
@@ -59,7 +61,7 @@ export function AssessmentFields({
 
       {allowCheckpoint && level !== 'graduated' && (
         <fieldset>
-          <legend>Checkpoint: {level}</legend>
+          <legend>Checkpoint: {LEVEL_LABEL[level]}</legend>
           {checklist && (
             <div className="row">
               <span className={`badge ${checklist.recording ? '' : 'grey'}`}>Recording {checklist.recording ? '✓' : '✗'}</span>
@@ -67,7 +69,7 @@ export function AssessmentFields({
             </div>
           )}
           <label className="choice">
-            <input type="checkbox" name="checkpoint" /> This is the {level} checkpoint decision. Proficient unlocks the next level.
+            <input type="checkbox" name="checkpoint" /> This is the {LEVEL_LABEL[level]} checkpoint decision. Proficient unlocks the next level.
           </label>
         </fieldset>
       )}

@@ -1,4 +1,5 @@
 import { CircleCheck } from 'lucide-react'
+import { SubmitButton } from '@/components/SubmitButton'
 import { requireRole } from '@/lib/auth'
 import { approve } from './actions'
 
@@ -26,7 +27,7 @@ function ApprovalList({ title, table, items }: { title: string; table: string; i
             <form action={approve}>
               <input type="hidden" name="table" value={table} />
               <input type="hidden" name="id" value={item.id} />
-              <button>Approve</button>
+              <SubmitButton pendingLabel="Approving…">Approve</SubmitButton>
             </form>
           )}
         </div>

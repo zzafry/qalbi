@@ -1,6 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
 import { requireRole } from '@/lib/auth'
 import { SESSIONS } from '@/lib/reports'
 
@@ -17,4 +18,5 @@ export async function saveAttendance(form: FormData) {
   const { error } = await supabase.from('attendance').upsert(rows)
   if (error) throw new Error(error.message)
   revalidatePath('/teacher/day1')
+  redirect(`/teacher/day1?session=${session}&attendance=saved`)
 }

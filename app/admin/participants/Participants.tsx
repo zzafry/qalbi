@@ -2,6 +2,7 @@
 
 import { UserPlus } from 'lucide-react'
 import { useActionState } from 'react'
+import { ConfirmButton } from '@/components/ConfirmButton'
 import { LoginCard } from '@/components/LoginCard'
 import { type CardResult, registerParticipant, reprintCard } from './actions'
 
@@ -15,7 +16,7 @@ function Result({ result }: { result: CardResult }) {
 
 export function Participants({ rows }: { rows: Row[] }) {
   const [registered, register, registering] = useActionState(registerParticipant, null)
-  const [reprinted, reprint, reprinting] = useActionState(reprintCard, null)
+  const [reprinted, reprint] = useActionState(reprintCard, null)
   const today = new Date().toISOString().slice(0, 10)
 
   return (
@@ -69,16 +70,15 @@ export function Participants({ rows }: { rows: Row[] }) {
                     {r.consent_at ?? '—'} {r.consent_witness && <span className="muted">({r.consent_witness})</span>}
                   </td>
                   <td data-label="Card">
-                    <form
-                      action={reprint}
-                      onSubmit={(e) => {
-                        if (!confirm(`Reprint ${r.name}'s card? Their old card will stop working.`)) e.preventDefault()
-                      }}
-                    >
+                    <form action={reprint}>
                       <input type="hidden" name="id" value={r.id} />
-                      <button className="secondary pill" disabled={reprinting}>
+                      <ConfirmButton
+                        message={`Reprint ${r.name}'s card? Their old card will stop working.`}
+                        confirmLabel="Yes, reprint"
+                        pendingLabel="Making card…"
+                      >
                         Reprint card
-                      </button>
+                      </ConfirmButton>
                     </form>
                   </td>
                 </tr>

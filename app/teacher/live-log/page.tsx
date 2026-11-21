@@ -1,8 +1,10 @@
 import { CircleCheck } from 'lucide-react'
 import { AssessmentFields } from '@/components/AssessmentFields'
+import { AutoSubmitForm } from '@/components/AutoSubmitForm'
+import { SubmitButton } from '@/components/SubmitButton'
 import { requireRole } from '@/lib/auth'
 import { getChecklists } from '@/lib/checkpoint'
-import type { Level } from '@/lib/progression'
+import { type Level, LEVEL_LABEL } from '@/lib/progression'
 import { saveHearing } from './actions'
 
 const SESSION_LABEL: Record<string, string> = { day1: 'Day 1', online1: 'Online 1', online2: 'Online 2', online3: 'Online 3', online4: 'Online 4', day2: 'Day 2' }
@@ -49,7 +51,7 @@ export default async function LiveLog({ searchParams }: PageProps<'/teacher/live
         </p>
       )}
 
-      <form className="card grid-2">
+      <AutoSubmitForm className="card grid-2">
         <label>
           Participant
           <select name="participant" defaultValue={chosen?.id ?? ''} required>
@@ -58,7 +60,7 @@ export default async function LiveLog({ searchParams }: PageProps<'/teacher/live
             </option>
             {participants?.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.name} ({p.level})
+                {p.name} ({LEVEL_LABEL[p.level as Level]})
               </option>
             ))}
           </select>
@@ -86,7 +88,7 @@ export default async function LiveLog({ searchParams }: PageProps<'/teacher/live
         <button className="secondary" style={{ alignSelf: 'end' }}>
           Open form
         </button>
-      </form>
+      </AutoSubmitForm>
 
       {chosen && criteria && (
         <form action={saveHearing} className="stack">
@@ -116,7 +118,9 @@ export default async function LiveLog({ searchParams }: PageProps<'/teacher/live
             allowCheckpoint={source !== 'baseline'}
             decisionRequired={source !== 'baseline'}
           />
-          <button className="big">Save</button>
+          <SubmitButton className="big" pendingLabel="Saving…">
+            Save
+          </SubmitButton>
         </form>
       )}
 

@@ -1,4 +1,6 @@
+import { SubmitButton } from '@/components/SubmitButton'
 import { requireRole } from '@/lib/auth'
+import { type Level, LEVEL_LABEL } from '@/lib/progression'
 import { saveFollowup } from './actions'
 
 export default async function Day2() {
@@ -21,7 +23,7 @@ export default async function Day2() {
               <input type="hidden" name="participant_id" value={p.id} />
               <div className="row between">
                 <h2>{p.name}</h2>
-                <span className="badge grey">{p.level}</span>
+                <span className="badge grey">{LEVEL_LABEL[p.level as Level]}</span>
               </div>
               <label>
                 Improvement areas
@@ -31,7 +33,9 @@ export default async function Day2() {
                 Follow-up date
                 <input type="date" name="follow_up_date" defaultValue={f?.follow_up_date ?? ''} />
               </label>
-              <button className="secondary">{f ? 'Update' : 'Save'}</button>
+              <SubmitButton className="secondary" pendingLabel="Saving…">
+                {f ? 'Update' : 'Save'}
+              </SubmitButton>
             </form>
           )
         })}

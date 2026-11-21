@@ -1,6 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
 import { requireRole } from '@/lib/auth'
 
 export async function saveSettings(form: FormData) {
@@ -10,4 +11,5 @@ export async function saveSettings(form: FormData) {
   const { error } = await supabase.from('settings').upsert(rows)
   if (error) throw new Error(error.message)
   revalidatePath('/admin/settings')
+  redirect('/admin/settings?saved=1')
 }

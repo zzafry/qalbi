@@ -131,6 +131,12 @@ legend { padding: 0 var(--space-2); font-family: var(--font-heading); font-weigh
 .choice input { width: 26px; height: 26px; min-height: 0; margin: 0; accent-color: var(--green-700); flex: none; }
 .choices { display: grid; gap: var(--space-2); }
 @media (min-width: 600px) { .choices.inline { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); } }
+/* Rubric scores: one tap per criterion instead of a dropdown */
+fieldset.score-group { padding: 0; border: 0; background: none; gap: var(--space-2); }
+fieldset.score-group legend { padding: 0; font-family: var(--font-body); font-weight: 600; }
+.scores { display: grid; gap: var(--space-2); }
+.choice.score { justify-content: center; font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; }
+.choice.score:has(input:checked) { color: var(--white); background: var(--green-700); border-color: var(--green-700); }
 
 /* ─── Cards and lists ──────────────────────────────────────────────────── */
 .card {
@@ -272,23 +278,40 @@ td .choice { min-height: 48px; }
 .stat.good strong { color: var(--green-700); }
 .stat.warn strong { color: var(--gold-700); }
 
-/* ─── Staff shell: chips on phones, sidebar on desktop ─────────────────── */
-.staff-nav { display: flex; gap: var(--space-2); overflow-x: auto; padding: var(--space-2) var(--space-4); background: var(--white); border-bottom: 1px solid var(--line); scrollbar-width: thin; }
-.staff-nav a, .staff-nav button { flex: none; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-3); border-radius: 999px; font-size: 0.85rem; font-weight: 600; color: var(--green-900); text-decoration: none; background: var(--green-50); border: 1px solid transparent; }
-.staff-nav a[aria-current='page'] { background: var(--green-700); color: var(--white); }
-.staff-nav button { background: var(--white); border-color: var(--line); color: var(--muted); }
+/* ─── Staff shell: "Menu" panel on phones, sidebar on desktop ──────────── */
+.staff-nav { position: sticky; top: 65px; z-index: 15; padding: var(--space-2) var(--space-4); background: var(--white); border-bottom: 1px solid var(--line); }
+.staff-nav-bar { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.staff-nav-bar button { flex: none; min-height: 48px; padding: 0 var(--space-4); font-size: 0.9rem; }
+.staff-nav-current { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-heading); font-weight: 600; color: var(--green-900); }
+.staff-links { display: none; }
+.staff-nav.open .staff-links { display: flex; flex-direction: column; gap: var(--space-4); max-height: calc(100dvh - 150px); overflow-y: auto; padding: var(--space-3) 0 var(--space-2); }
+.nav-section { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--space-2); }
+.nav-group { grid-column: 1 / -1; font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.staff-links a, .staff-links .signout {
+  display: flex; align-items: center; justify-content: flex-start; gap: var(--space-2); min-height: 52px; padding: 0 var(--space-3);
+  border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; line-height: 1.2; text-align: left; color: var(--green-900); text-decoration: none;
+  background: var(--green-50); border: 1px solid transparent;
+}
+.staff-links a[aria-current='page'] { background: var(--green-700); color: var(--white); }
+.staff-links .signout { width: 100%; background: var(--white); border-color: var(--line); color: var(--muted); }
 .staff-main { width: 100%; max-width: 72rem; margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-7); display: flex; flex-direction: column; gap: var(--space-5); }
-.staff-nav .nav-group { display: none; }
 
 @media (min-width: 1024px) {
   .staff-shell { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: calc(100dvh - 65px); }
-  .staff-nav { flex-direction: column; overflow: visible; padding: var(--space-4) var(--space-3); border-bottom: 0; border-right: 1px solid var(--line); position: sticky; top: 65px; align-self: start; height: calc(100dvh - 65px); }
-  .staff-nav a, .staff-nav button { border-radius: var(--radius-sm); background: none; padding: 0 var(--space-3); }
-  .staff-nav a:hover { background: var(--green-50); }
-  .staff-nav .nav-group { display: block; margin: var(--space-3) var(--space-3) 0; font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-  .staff-nav button { margin-top: auto; border: 0; }
+  .staff-nav { align-self: start; height: calc(100dvh - 65px); overflow-y: auto; padding: var(--space-4) var(--space-3); border-bottom: 0; border-right: 1px solid var(--line); }
+  .staff-nav-bar { display: none; }
+  .staff-links, .staff-nav.open .staff-links { display: flex; flex-direction: column; gap: var(--space-4); min-height: 100%; max-height: none; overflow: visible; padding: 0; }
+  .nav-section { display: flex; flex-direction: column; gap: 2px; }
+  .nav-group { margin: 0 var(--space-3) var(--space-1); }
+  .staff-links a, .staff-links .signout { min-height: 48px; background: none; border: 0; }
+  .staff-links a[aria-current='page'] { background: var(--green-700); }
+  form.nav-section { margin-top: auto; }
   .staff-main { padding: var(--space-6); }
 }
+
+/* In-page confirm for deletes and reprints */
+.confirm-box { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border: 2px solid var(--danger); border-radius: var(--radius-sm); background: var(--danger-100); }
+.confirm-box p { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
 
 /* ─── QR login card ────────────────────────────────────────────────────── */
 .login-card { align-items: center; text-align: center; max-width: 22rem; margin: 0 auto; border: 3px solid var(--green-700); }
@@ -321,7 +344,7 @@ td .choice { min-height: 48px; }
   .mic.recording:hover { background: #912018; }
   .player .play.playing:hover { background: var(--green-900); }
   .tabs button[aria-pressed='true']:hover { background: var(--green-700); color: var(--white); }
-  .staff-nav button:hover { background: var(--green-50); }
+  .staff-links a:not([aria-current='page']):hover, .staff-links .signout:hover { background: var(--green-50); }
 }
 
 /* ─── Motion and print ─────────────────────────────────────────────────── */

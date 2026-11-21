@@ -3,7 +3,8 @@ import { requireRole } from '@/lib/auth'
 import { myDate } from '@/lib/participant'
 import { RETENTION_DATE, retentionPassed } from '@/lib/privacy'
 import { deleteAllRecordings, deleteParticipantRecordings } from './actions'
-import { ConfirmSubmit } from './DeleteButton'
+import { ConfirmButton } from '@/components/ConfirmButton'
+import { SubmitButton } from '@/components/SubmitButton'
 
 export default async function Privacy({ searchParams }: PageProps<'/admin/privacy'>) {
   const { supabase } = await requireRole('admin')
@@ -42,7 +43,9 @@ export default async function Privacy({ searchParams }: PageProps<'/admin/privac
             <label className="choice">
               <input type="checkbox" name="confirm" required /> I understand {total} recordings will be permanently deleted.
             </label>
-            <button className="danger">Delete all {total} recordings</button>
+            <SubmitButton className="danger" pendingLabel="Deleting…">
+              Delete all {total} recordings
+            </SubmitButton>
           </form>
         ) : (
           <p className="muted">This opens on {when}.</p>
@@ -70,7 +73,14 @@ export default async function Privacy({ searchParams }: PageProps<'/admin/privac
                   <td data-label="">
                     <form action={deleteParticipantRecordings}>
                       <input type="hidden" name="participant_id" value={p.id} />
-                      <ConfirmSubmit message={`Permanently delete all of ${p.name}'s recordings?`}>Delete recordings</ConfirmSubmit>
+                      <ConfirmButton
+                        className="danger pill"
+                        message={`Permanently delete all ${count(p.id)} of ${p.name}'s recordings? This cannot be undone.`}
+                        confirmLabel="Yes, delete"
+                        pendingLabel="Deleting…"
+                      >
+                        Delete recordings
+                      </ConfirmButton>
                     </form>
                   </td>
                 </tr>
