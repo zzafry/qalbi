@@ -61,7 +61,7 @@ a { color: var(--green-700); text-underline-offset: 3px; }
 ul { margin: 0; padding-left: 1.2em; }
 strong { font-weight: 700; }
 
-:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--gold-700); outline-offset: 3px; border-radius: 6px; }
 
 /* ─── Layout ───────────────────────────────────────────────────────────── */
 .page { width: 100%; max-width: 40rem; margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-7); display: flex; flex-direction: column; gap: var(--space-5); }
@@ -104,17 +104,14 @@ button, .button {
   cursor: pointer; touch-action: manipulation;
   transition: background-color 180ms var(--ease), transform 120ms var(--ease), box-shadow 180ms var(--ease);
 }
-button:hover, .button:hover { background: var(--green-600); }
-button:active, .button:active { transform: scale(0.98); }
+button:active, .button:active { transform: scale(0.98); filter: brightness(0.94); }
+button[aria-busy='true'] { opacity: 0.8; cursor: progress; }
 button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 .button.secondary, button.secondary { color: var(--green-900); background: var(--white); border-color: var(--line); }
-.button.secondary:hover, button.secondary:hover { background: var(--green-50); border-color: var(--green-700); }
 button.danger, .button.danger { background: var(--danger); border-color: var(--danger); }
-button.danger:hover { background: #912018; }
 button.big, .button.big { min-height: 72px; font-size: 1.2rem; width: 100%; border-radius: var(--radius-lg); }
 button.pill, .button.pill { min-height: 48px; padding: var(--space-1) var(--space-3); font-size: 0.85rem; border-radius: 999px; }
 button.link { min-height: 48px; padding: 0 var(--space-2); background: none; border: none; color: var(--green-700); text-decoration: underline; }
-button.link:hover { background: none; }
 .button svg, button svg { flex: none; }
 
 /* ─── Forms ────────────────────────────────────────────────────────────── */
@@ -142,7 +139,6 @@ legend { padding: 0 var(--space-2); font-family: var(--font-heading); font-weigh
   border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow);
 }
 a.card { transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), transform 120ms var(--ease); }
-a.card:hover { border-color: var(--green-700); box-shadow: var(--shadow-lg); }
 a.card:active { transform: scale(0.99); }
 .card.soft { background: var(--green-50); border-color: var(--green-100); box-shadow: none; }
 .card.gold { background: var(--gold-100); border-color: #f1dea6; box-shadow: none; }
@@ -185,7 +181,6 @@ a.card:active { transform: scale(0.99); }
   background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow);
   transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), transform 120ms var(--ease);
 }
-.tile:hover { border-color: var(--green-700); box-shadow: var(--shadow-lg); }
 .tile:active { transform: scale(0.98); }
 @media (min-width: 420px) { .tile:not(.wide) { flex-direction: column; justify-content: center; text-align: center; min-height: 148px; } }
 .tile.wide { background: var(--gold-100); border-color: #f1dea6; }
@@ -201,7 +196,7 @@ a.card:active { transform: scale(0.99); }
 .tab-bar a {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   min-height: 64px; padding: var(--space-1); border-radius: var(--radius-sm);
-  font-size: 0.75rem; font-weight: 600; color: var(--muted); text-decoration: none;
+  font-size: 0.8rem; font-weight: 600; color: var(--muted); text-decoration: none;
 }
 .tab-bar a[aria-current='page'] { color: var(--green-700); background: var(--green-50); }
 @media (min-width: 768px) { .tab-bar { left: 50%; right: auto; width: min(40rem, 100%); transform: translateX(-50%); border: 1px solid var(--line); border-bottom: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; } .tab-bar a { font-size: 0.85rem; } }
@@ -214,7 +209,6 @@ a.card:active { transform: scale(0.99); }
   border-radius: 50%; font-size: 1rem; box-shadow: 0 0 0 10px var(--green-100), var(--shadow-lg);
 }
 .mic.recording { background: var(--danger); border-color: var(--danger); box-shadow: 0 0 0 10px var(--danger-100); animation: pulse 1.6s var(--ease) infinite; }
-.mic.recording:hover { background: #912018; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 18px var(--danger-100); } }
 .timer { font-family: var(--font-heading); font-size: 1.6rem; font-variant-numeric: tabular-nums; text-align: center; }
 audio { width: 100%; min-height: 54px; }
@@ -303,6 +297,33 @@ td .choice { min-height: 48px; }
 
 .welcome-art { display: grid; place-items: center; width: 120px; height: 120px; margin: 0 auto; border-radius: 36px; background: var(--green-700); color: var(--white); box-shadow: var(--shadow-lg); transform: rotate(-4deg); }
 
+
+/* ─── Audio player (Listen, Recorder playback) ─────────────────────────── */
+.player { display: flex; align-items: center; gap: var(--space-3); }
+.player audio { display: none; }
+.player .play { flex: none; width: 72px; height: 72px; padding: 0; border-radius: 50%; box-shadow: 0 0 0 6px var(--green-100); }
+.player .play.playing { background: var(--green-900); border-color: var(--green-900); }
+.player .replay { flex: none; width: var(--tap); padding: 0; border-radius: 50%; }
+.player-track { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.player-time { font-family: var(--font-heading); font-size: 0.9rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.player input[type='range'] { min-height: 44px; padding: 0; border: 0; background: none; accent-color: var(--green-700); cursor: pointer; }
+.player input[type='range']:focus { outline: none; }
+.player input[type='range']:focus-visible { outline: 3px solid var(--gold-700); outline-offset: 2px; }
+
+/* Hover only where a real pointer hovers; on phones a tapped button would otherwise stay highlighted. */
+@media (hover: hover) {
+  button:not(:disabled):hover, .button:hover { background: var(--green-600); }
+  .button.secondary:hover, button.secondary:hover { background: var(--green-50); border-color: var(--green-700); }
+  button.danger:hover { background: #912018; }
+  button.link:hover { background: none; }
+  a.card:hover { border-color: var(--green-700); box-shadow: var(--shadow-lg); }
+  .tile:hover { border-color: var(--green-700); box-shadow: var(--shadow-lg); }
+  .mic.recording:hover { background: #912018; }
+  .player .play.playing:hover { background: var(--green-900); }
+  .tabs button[aria-pressed='true']:hover { background: var(--green-700); color: var(--white); }
+  .staff-nav button:hover { background: var(--green-50); }
+}
+
 /* ─── Motion and print ─────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -323,4 +344,4 @@ td .choice { min-height: 48px; }
 
 .spin { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.choice:has(input:focus-visible) { outline: 3px solid var(--gold-500); outline-offset: 2px; }
+.choice:has(input:focus-visible) { outline: 3px solid var(--gold-700); outline-offset: 2px; }

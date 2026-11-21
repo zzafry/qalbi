@@ -2,12 +2,13 @@
 
 import { Mic, RotateCcw, Square, Upload } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { AudioPlayer } from '@/components/AudioPlayer'
 import type { Strings } from '@/lib/strings'
 
 const MAX_MS = 3 * 60 * 1000 // SPEC Decision 4: 3-minute cap
 
 type Props = {
-  t: Pick<Strings, 'record' | 'recording' | 'recordAgain' | 'maxLength' | 'micFailed' | 'uploadInstead'>
+  t: Pick<Strings, 'record' | 'recording' | 'recordAgain' | 'maxLength' | 'micFailed' | 'uploadInstead' | 'play' | 'pause' | 'replay'>
   onChange: (audio: Blob | null) => void
 }
 
@@ -77,7 +78,7 @@ export function Recorder({ t, onChange }: Props) {
             }}
           />
         </label>
-        {url && <audio controls src={url} />}
+        {url && <AudioPlayer src={url} label={t.recordAgain} t={t} />}
       </div>
     )
   }
@@ -85,7 +86,7 @@ export function Recorder({ t, onChange }: Props) {
   if (state === 'done' && url) {
     return (
       <div className="card stack">
-        <audio controls src={url} />
+        <AudioPlayer src={url} label={t.record} t={t} />
         <button type="button" className="secondary" onClick={start}>
           <RotateCcw size={22} aria-hidden /> {t.recordAgain}
         </button>

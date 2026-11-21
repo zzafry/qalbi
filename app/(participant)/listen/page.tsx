@@ -1,4 +1,5 @@
 import { Music } from 'lucide-react'
+import { AudioPlayer } from '@/components/AudioPlayer'
 import { requireRole } from '@/lib/auth'
 import { getStrings } from '@/lib/i18n'
 import { isUnlocked, type Level } from '@/lib/progression'
@@ -46,7 +47,7 @@ export default async function Listen() {
                     <span className="muted small">{a.reciter}</span>
                   </span>
                 </div>
-                <audio controls preload="none" src={a.url} aria-label={a.surah} />
+                <AudioPlayer src={a.url} label={a.surah} t={{ play: t.play, pause: t.pause, replay: t.replay }} />
               </div>
             ))}
         </section>

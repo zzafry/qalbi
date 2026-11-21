@@ -56,7 +56,7 @@ const ms = {
   timesToday: 'kali hari ini',
 
   learnIntro: 'Pilih topik untuk membaca nota.',
-  listenIntro: 'Tekan ▶ untuk mendengar. Anda boleh ulang berkali-kali.',
+  listenIntro: 'Tekan butang hijau untuk mendengar. Anda boleh ulang berkali-kali.',
 
   consentTitle: 'Sebelum anda merakam',
   consentWho: 'Hanya guru QALBI boleh mendengar rakaman anda.',
@@ -113,6 +113,13 @@ const ms = {
   feedbackThanks: 'Terima kasih! Maklum balas anda telah diterima.',
   feedbackLocked: 'Borang ini dibuka selepas penilaian akhir.',
   feedbackIncomplete: 'Sila jawab ketiga-tiga soalan.',
+
+  play: 'Main',
+  pause: 'Jeda',
+  replay: 'Ulang dari awal',
+  pleaseWait: 'Sila tunggu…',
+  dayDone: 'sudah berlatih',
+  dayNotDone: 'belum berlatih',
 }
 
 const en: Record<keyof typeof ms, string> = {
@@ -172,7 +179,7 @@ const en: Record<keyof typeof ms, string> = {
   timesToday: 'times today',
 
   learnIntro: 'Choose a topic to read its notes.',
-  listenIntro: 'Tap ▶ to listen. You can replay as often as you like.',
+  listenIntro: 'Tap the green button to listen. You can replay as often as you like.',
 
   consentTitle: 'Before you record',
   consentWho: 'Only QALBI teachers can listen to your recordings.',
@@ -229,6 +236,13 @@ const en: Record<keyof typeof ms, string> = {
   feedbackThanks: 'Thank you! Your feedback has been received.',
   feedbackLocked: 'This form opens after the final assessment.',
   feedbackIncomplete: 'Please answer all three questions.',
+
+  play: 'Play',
+  pause: 'Pause',
+  replay: 'Play from the start',
+  pleaseWait: 'Please wait…',
+  dayDone: 'practised',
+  dayNotDone: 'not practised',
 }
 
 export type Lang = 'ms' | 'en'

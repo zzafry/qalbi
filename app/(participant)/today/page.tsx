@@ -1,4 +1,5 @@
 import { Check, Target } from 'lucide-react'
+import { SubmitButton } from '@/components/SubmitButton'
 import { requireRole } from '@/lib/auth'
 import { getStrings } from '@/lib/i18n'
 import { myDate, myDaysAgo } from '@/lib/participant'
@@ -28,9 +29,9 @@ export default async function Today() {
       </section>
 
       <form action={logPractice}>
-        <button className="big">
+        <SubmitButton className="big" pendingLabel={t.pleaseWait}>
           <Check size={28} aria-hidden /> {todayCount ? t.practiseAgain : t.practised}
-        </button>
+        </SubmitButton>
       </form>
       {todayCount > 0 && (
         <div className="card soft stack-sm" role="status">
@@ -39,7 +40,9 @@ export default async function Today() {
             <strong>{todayCount}</strong> {t.timesToday}
           </p>
           <form action={undoPractice}>
-            <button className="link">{t.undoPractice}</button>
+            <SubmitButton className="link" pendingLabel={t.pleaseWait}>
+              {t.undoPractice}
+            </SubmitButton>
           </form>
         </div>
       )}
@@ -49,8 +52,9 @@ export default async function Today() {
         <ol className="week" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
           {days.map((d) => (
             <li key={d} className={`day ${done.has(d) ? 'done' : ''} ${d === today ? 'today' : ''}`}>
-              <span className="dot">{done.has(d) && <Check size={20} aria-label="✓" />}</span>
+              <span className="dot">{done.has(d) && <Check size={20} aria-hidden />}</span>
               {weekday.format(new Date(`${d}T00:00:00Z`))}
+              <span className="visually-hidden">, {done.has(d) ? t.dayDone : t.dayNotDone}</span>
             </li>
           ))}
         </ol>

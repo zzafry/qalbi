@@ -1,4 +1,5 @@
 import { ShieldCheck } from 'lucide-react'
+import { SubmitButton } from '@/components/SubmitButton'
 import { requireRole } from '@/lib/auth'
 import { getStrings } from '@/lib/i18n'
 import { isUnlocked, type Level } from '@/lib/progression'
@@ -25,7 +26,9 @@ export default async function Submit() {
           </ul>
         </section>
         <form action={agreeToRecording}>
-          <button className="big">{t.consentAgree}</button>
+          <SubmitButton className="big" pendingLabel={t.pleaseWait}>
+            {t.consentAgree}
+          </SubmitButton>
         </form>
       </>
     )
