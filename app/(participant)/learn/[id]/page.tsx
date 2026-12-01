@@ -1,6 +1,7 @@
 import { Headphones } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Notes } from '@/components/Notes'
 import { requireRole } from '@/lib/auth'
 import { getStrings } from '@/lib/i18n'
 import { isUnlocked } from '@/lib/progression'
@@ -20,7 +21,9 @@ export default async function TopicNotes({ params }: PageProps<'/learn/[id]'>) {
         <h1>{topic[`title_${lang}`]}</h1>
         <p className="muted">{topic.surah_range}</p>
       </div>
-      <article className="card notes lead">{topic[`notes_${lang}`]}</article>
+      <article className="card">
+        <Notes value={topic[`notes_${lang}`]} className="lead" />
+      </article>
       <Link href="/listen" className="button secondary no-print">
         <Headphones size={24} aria-hidden /> {t.homeListen}
       </Link>

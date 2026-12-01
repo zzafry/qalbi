@@ -1,9 +1,10 @@
 import { CircleCheck } from 'lucide-react'
+import { Notes } from '@/components/Notes'
 import { SubmitButton } from '@/components/SubmitButton'
 import { requireRole } from '@/lib/auth'
 import { approve } from './actions'
 
-type Item = { id: number; label: string; detail: string; approved_at: string | null; approver: string | null; audio?: string }
+type Item = { id: number; label: string; detail: string; approved_at: string | null; approver: string | null; audio?: string; notes?: { ms: string; en: string } }
 
 function ApprovalList({ title, table, items }: { title: string; table: string; items: Item[] }) {
   const waiting = items.filter((i) => !i.approved_at).length
@@ -13,11 +14,22 @@ function ApprovalList({ title, table, items }: { title: string; table: string; i
         <h2>{title}</h2>
         <span className={`badge ${waiting ? 'gold' : ''}`}>{waiting ? `${waiting} waiting` : 'all approved'}</span>
       </div>
-      {items.length === 0 && <p className="muted">None yet. Admins add these under Content.</p>}
+      {items.length === 0 && <p className="muted">None yet. Add these under Content.</p>}
       {items.map((item) => (
         <div key={item.id} className="card stack-sm">
           <strong>{item.label}</strong>
-          <p className="notes muted small">{item.detail}</p>
+          {item.notes ? (
+            <div className="grid-2">
+              {(['ms', 'en'] as const).map((l) => (
+                <div key={l} className="stack-sm approve-notes">
+                  <span className="badge grey">{l === 'ms' ? 'BM' : 'EN'}</span>
+                  {item.notes![l] ? <Notes value={item.notes![l]} /> : <p className="error small">Empty: learners using {l === 'ms' ? 'BM' : 'EN'} will see nothing.</p>}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="notes muted small">{item.detail}</p>
+          )}
           {item.audio && <audio controls preload="none" src={item.audio} />}
           {item.approved_at ? (
             <p className="success row small">
@@ -55,7 +67,7 @@ export default async function Approve() {
       <ApprovalList
         title="Topic notes"
         table="topics"
-        items={(topics.data ?? []).map((t) => ({ id: t.id, label: `${t.id}. ${t.title_en}`, detail: `BM: ${t.notes_ms}\nEN: ${t.notes_en}`, approved_at: t.approved_at, approver: name(t.profiles) }))}
+        items={(topics.data ?? []).map((t) => ({ id: t.id, label: `${t.id}. ${t.title_en}`, detail: '', notes: { ms: t.notes_ms, en: t.notes_en }, approved_at: t.approved_at, approver: name(t.profiles) }))}
       />
       <ApprovalList
         title="Model audio"
