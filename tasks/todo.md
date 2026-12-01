@@ -312,3 +312,25 @@ Each report has CSV export and A4 print. The KPI calculations are pure functions
 - [ ] **C1 Topic notes:** notes for 9 topics in BM and EN, from the Module 8 text or drafted from tajweed references. The ustaz approves them in QALBI. Basic is needed by 7 Dec, and the rest by 17 Dec.
 - [ ] **C2 Model audio:** Alafasy audio links for every surah in §5.1, approved by the ustaz. Basic is needed by 7 Dec.
 - [ ] **C3 Exercises and consent:** extra exercises per topic, plus the consent text, checked against any IIUM consent form.
+
+---
+
+## Audio plan (decided 1 Dec 2026; how audio gets added is still open)
+Reciter: Mishary Alafasy, linked from Quran.com / EveryAyah, not copied (SPEC Decision 5). Learners get three kinds of model audio:
+- [ ] **A1 Full surah recitations** on Listen: one track per surah in each topic's range. Fills C2.
+- [ ] **A2 Short clips per tajweed rule:** a few seconds each (e.g. Izhar: مَنْ ءَامَنَ), grouped under the rule on Listen. Use per-ayah Alafasy audio (EveryAyah) where an ayah shows the rule.
+- [ ] **A3 Play buttons inside notes:** a small ▶ beside an Arabic example in the topic notes, added from the notes editor and playing the linked ayah.
+- [ ] **A4 Decide how audio is added:** pre-filled links generated for every surah, an upload button with a content storage bucket, or both. Decide before building A1–A3.
+
+---
+
+## Suggestions (not decided yet)
+Content approval:
+- [ ] **S1 "Waiting for approval" count on the teacher dashboard:** notes, audio and exercises waiting, tapping through to Approve content, so new content isn't missed. (Recommended first.)
+- [ ] **S2 Approve button on the Content page:** only with a rule that you can't approve content you edited yourself (needs a "last edited by" column), so the second check stays real.
+- [ ] **S3 Keep the last approved version visible while an edit waits:** draft vs published copy of each topic, so fixing a typo never hides a topic from learners.
+
+Saving notes:
+- [ ] **S4 "Unsaved changes" / "Saved ✓" label** beside Save notes.
+- [ ] **S5 Warn before leaving** the Content page (switching topic or closing the tab) with unsaved notes.
+- [ ] **S6 Ctrl+S saves notes.** No autosave: every saved change resets approval, so saving stays deliberate.
