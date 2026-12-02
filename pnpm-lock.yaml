@@ -188,6 +188,9 @@ importers:
       '@fontsource/amiri-quran':
         specifier: ^5.3.0
         version: 5.3.0
+      '@tiptap/core':
+        specifier: 3.35.1
+        version: 3.35.1(@tiptap/pm@3.35.1)
       '@tiptap/extension-highlight':
         specifier: ^3.35.1
         version: 3.35.1(@tiptap/core@3.35.1(@tiptap/pm@3.35.1))
