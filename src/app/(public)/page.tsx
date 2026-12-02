@@ -1,21 +1,39 @@
-import { BookOpenText } from 'lucide-react'
+import { BookOpenText, Headphones } from 'lucide-react'
+import Link from 'next/link'
 import { AppBar } from '@/components/public/app-bar'
 import { getStrings } from '@/lib/i18n'
 
-export default async function Welcome() {
+// SPEC U1: big Learn and Listen buttons, readable from the back of the room on a projector.
+export default async function Home() {
   const { t } = await getStrings()
   return (
     <>
       <AppBar />
-      <main className="page center">
-        <div className="welcome-art" aria-hidden>
-          <BookOpenText size={64} />
-        </div>
-        <div className="stack-sm">
+      <main className="page stack">
+        <div className="hero stack-sm">
           <h1>{t.appName}</h1>
-          <p className="lead muted">{t.tagline}</p>
+          <p className="lead">{t.tagline}</p>
         </div>
-        <p className="lead">{t.updating}</p>
+        <div className="tiles">
+          <Link className="tile level-basic" href="/learn">
+            <span className="icon-circle" aria-hidden>
+              <BookOpenText size={30} />
+            </span>
+            <span className="stack-sm">
+              {t.learn}
+              <span className="muted small">{t.learnHint}</span>
+            </span>
+          </Link>
+          <Link className="tile level-intermediate" href="/listen">
+            <span className="icon-circle" aria-hidden>
+              <Headphones size={30} />
+            </span>
+            <span className="stack-sm">
+              {t.listen}
+              <span className="muted small">{t.listenHint}</span>
+            </span>
+          </Link>
+        </div>
       </main>
     </>
   )
