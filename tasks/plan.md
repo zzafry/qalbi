@@ -65,7 +65,7 @@ Between 1.4 and 1.3 the live site has no login. Nobody uses it before 12 Dec, so
   Keep the old Supabase variables until task 1.4 is live, then delete them.
 - [x] 0.8 Not needed: PR #1 was merged and production deployed.
 - [ ] 0.9 Commit the new docs (`docs/new-spec` PR), and both set up locally with `CONTRIBUTING.md`.
-- [ ] 0.10 Close the 2 Dependabot PRs as "Superseded by the stack switch (Step 1)" unless one upgrades `next`.
+- [ ] 0.10 Merge Dependabot PRs #2 (cross-spawn) and #3 (minimatch, typescript-eslint). Both only change `package-lock.json`, their Vercel builds pass, and they clear the 3 open alerts. Task 1.1 replaces the lockfile anyway.
 
 ## Step 1: New stack skeleton (3–5 Dec)
 
