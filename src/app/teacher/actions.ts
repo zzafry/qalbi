@@ -6,9 +6,9 @@ import type { ActionResult } from '@/lib/action-result'
 import { scoreCriteria } from '@/lib/assessment'
 import { getStrings } from '@/lib/i18n'
 import { idSchema } from '@/lib/validation/children'
-import { assessmentKindSchema, noteSchema } from '@/lib/validation/records'
+import { activitySchema, assessmentKindSchema, checkboxSchema, noteSchema } from '@/lib/validation/records'
 import { requireTeacher } from '@/server/auth-guard'
-import { listActiveCriteria, saveAssessment, setAttendance } from '@/server/data/facilitation'
+import { listActiveCriteria, saveActivity, saveAssessment, setAttendance } from '@/server/data/facilitation'
 
 const booleanSchema = z.enum(['true', 'false']).transform((v) => v === 'true')
 
@@ -40,4 +40,14 @@ export async function recordAssessment(_: unknown, form: FormData): Promise<Acti
   const scores = scoreCriteria(await listActiveCriteria(), (id) => form.get(`score_${id}`))
   if (!scores) return fail('scoreEveryCriterion')
   return result(await saveAssessment(childId.data, kind.data, scores, note.data))
+}
+
+export async function recordActivity(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireTeacher()
+  const childId = idSchema.safeParse(form.get('childId'))
+  const activity = activitySchema.safeParse(form.get('activity'))
+  const completed = checkboxSchema.safeParse(form.get('completed'))
+  const note = noteSchema.safeParse(form.get('note') ?? '')
+  if (!childId.success || !activity.success || !completed.success || !note.success) return fail()
+  return result(await saveActivity(childId.data, activity.data, completed.data, note.data))
 }

@@ -96,6 +96,15 @@ const ms = {
   maxScore: 'Skor maksimum',
   position: 'Susunan',
   active: 'Aktif',
+  activities: 'Aktiviti',
+  activityQalbiIntro: 'Pengenalan QALBI',
+  activityHearing: 'Dengar: Listener and Reciter',
+  activitySight: 'Lihat: Tajweed GO – Blind Mouse',
+  activityTouch: 'Sentuh: Mystery Makhraj',
+  activitySmell: 'Hidu: Scent to Sifat',
+  activityRecitation: 'Bacaan berkumpulan dan imbas kembali',
+  completed: 'Selesai',
+  observation: 'Pemerhatian (pilihan)',
 }
 
 const en: Record<keyof typeof ms, string> = {
@@ -195,6 +204,15 @@ const en: Record<keyof typeof ms, string> = {
   maxScore: 'Highest score',
   position: 'Order',
   active: 'Active',
+  activities: 'Activities',
+  activityQalbiIntro: 'QALBI introduction',
+  activityHearing: 'Hearing: Listener and Reciter',
+  activitySight: 'Sight: Tajweed GO – Blind Mouse',
+  activityTouch: 'Touch: Mystery Makhraj',
+  activitySmell: 'Smell: Scent to Sifat',
+  activityRecitation: 'Group recitation and recap',
+  completed: 'Completed',
+  observation: 'Observation (optional)',
 }
 
 export type Lang = 'ms' | 'en'

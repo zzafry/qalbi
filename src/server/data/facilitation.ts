@@ -1,7 +1,7 @@
 import 'server-only'
 import type { Prisma } from '@/generated/prisma/client'
 import type { ScoredCriterion } from '@/lib/assessment'
-import type { ChildProgress } from '@/lib/progress'
+import type { Activity, ChildProgress } from '@/lib/progress'
 import { requireTeacher } from '@/server/auth-guard'
 import { db } from '@/server/db'
 import { isConflict } from './prisma-errors'
@@ -11,7 +11,7 @@ import { isConflict } from './prisma-errors'
 const progressSelect = {
   attendance: { select: { present: true } },
   assessments: { select: { kind: true } },
-  activities: { where: { completed: true }, select: { activity: true } },
+  activities: { select: { activity: true, completed: true, note: true } },
   decisions: { select: { level: true } },
   feedback: { select: { childId: true } },
 } satisfies Prisma.ChildSelect
@@ -20,7 +20,7 @@ function toProgress(child: Prisma.ChildGetPayload<{ select: typeof progressSelec
   return {
     present: child.attendance?.present ?? null,
     assessments: child.assessments.map((a) => a.kind),
-    completedActivities: child.activities.map((a) => a.activity),
+    completedActivities: child.activities.filter((a) => a.completed).map((a) => a.activity),
     decisionLevels: child.decisions.map((d) => d.level),
     hasFeedback: child.feedback !== null,
   }
@@ -83,6 +83,7 @@ export async function getChild(id: number) {
     groupId: child.groupId,
     group: child.group,
     assessments: child.assessments,
+    activities: child.activities,
     progress: toProgress(child),
   }
 }
@@ -124,6 +125,16 @@ export function saveAssessment(childId: number, kind: 'pre' | 'post', scores: Sc
       where: { childId_kind: { childId, kind } },
       create: { childId, kind, scores, note, teacherId },
       update: { scores, note, teacherId },
+    }),
+  )
+}
+
+export function saveActivity(childId: number, activity: Activity, completed: boolean, note: string | null) {
+  return save((teacherId) =>
+    db.activityRecord.upsert({
+      where: { childId_activity: { childId, activity } },
+      create: { childId, activity, completed, note, teacherId },
+      update: { completed, note, teacherId },
     }),
   )
 }

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { ActivityForms } from '@/components/staff/activity-forms'
 import { AssessmentForm } from '@/components/staff/assessment-form'
 import { AttendanceForm } from '@/components/staff/attendance-form'
 import { StaffNav } from '@/components/staff/staff-nav'
@@ -35,6 +36,7 @@ export default async function ChildPage({ params }: PageProps<'/teacher/child/[i
       </section>
 
       <AssessmentForm childId={child.id} kind="pre" criteria={criteria} saved={assessment('pre')} lang={lang} t={t} />
+      <ActivityForms childId={child.id} saved={child.activities} t={t} />
       {/* SECTIONS */}
       <AssessmentForm childId={child.id} kind="post" criteria={criteria} saved={assessment('post')} lang={lang} t={t} />
     </main>

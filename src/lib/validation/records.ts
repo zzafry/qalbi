@@ -7,6 +7,8 @@ export const noteSchema = z
   .max(500)
   .transform((v) => v || null)
 
+export const activitySchema = z.enum(['qalbi_intro', 'hearing', 'sight', 'touch', 'smell', 'group_recitation'])
+
 export const assessmentKindSchema = z.enum(['pre', 'post'])
 
 // An unticked checkbox sends nothing, a ticked one sends 'on'.
