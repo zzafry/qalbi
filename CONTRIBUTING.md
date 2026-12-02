@@ -1,6 +1,6 @@
 # Developing QALBI
 
-QALBI has two maintainers with equal say: **@zzafry** (Zafri) and **@mitbol22** (Adib). This guide is how both of us work, and how anyone joining later gets set up without asking for access. Read `SPEC.md` (what we build), `CLAUDE.md` (the rules) and `tasks/plan.md` (who does what, and when) first.
+QALBI has two maintainers with equal say: **@zzafry** (Zafri) and **@mitbol22** (Adib). This guide is how both of us work, and how anyone joining later gets set up without asking for access. Read `SPEC.md` (what we build), `CLAUDE.md` (the rules) and `tasks/plan.md` (the task list, the order, and how to claim or take over a task) first.
 
 ## Access
 
@@ -33,7 +33,7 @@ The Vercel project sits on Zafri's Hobby account, which can't add members, so Ve
    pnpm dev          # http://localhost:3000
    ```
 
-> Until task 1.2 in `tasks/plan.md` is merged, `main` still runs on Supabase and npm. Work on Step 2 tasks on top of the stack branch, or ask which branch to start from.
+> Until tasks 1.1 and 1.2 in `tasks/plan.md` are merged, `main` still runs on Supabase and npm, so the setup above only works after that. Check the "Order and dependencies" table before picking a task.
 
 ## Every change
 
@@ -47,7 +47,7 @@ git push -u origin feat/<short-name>
 gh pr create --fill                      # or open the PR on GitHub
 ```
 
-- One task from `tasks/plan.md` per PR, ideally under about 400 changed lines. Put the task number in the title.
+- One task from `tasks/plan.md` per PR, ideally under about 400 changed lines. Put the task number in the title, open it as a draft as soon as you start, and keep the Done / Next / Blocked note current so the other can take over (see "How we work" in the plan).
 - Schema change? Run `pnpm db:migrate --name <change>` and commit the migration in the same PR. The Vercel build applies it to the `preview` database, and to `production` after merge.
 - New dependency or version bump? Say so in the PR description and wait for the other maintainer's OK.
 - Check your preview link on a phone (360px) and, for Learn/Listen, on a big screen.

@@ -2,63 +2,89 @@
 
 Spec: `../SPEC.md` · Rules: `../CLAUDE.md` · Contributing: `../CONTRIBUTING.md`
 
-> `todo.md` describes the old elderly-learner build. It will be deleted once PR #1 is merged. This file replaces it.
-
 **Event:** Saturday 12 Dec 2026. **Code freeze:** Thursday 10 Dec, 23:59. After the freeze, only fixes found in the rehearsal go in.
 
-**Developers (equal say on every decision):** **Z** = Zafri (@zzafry) and **A** = Adib (@mitbol22). Either can review, approve and merge, and either can approve a new dependency or a stack change. The only difference is account ownership: the GitHub repo, the Vercel project and the Neon project sit under Zafri's accounts, so a few settings clicks (marked **Z**) need him until access is shared (0.2).
+**Developers:** Zafri (@zzafry) and Adib (@mitbol22), both Admins with equal say. **C** = committee (non-code: content, consent, children list).
 
-**C** = committee (non-code: content, consent, children list).
+## How we work: one shared list, no owners
+
+Nobody owns a task. Whoever is free takes the next open task whose dependencies are merged, and whoever is around finishes a task the other had to leave. The goal is every task done by 10 Dec, not who did which.
+
+1. **Claim by opening a draft PR right away.** Branch from `main`, make a first commit, push, and run `gh pr create --draft`. Put the task number in the title (`1.2 Database: Prisma schema and seed`) and tick the task here as `[/]` in that PR. A draft PR is the "someone is on this" signal.
+2. **Push at least at the end of every working session,** even if it's broken. Unpushed work can't be picked up.
+3. **Keep a handover note at the top of the PR description:**
+   ```
+   Done:     schema for children, groups, topics
+   Next:     seed.ts, then pnpm db:deploy in the Vercel build
+   Blocked:  nothing
+   ```
+4. **To take over:** say so in the chat or a PR comment, then `gh pr checkout <number>`, keep the same branch, and carry on from "Next". Only one person pushes to a branch at a time. Before you start, run `git pull`.
+5. **Finished:** mark the PR ready, wait for `check` to pass, and squash-merge. Either of you can merge any PR. Ask the other for a review on auth, passports or schema changes.
+6. **Two tasks at once** is fine when the table below says they can run in parallel. Otherwise finish and merge the earlier one first.
+
+**The only account-bound job:** Vercel Hobby can't add members, so Vercel env var changes go through Zafri. Everything else (GitHub settings, Neon, code) either of you can do.
+
+## Order and dependencies
+
+| Task | Needs merged first | Can run in parallel with |
+|---|---|---|
+| 1.1 Tooling | — | nothing, merge it fast |
+| 1.2 Database | 1.1 | 1.4 |
+| 1.4 Remove Supabase | 1.1 | 1.2 |
+| 1.3 Staff login | 1.2 | 2.3, 2.4 |
+| 2.1 Learn and Listen | 1.2 | 2.3, 2.4, Step 3 |
+| 2.2 Content and Approve | 1.3 | Step 3 |
+| 2.3 Theme, 2.4 Blind Mouse page | 1.1 | anything |
+| 3.1–3.6 Facilitator flow | 1.3 (3.2–3.6 also need 3.1) | Step 2 |
+| 4.1 Passport | 3.1 | 4.2, 4.3 |
+| 4.2 Reports, 4.3 Privacy | 3.5 (4.2), 3.1 (4.3) | 4.1 |
+
+Between 1.4 and 1.3 the live site has no login. Nobody uses it before 12 Dec, so that's fine.
 
 ---
 
-## Step 0: Before any code (2–3 Dec)
+## Step 0: Before any code (2–3 Dec) ✅
 
-- [x] 0.1 **(Z) Review and merge PR #1.** Its editor, Arabic font and ayah pickers are reused in the rebuild (see "PR #1" below).
-- [ ] 0.2 **(Z) Share ownership with Adib:**
-  - GitHub → Settings → Collaborators → change @mitbol22's role from Write to **Admin**, so he can manage rulesets, secrets and settings too.
-  - Neon → project `qalbi` → Settings → Collaborators (once 0.6 exists) → invite Adib's email, so either of you can manage the database.
-  - Vercel Hobby can't add team members. Zafri keeps the Vercel project, and Adib never needs it: with a public repo his pushes deploy on their own. Changes to Vercel env vars go through Zafri.
-- [x] 0.3 **(Z) Make the repo public:** GitHub → Settings → General → Danger Zone → Change visibility → Public. `references/` and `.env*` are gitignored and git history has no secrets (checked 2 Dec).
-- [x] 0.4 **(Z or A) Protect `main`:** Settings → Rules → Rulesets → New branch ruleset, target `main`:
-  - Require a pull request before merging (required approvals: **0**, so either developer can merge their own PR once CI is green; ask the other for a review on auth, passports or schema).
-  - Require status checks to pass: `check`. **Add this only after task 1.1 has merged and CI has run once.** A required check that never runs blocks every merge.
-  - Block force pushes and deletions.
-- [/] 0.5 **(Z or A) Turn on free security:** Settings → Advanced Security → Dependabot alerts, Dependabot security updates, Secret scanning with push protection, CodeQL (default setup).
-- [/] 0.6 **(Z) Create the Neon project:** neon.tech → sign up (free, no card) → project `qalbi`, region **AWS Asia Pacific (Singapore)**, Postgres 17. Rename the default branch to `production`, then create a branch `preview`.
-- [/] 0.7 **(Z) Vercel env vars** (Project → Settings → Environment Variables):
+- [x] 0.1 Review and merge PR #1.
+- [x] 0.2 Make Adib an Admin on GitHub and a collaborator on Neon.
+- [x] 0.3 Make the repo public. `references/` and `.env*` are gitignored and git history has no secrets (checked 2 Dec).
+- [x] 0.4 Protect `main` with the `protect-main` ruleset: PR required (0 approvals), no force pushes or deletions.
+  - **After 1.1 merges and CI has run once:** edit the ruleset → Require status checks → add `check`. A required check that never runs blocks every merge.
+- [x] 0.5 Dependabot alerts and security updates, secret scanning and push protection on. CodeQL is off, and gets turned back on (Default setup) after Step 1.
+- [x] 0.6 Neon project `qalbi` (Singapore) with branches `production` and `preview`.
+- [x] 0.7 Vercel env vars:
 
   | Variable | Production | Preview |
   |---|---|---|
   | `DATABASE_URL` | Neon `production` pooled URL | Neon `preview` pooled URL |
   | `DATABASE_URL_UNPOOLED` | Neon `production` direct URL | Neon `preview` direct URL |
   | `BETTER_AUTH_SECRET` | `openssl rand -base64 32` | a different value |
-  | `BETTER_AUTH_URL` | `https://qalbi-eight.vercel.app` | leave unset; task 1.3 builds it from Vercel's `VERCEL_URL` |
-  | `NEXT_PUBLIC_SITE_URL` | `https://qalbi-eight.vercel.app` | leave unset; the code falls back to Vercel's `NEXT_PUBLIC_VERCEL_URL`, because a preview's passports live in the `preview` database and their QRs must open the preview |
+  | `BETTER_AUTH_URL` | `https://qalbi-eight.vercel.app` | unset; task 1.3 builds it from Vercel's `VERCEL_URL` |
+  | `NEXT_PUBLIC_SITE_URL` | `https://qalbi-eight.vercel.app` | unset; the code falls back to `NEXT_PUBLIC_VERCEL_URL`, because a preview's passports live in the `preview` database |
 
-  Keep the old Supabase variables (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `CRON_SECRET`) until task 1.4 is live, then delete them.
+  Keep the old Supabase variables until task 1.4 is live, then delete them.
+- [x] 0.8 Not needed: PR #1 was merged and production deployed.
+- [ ] 0.9 Commit the new docs (`docs/new-spec` PR), and both set up locally with `CONTRIBUTING.md`.
+- [ ] 0.10 Merge Dependabot PRs #2 (cross-spawn) and #3 (minimatch, typescript-eslint). Both only change `package-lock.json`, their Vercel builds pass, and they clear the 3 open alerts. Task 1.1 replaces the lockfile anyway.
 
-- [x] 0.8 ~~**(A) Re-run the failed preview on PR #1**~~ Not needed: PR #1 was merged on 2 Dec and production deployed.
-- [/] 0.9 **(Z and A) Agree the split** below, and both set up locally with `CONTRIBUTING.md`.
+## Step 1: New stack skeleton (3–5 Dec)
 
-## Step 1: New stack skeleton (Z and A, 3–5 Dec)
+Everything else depends on this. One PR per task.
 
-Everything else depends on this. One PR per task. Z does 1.1 → 1.2 while A does 1.4, then 1.3 once 1.2's schema is merged.
-
-- [ ] 1.1 **(Z) Tooling:** move to pnpm, `src/` layout, TypeScript 6, Prettier, Tailwind 4, `pnpm check`, `.nvmrc`, and a GitHub Actions `check` workflow (format, lint, typecheck, test, build). Delete `vercel.json` (the keep-alive cron isn't needed on Neon).
-- [ ] 1.2 **(Z) Database:** Prisma 7 + `prisma.config.ts`, the full schema from SPEC "Data model", the first migration, and a seed (proposal topics, draft checklist, first admin from env). The Vercel build runs `pnpm db:deploy`.
-- [ ] 1.3 **(A) Staff login:** Better Auth (email + password, sign-up disabled), `/login`, `requireTeacher` / `requireAdmin`, and access tests.
-- [ ] 1.4 **(A) Remove Supabase:** delete `lib/supabase`, `proxy.ts`, `supabase/`, and the participant, recording, queue, today, independent and Day 2 code. Keep `strings.ts`, the PR #1 components and `lib/quran.ts`.
+- [ ] 1.1 **Tooling:** move to pnpm, `src/` layout, TypeScript 6, Prettier, Tailwind 4, `pnpm check`, `.nvmrc`, and a GitHub Actions `check` workflow (format, lint, typecheck, test, build). Delete `vercel.json` (the keep-alive cron isn't needed on Neon).
+- [ ] 1.2 **Database:** Prisma 7 + `prisma.config.ts`, the full schema from SPEC "Data model", the first migration, and a seed (proposal topics, draft checklist, first admin from env). The Vercel build runs `pnpm db:deploy`.
+- [ ] 1.3 **Staff login:** Better Auth (email + password, sign-up disabled), `/login`, `requireTeacher` / `requireAdmin`, and access tests.
+- [ ] 1.4 **Remove Supabase:** delete `lib/supabase`, `proxy.ts`, `supabase/`, and the participant, recording, queue, today, independent and Day 2 code. Keep `strings.ts`, the PR #1 components and `lib/quran.ts`.
   - **Acceptance:** `pnpm check` and `pnpm build` pass, a seeded admin can log in on the preview link, and a logged-out request to every teacher/admin Server Action is rejected.
 
-## Step 2: Public pages and content (A, 5–8 Dec)
+## Step 2: Public pages and content (5–8 Dec)
 
 - [ ] 2.1 **Learn and Listen, public:** levels → topics, no lock, projector-friendly type, Amiri Quran, ▶ ayah buttons. Cached with `"use cache"` + `cacheTag`.
 - [ ] 2.2 **Content editor and Approve** ported to Prisma: rich notes (PR #1), surah/ayah audio picker, approval resets on edit, can't approve your own edit.
 - [ ] 2.3 **Child-friendly theme:** Tailwind tokens, colours, big buttons, BM/EN switch.
 - [ ] 2.4 **Blind Mouse page** `/play/blind-mouse`: title, the activity's level, and "coming soon". No game logic yet (SPEC Decision 7).
 
-## Step 3: The day's facilitator flow (Z, 5–9 Dec)
+## Step 3: The day's facilitator flow (5–9 Dec)
 
 - [ ] 3.1 **Children and groups (admin):** register with guardian consent, assign group, assign facilitators to groups.
 - [ ] 3.2 **My group (teacher):** one row per child with status chips; attendance in one tap.
@@ -68,16 +94,16 @@ Everything else depends on this. One PR per task. Z does 1.1 → 1.2 while A doe
 - [ ] 3.6 **Log Book** for the 3 teaching sessions.
   - **Acceptance:** on a phone, a facilitator records one child's whole day in under 2 minutes in total.
 
-## Step 4: Passports and reports (A for 4.1, Z for 4.2–4.3; 8–10 Dec)
+## Step 4: Passports and reports (8–10 Dec)
 
 - [ ] 4.1 **Passport:** print view (A5, one per page, "print all") with the QR code, plus the public `/p/[token]` page (noindex, no-referrer), and reprint that rotates the token.
 - [ ] 4.2 **Reports + CSV:** every number in SPEC "Success Criteria", with unit tests on a fixture.
 - [ ] 4.3 **Privacy:** delete one child; bulk delete on the retention date.
 
-## Step 5: Rehearsal and the day (everyone, 10–12 Dec)
+## Step 5: Rehearsal and the day (both, 10–12 Dec)
 
 - [ ] 5.1 **Thu 10 Dec, rehearsal:** projector laptop and venue speakers, 2 facilitators (Android and iPhone) record a fake child end to end, print 1 passport and scan its QR on another phone. Fix what breaks. **Freeze at 23:59.**
-- [ ] 5.2 **Fri 11 Dec (C + Z + A):** delete rehearsal data. Load the real children, groups and staff accounts. Approve the final content. Print a staff login sheet (handed out privately) and paper backup checklists (Risk §5.6).
+- [ ] 5.2 **Fri 11 Dec (committee + both of you):** delete rehearsal data. Load the real children, groups and staff accounts. Approve the final content. Print a staff login sheet (handed out privately) and paper backup checklists (Risk §5.6).
 - [ ] 5.3 **Sat 12 Dec:** one person on standby for QALBI issues. Print all passports after the post-assessment (about 5:45 pm). Bring a backup laptop and printer.
 - [ ] 5.4 **After the day:** export reports and CSV for CCAP, post-mortem, and change all staff passwords or delete staff accounts that aren't needed.
 
@@ -88,7 +114,7 @@ Everything else depends on this. One PR per task. Z does 1.1 → 1.2 while A doe
 - [ ] Retention delete on the agreed date (Open Question 4).
 - [ ] Monthly: merge Dependabot PRs and check the free-tier usage on Neon and Vercel.
 
-## Committee to-do (C, non-code; Z and A follow up)
+## Committee to-do (C, non-code; either of you follows up)
 
 - [ ] Answer SPEC Open Questions 1–9, especially groups (6) and approver (7) by **8 Dec**.
 - [ ] Guardian consent form wording that mentions QALBI and the passport QR. Collect forms before the day.
@@ -97,10 +123,6 @@ Everything else depends on this. One PR per task. Z does 1.1 → 1.2 while A doe
 - [ ] Topic notes and ayah examples (module "Contoh") approved by the ustaz.
 - [ ] Blind Mouse game rules from the games team.
 - [ ] Book the projector, speakers, printer and paper (passports are in the budget: RM5 × 30).
-
-## PR #1 (Adib's rich notes, Arabic font, ayah pickers)
-
-**Merge it first, before the rebuild.** Checked on 2 Dec: it is mergeable, and lint, 31 tests and the build pass locally. Its UI parts (`RichTextEditor`, `Wheel`, `AyahPicker`, `AyahArea`, `Notes`, `lib/notes.ts`, `lib/quran.ts`, the Amiri font) are exactly what Learn and Content need. Only its Supabase `actions.ts` is rewritten in 2.2. Merging now avoids a large conflict later. Before merging, click through Content → add audio and the ▶ buttons on its preview link (step 0.8) or locally (`gh pr checkout 1 && npm install && npm run dev`).
 
 ## Risks
 
