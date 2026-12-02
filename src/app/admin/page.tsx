@@ -1,4 +1,4 @@
-import { AdminNav } from '@/components/admin/admin-nav'
+import { StaffNav } from '@/components/staff/staff-nav'
 import { getStrings } from '@/lib/i18n'
 import { requireAdmin } from '@/server/auth-guard'
 
@@ -11,7 +11,7 @@ export default async function AdminHome() {
       <p>
         {t.signedInAs} <strong>{user.name}</strong>
       </p>
-      <AdminNav t={t} />
+      <StaffNav t={t} isAdmin />
     </main>
   )
 }

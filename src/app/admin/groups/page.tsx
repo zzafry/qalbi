@@ -1,4 +1,4 @@
-import { AdminNav } from '@/components/admin/admin-nav'
+import { StaffNav } from '@/components/staff/staff-nav'
 import { ActionForm } from '@/components/ui/action-form'
 import { ConfirmButton } from '@/components/ui/confirm-button'
 import { SubmitButton } from '@/components/ui/submit-button'
@@ -12,7 +12,7 @@ export default async function GroupsPage() {
   const { t } = await getStrings()
   return (
     <main className="page stack">
-      <AdminNav t={t} />
+      <StaffNav t={t} isAdmin />
       <h1>{t.groups}</h1>
 
       <ActionForm action={addGroup} className="card stack-sm">

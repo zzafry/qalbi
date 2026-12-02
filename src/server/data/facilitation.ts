@@ -1,0 +1,96 @@
+import 'server-only'
+import type { Prisma } from '@/generated/prisma/client'
+import type { ChildProgress } from '@/lib/progress'
+import { requireTeacher } from '@/server/auth-guard'
+import { db } from '@/server/db'
+import { isConflict } from './prisma-errors'
+
+// Teachers read every child and write the day's records (SPEC access rules). Never selects the passport token.
+
+const progressSelect = {
+  attendance: { select: { present: true } },
+  assessments: { select: { kind: true } },
+  activities: { where: { completed: true }, select: { activity: true } },
+  decisions: { select: { level: true } },
+  feedback: { select: { childId: true } },
+} satisfies Prisma.ChildSelect
+
+function toProgress(child: Prisma.ChildGetPayload<{ select: typeof progressSelect }>): ChildProgress {
+  return {
+    present: child.attendance?.present ?? null,
+    assessments: child.assessments.map((a) => a.kind),
+    completedActivities: child.activities.map((a) => a.activity),
+    decisionLevels: child.decisions.map((d) => d.level),
+    hasFeedback: child.feedback !== null,
+  }
+}
+
+export async function listGroupsForTeacher() {
+  const user = await requireTeacher()
+  const [groups, ungrouped] = await Promise.all([
+    db.group.findMany({
+      orderBy: { name: 'asc' },
+      select: {
+        id: true,
+        name: true,
+        _count: { select: { children: true } },
+        facilitators: { where: { id: user.id }, select: { id: true } },
+      },
+    }),
+    db.child.count({ where: { groupId: null } }),
+  ])
+  return {
+    mine: groups.filter((g) => g.facilitators.length > 0),
+    others: groups.filter((g) => g.facilitators.length === 0),
+    ungrouped,
+  }
+}
+
+// groupId null = children without a group. Returns null for a group that doesn't exist.
+export async function getGroupChildren(groupId: number | null) {
+  await requireTeacher()
+  const group = groupId === null ? null : await db.group.findUnique({ where: { id: groupId }, select: { name: true } })
+  if (groupId !== null && !group) return null
+  const children = await db.child.findMany({
+    where: { groupId },
+    orderBy: { name: 'asc' },
+    select: { id: true, name: true, ...progressSelect },
+  })
+  return {
+    name: group?.name ?? null,
+    children: children.map((c) => ({ id: c.id, name: c.name, progress: toProgress(c) })),
+  }
+}
+
+export async function getChild(id: number) {
+  await requireTeacher()
+  const child = await db.child.findUnique({
+    where: { id },
+    select: { id: true, name: true, groupId: true, group: { select: { name: true } }, ...progressSelect },
+  })
+  return (
+    child && { id: child.id, name: child.name, groupId: child.groupId, group: child.group, progress: toProgress(child) }
+  )
+}
+
+// Returns false when the child was deleted meanwhile.
+async function save(write: (teacherId: string) => Promise<unknown>) {
+  const user = await requireTeacher()
+  try {
+    await write(user.id)
+    return true
+  } catch (error) {
+    if (isConflict(error)) return false
+    throw error
+  }
+}
+
+export function setAttendance(childId: number, present: boolean) {
+  return save((markedById) =>
+    db.attendance.upsert({
+      where: { childId },
+      create: { childId, present, markedById },
+      update: { present, markedById, markedAt: new Date() },
+    }),
+  )
+}

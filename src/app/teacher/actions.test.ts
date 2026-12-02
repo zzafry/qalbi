@@ -1,0 +1,33 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+// Access test: every teacher Server Action must stop a caller who isn't staff before touching data.
+const requireTeacher = vi.fn()
+const dal = vi.fn()
+vi.mock('server-only', () => ({}))
+vi.mock('next/cache', () => ({ refresh: vi.fn() }))
+vi.mock('@/lib/i18n', () => ({ getStrings: async () => ({ t: {} }) }))
+vi.mock('@/server/auth-guard', () => ({ requireTeacher }))
+vi.mock('@/server/data/facilitation', () => ({ setAttendance: dal }))
+const actions = await import('./actions')
+
+// Valid input for every action, so a rejection can only come from the auth check.
+const form = new FormData()
+for (const [key, value] of Object.entries({ childId: '1', present: 'true' })) form.set(key, value)
+
+describe('teacher Server Actions', () => {
+  beforeEach(() => {
+    requireTeacher.mockReset().mockRejectedValue(new Error('NEXT_REDIRECT'))
+    dal.mockReset().mockResolvedValue(true)
+  })
+
+  it.each(Object.entries(actions))('%s rejects a caller who is not staff', async (_, action) => {
+    await expect(action(null, form)).rejects.toThrow('NEXT_REDIRECT')
+    expect(dal).not.toHaveBeenCalled()
+  })
+
+  it.each(Object.entries(actions))('%s works for a teacher', async (_, action) => {
+    requireTeacher.mockResolvedValue({ id: 'teacher' })
+    await expect(action(null, form)).resolves.toEqual({ ok: true })
+    expect(dal).toHaveBeenCalledOnce()
+  })
+})
