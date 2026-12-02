@@ -13,7 +13,7 @@ Source of truth: `references/latest_sources/QALBI @ Akar Budi.docx` (the proposa
 5. **Learn and Listen are public.** The approved notes and model audio contain no personal data, so anyone with the link can read and play them (for projecting and for practice at home). Everything about a child is private to staff, plus the passport link holder.
 6. **Model audio** is Mishary Rashid Alafasy, **linked** from EveryAyah (per ayah) and mp3quran (per surah), never copied. Nothing shows publicly until a teacher **approves** it (§5.4).
 7. **Tajweed GO – Blind Mouse Challenge** (the Sight game, §5.2) will be a projector page inside QALBI. Its rules aren't final, so **only the page and its route are built now**. The game itself is built after the games team confirms the rules.
-8. **Content is not final.** The proposal lists 9 topics (§5.1). The module document has 3 phases (Nun Mati/Tanwin, Mad, Qalqalah). Until the module is finished, the data model holds **levels → topics** with editable titles and notes, so either structure fits without code changes.
+8. **Topics follow the module (decided 3 Dec).** The module's 3 phases replace the proposal's 9 topics, one topic per rule: Phase 1 Nun Mati/Tanwin (6 rules) as Basic, Phase 2 Mad (5) as Intermediate, Phase 3 Qalqalah (4) as Advanced. Notes are in Malay; the module's examples ("Contoh") are still blank (Open Question 8). Titles and notes stay editable, and admins can add or delete topics.
 9. **Two staff roles:** `teacher` (instructors and facilitators) and `admin` (committee). An admin can do everything a teacher can. There are no public sign-ups.
 10. **Stack:** Next.js on Vercel, Postgres on **Neon** with **Prisma**, **Better Auth** for staff login. Everything runs on free tiers (see Tech Stack).
 11. **Repository is public** on GitHub so Vercel deploys every collaborator's branch and PR. No secrets, child data or proposal PDFs are ever committed.
@@ -153,7 +153,7 @@ pnpm check          # lint + typecheck + test
 pnpm build          # production build
 pnpm db:migrate --name <change>
 pnpm db:deploy      # apply migrations (runs in the Vercel build)
-pnpm db:seed        # topics from the proposal, default checklist, first admin
+pnpm db:seed        # module topics (only over untouched topics), draft checklist, first admin; safe to re-run
 ```
 
 ## Testing Strategy
@@ -184,7 +184,7 @@ pnpm db:seed        # topics from the proposal, default checklist, first admin
 
 ## Open Questions
 
-1. **Topics:** 9 topics from the proposal, or the module's 3 phases (Nun Mati/Tanwin, Mad, Qalqalah)? Waiting for the finished module.
+1. ~~**Topics:** 9 topics from the proposal, or the module's 3 phases?~~ Decided 3 Dec: the module's phases, one topic per rule (Decision 8). Still to confirm with the ustaz: Ikhfa' Haqiqi lists 13 of its 15 letters (ط and ظ are missing), and Mad Lin doesn't name the huruf lin.
 2. **Checkpoint mapping:** §5.3 pairs Basic with Sight and Intermediate with Hearing, but §5.2 and §7 pair Basic with Hearing and Intermediate with Sight. QALBI records decisions per level, so this only affects wording. Which is correct?
 3. **Blind Mouse rules:** board, cards, scoring, timing. Waiting for the games team.
 4. **Retention:** when are children's names and guardian details deleted? Proposed: 30 Jun 2027, keeping anonymous counts for reports.

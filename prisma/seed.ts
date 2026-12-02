@@ -1,39 +1,16 @@
-// Seeds the reference data. Safe to run again: each part is skipped when its table already has rows.
+// Seeds the reference data. Safe to run again: nothing a person wrote is replaced, and each part is skipped once done.
 // The first admin comes from SEED_ADMIN_* and is skipped when that email already exists.
 import { randomUUID } from 'node:crypto'
 import { hashPassword } from 'better-auth/crypto'
 import { config } from 'dotenv'
 import { PrismaPg } from '@prisma/adapter-pg'
 import { PrismaClient } from '../src/generated/prisma/client'
+import { MODULE_TOPICS } from './module-content'
 
 config({ path: '.env.local', quiet: true })
 const url = process.env.DATABASE_URL
 if (!url) throw new Error('DATABASE_URL is not set')
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) })
-
-// The 9 topics from the proposal §5.1. Notes start empty and unapproved, so nothing shows publicly until a
-// teacher writes and approves them. TODO(content): replace once the module is final (SPEC Open Question 1).
-const TOPICS = [
-  [
-    'basic',
-    'Pengenalan Tajwid / Hukum Nun (Izhar, Idgham)',
-    'Introduction to Tajwid / Rules of Nun (Izhar, Idgham)',
-    'Surah al-Nas – Surah al-Dhuha',
-  ],
-  [
-    'basic',
-    "Hukum Nun (Ikhfa', Iqlab), Mim, Lam & Ra'",
-    "Rules of Nun (Ikhfa', Iqlab), Mim, Lam & Ra'",
-    'Surah al-Nas – Surah al-Dhuha',
-  ],
-  ['basic', "Hukum Lam dan Ra'", "Rules of Lam and Ra'", 'Surah al-Nas – Surah al-Dhuha'],
-  ['intermediate', 'Hukum Mad (Bahagian 1)', 'Rules of Mad (Part 1)', "Surah al-A'la – Surah al-Insyiqaq"],
-  ['intermediate', 'Hukum Mad (Bahagian 2)', 'Rules of Mad (Part 2)', "Surah al-A'la – Surah al-Insyiqaq"],
-  ['intermediate', "Waqaf dan Ibtida'", "Waqaf and Ibtida'", 'Surah al-Infitar & Surah al-Mutaffifin'],
-  ['advanced', 'Makhraj al-Huruf', 'Makhraj al-Huruf', "Surah al-Takwir – Surah 'Abasa"],
-  ['advanced', 'Sifat al-Huruf', 'Sifat al-Huruf', "Surah al-Nazi'at"],
-  ['advanced', 'Bacaan Tebal dan Nipis', 'Thick and thin recitation', "Surah al-Naba'"],
-] as const
 
 // Draft pre/post checklist until the Bureau of Teachers sends theirs (SPEC Open Question 5). Editable in the app.
 const CHECKLIST = [
@@ -44,18 +21,26 @@ const CHECKLIST = [
 ] as const
 
 async function main() {
-  if ((await db.topic.count()) === 0) {
+  // Loads the module's topics (SPEC Open Question 1: the module's phases replace the proposal's 9 topics).
+  // Only while every existing topic is untouched, so nothing a teacher wrote, approved or logged is ever replaced.
+  const topics = await db.topic.findMany({
+    select: { notesMs: true, notesEn: true, lastEditedById: true, approvedAt: true, _count: true },
+  })
+  const untouched = topics.every(
+    (t) =>
+      !t.notesMs && !t.notesEn && !t.lastEditedById && !t.approvedAt && !t._count.audio && !t._count.logbookEntries,
+  )
+  if (untouched) {
     const position = { basic: 0, intermediate: 0, advanced: 0 }
-    await db.topic.createMany({
-      data: TOPICS.map(([level, titleMs, titleEn, surahRange]) => ({
-        level,
-        position: ++position[level],
-        titleMs,
-        titleEn,
-        surahRange,
-      })),
-    })
-    console.log(`Added ${TOPICS.length} topics`)
+    await db.$transaction([
+      db.topic.deleteMany(),
+      db.topic.createMany({
+        data: MODULE_TOPICS.map((topic) => ({ ...topic, position: ++position[topic.level] })),
+      }),
+    ])
+    console.log(`Loaded ${MODULE_TOPICS.length} topics from the module (replaced ${topics.length} empty ones)`)
+  } else {
+    console.log('Topics already have content, so they were left as they are')
   }
 
   if ((await db.checklistCriterion.count()) === 0) {

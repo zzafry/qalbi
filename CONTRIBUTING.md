@@ -29,7 +29,7 @@ The Vercel project sits on Zafri's Hobby account, which can't add members, so Ve
    ```bash
    pnpm install
    pnpm db:deploy    # creates the tables in your Neon project
-   pnpm db:seed      # topics, draft checklist, and your local admin
+   pnpm db:seed      # the module's topics, draft checklist, and your local admin
    pnpm dev          # http://localhost:3000
    ```
 
