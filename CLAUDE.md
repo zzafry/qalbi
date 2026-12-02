@@ -66,7 +66,7 @@ service, or a free tier that asks for a card, needs approval first.
 **Prisma 7**
 
 - The client is **generated into `src/generated/prisma`** (gitignored). Import from
-  `@/generated/prisma/client`, never `@prisma/client`. `pnpm install` runs `prisma generate`.
+  `@/generated/prisma/client`, never `@prisma/client`. `pnpm install` runs `prisma generate` (postinstall).
 - A driver adapter is mandatory. `src/server/db.ts` uses `PrismaPg` with the **pooled**
   `DATABASE_URL`.
 - The connection URL lives in **`prisma.config.ts`**, not `schema.prisma`. Migrations use
@@ -92,8 +92,9 @@ Stay on 9.
 
 - `minimumReleaseAge` defaults to 1 day: a version published in the last 24h fails to install.
   Wait or pick the previous version. Don't disable the policy.
-- Dependency build scripts are blocked unless listed under `allowBuilds` in
-  `pnpm-workspace.yaml` (Prisma is allowed). Adding to that list needs approval.
+- Every dependency install script needs a decision in `allowBuilds` in `pnpm-workspace.yaml`. An
+  undecided one fails `pnpm install` on Vercel and CI. All are `false` today (Prisma and tsx work without
+  them). Setting one to `true` needs approval.
 
 **Better Auth 1.7**
 

@@ -1,0 +1,297 @@
+// QALBI data model. See SPEC.md "Data model". Children never log in; only staff are users.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  teacher
+  admin
+}
+
+enum Level {
+  basic
+  intermediate
+  advanced
+}
+
+enum Decision {
+  proficient
+  further_practice
+  individual_guidance
+}
+
+enum AssessmentKind {
+  pre
+  post
+}
+
+enum Activity {
+  qalbi_intro
+  hearing
+  sight
+  touch
+  smell
+  group_recitation
+}
+
+enum TeachingSession {
+  teaching1
+  teaching2
+  teaching3
+}
+
+// ---- Better Auth (field names must match Better Auth's core schema) ----
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          Role      @default(teacher)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  groups              Group[]              @relation("GroupFacilitators")
+  consentsRecorded    Child[]              @relation("ConsentRecordedBy")
+  topicsEdited        Topic[]              @relation("TopicEditedBy")
+  topicsApproved      Topic[]              @relation("TopicApprovedBy")
+  audioEdited         ModelAudio[]         @relation("AudioEditedBy")
+  audioApproved       ModelAudio[]         @relation("AudioApprovedBy")
+  assessments         Assessment[]
+  activityRecords     ActivityRecord[]
+  checkpointDecisions CheckpointDecision[]
+  attendanceMarked    Attendance[]
+  logbookEntries      LogbookEntry[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// ---- Programme ----
+
+model Group {
+  id           Int     @id @default(autoincrement())
+  name         String  @unique
+  facilitators User[]  @relation("GroupFacilitators")
+  children     Child[]
+
+  @@map("group")
+}
+
+model Child {
+  id                  Int      @id @default(autoincrement())
+  name                String
+  groupId             Int?
+  group               Group?   @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  guardianName        String
+  consentAt           DateTime
+  consentRecordedById String?
+  consentRecordedBy   User?    @relation("ConsentRecordedBy", fields: [consentRecordedById], references: [id], onDelete: SetNull)
+  // The secret in the passport QR link (/p/<token>). Reprinting replaces it, so the old link stops working.
+  passportToken       String   @unique
+  passportIssuedAt    DateTime @default(now())
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  attendance  Attendance?
+  assessments Assessment[]
+  activities  ActivityRecord[]
+  decisions   CheckpointDecision[]
+  feedback    Feedback?
+
+  @@index([groupId])
+  @@map("child")
+}
+
+model Topic {
+  id             Int            @id @default(autoincrement())
+  level          Level
+  position       Int
+  titleMs        String
+  titleEn        String
+  // Sanitised HTML from the notes editor (src/lib/notes.ts).
+  notesMs        String         @default("")
+  notesEn        String         @default("")
+  surahRange     String
+  lastEditedById String?
+  lastEditedBy   User?          @relation("TopicEditedBy", fields: [lastEditedById], references: [id], onDelete: SetNull)
+  approvedById   String?
+  approvedBy     User?          @relation("TopicApprovedBy", fields: [approvedById], references: [id], onDelete: SetNull)
+  approvedAt     DateTime?
+  audio          ModelAudio[]
+  logbookEntries LogbookEntry[]
+
+  @@index([level, position])
+  @@map("topic")
+}
+
+model ModelAudio {
+  id             Int       @id @default(autoincrement())
+  topicId        Int
+  topic          Topic     @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  title          String
+  surah          Int?
+  // Null means the whole surah.
+  ayah           Int?
+  url            String
+  lastEditedById String?
+  lastEditedBy   User?     @relation("AudioEditedBy", fields: [lastEditedById], references: [id], onDelete: SetNull)
+  approvedById   String?
+  approvedBy     User?     @relation("AudioApprovedBy", fields: [approvedById], references: [id], onDelete: SetNull)
+  approvedAt     DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@index([topicId])
+  @@map("model_audio")
+}
+
+model ChecklistCriterion {
+  id       Int     @id @default(autoincrement())
+  position Int
+  nameMs   String
+  nameEn   String
+  maxScore Int     @default(3)
+  active   Boolean @default(true)
+
+  @@map("checklist_criterion")
+}
+
+model Assessment {
+  id        Int            @id @default(autoincrement())
+  childId   Int
+  child     Child          @relation(fields: [childId], references: [id], onDelete: Cascade)
+  kind      AssessmentKind
+  // Snapshot of each criterion's names, max score and the score given, so later checklist edits don't change it.
+  scores    Json
+  note      String?
+  teacherId String?
+  teacher   User?          @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@unique([childId, kind])
+  @@map("assessment")
+}
+
+model ActivityRecord {
+  childId   Int
+  child     Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  activity  Activity
+  completed Boolean
+  note      String?
+  teacherId String?
+  teacher   User?    @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  updatedAt DateTime @updatedAt
+
+  @@id([childId, activity])
+  @@map("activity_record")
+}
+
+model CheckpointDecision {
+  childId    Int
+  child      Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  level      Level
+  decision   Decision
+  neededHelp Boolean
+  feedback   String?
+  teacherId  String?
+  teacher    User?    @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  updatedAt  DateTime @updatedAt
+
+  @@id([childId, level])
+  @@map("checkpoint_decision")
+}
+
+model Attendance {
+  childId    Int      @id
+  child      Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  present    Boolean
+  markedById String?
+  markedBy   User?    @relation(fields: [markedById], references: [id], onDelete: SetNull)
+  markedAt   DateTime @default(now())
+
+  @@map("attendance")
+}
+
+model Feedback {
+  childId     Int      @id
+  child       Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  answers     Json
+  submittedAt DateTime @default(now())
+
+  @@map("feedback")
+}
+
+model LogbookEntry {
+  id        Int             @id @default(autoincrement())
+  session   TeachingSession
+  topics    Topic[]
+  teacherId String?
+  teacher   User?           @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  notes     String?
+  createdAt DateTime        @default(now())
+
+  @@map("logbook_entry")
+}
+
+model Setting {
+  key   String @id
+  value String
+
+  @@map("setting")
+}

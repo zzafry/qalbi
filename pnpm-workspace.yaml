@@ -1,0 +1,6 @@
+# pnpm 12 asks for a decision on every dependency install script. These stay off: Prisma generate/migrate and
+# tsx work without them. Changing any of these to true needs approval (CLAUDE.md).
+allowBuilds:
+  '@prisma/engines': false
+  esbuild: false
+  prisma: false

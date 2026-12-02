@@ -5,14 +5,32 @@ import nextTs from 'eslint-config-next/typescript'
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
-  globalIgnores([
-    // Default ignores of eslint-config-next:
-    '.next/**',
-    'out/**',
-    'build/**',
-    'next-env.d.ts',
-  ]),
+  // CLAUDE.md rule 1: pages and components reach the database only through src/server/data.
+  {
+    files: ['src/app/**', 'src/components/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            { group: ['@/server/db', '@/generated/prisma/*'], message: 'Use a function from @/server/data instead.' },
+          ],
+        },
+      ],
+    },
+  },
+  // CLAUDE.md rule 5: env vars are read only through src/config.
+  {
+    files: ['src/**'],
+    ignores: ['src/config/**', 'src/server/db.ts'],
+    rules: {
+      'no-restricted-properties': [
+        'error',
+        { object: 'process', property: 'env', message: 'Read env vars through @/config/env or @/config/env.public.' },
+      ],
+    },
+  },
+  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'src/generated/**']),
 ])
 
 export default eslintConfig
