@@ -118,7 +118,7 @@ pnpm format         # Prettier write   (pnpm format:check in CI)
 pnpm check          # format:check + lint + typecheck + test (must pass before every PR)
 pnpm db:migrate --name <change>   # create + apply a migration on your dev database
 pnpm db:deploy      # apply migrations (runs in the Vercel build)
-pnpm db:seed        # topics, draft checklist, first admin (dev only)
+pnpm db:seed        # module topics, draft checklist, first admin (safe to re-run)
 pnpm db:studio      # browse the database
 ```
 
