@@ -6,6 +6,31 @@ export type Activity = 'qalbi_intro' | 'hearing' | 'sight' | 'touch' | 'smell' |
 export const LEVELS: Level[] = ['basic', 'intermediate', 'advanced']
 export const ACTIVITIES: Activity[] = ['qalbi_intro', 'hearing', 'sight', 'touch', 'smell', 'group_recitation']
 
+export type Decision = 'proficient' | 'further_practice' | 'individual_guidance'
+export const DECISIONS: Decision[] = ['proficient', 'further_practice', 'individual_guidance']
+
+// The string keys that name each level, activity and decision on screen.
+export const LEVEL_LABELS = {
+  basic: 'levelBasic',
+  intermediate: 'levelIntermediate',
+  advanced: 'levelAdvanced',
+} as const satisfies Record<Level, keyof Strings>
+
+export const ACTIVITY_LABELS = {
+  qalbi_intro: 'activityQalbiIntro',
+  hearing: 'activityHearing',
+  sight: 'activitySight',
+  touch: 'activityTouch',
+  smell: 'activitySmell',
+  group_recitation: 'activityRecitation',
+} as const satisfies Record<Activity, keyof Strings>
+
+export const DECISION_LABELS = {
+  proficient: 'decisionProficient',
+  further_practice: 'decisionFurtherPractice',
+  individual_guidance: 'decisionIndividualGuidance',
+} as const satisfies Record<Decision, keyof Strings>
+
 // What a facilitator has recorded for one child so far.
 export type ChildProgress = {
   present: boolean | null

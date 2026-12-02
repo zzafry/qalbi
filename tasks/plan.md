@@ -97,11 +97,11 @@ Everything else depends on this. One PR per task.
 - [x] 3.6 **Log Book** for the 3 teaching sessions.
   - **Acceptance:** on a phone, a facilitator records one child's whole day in under 2 minutes in total.
 
-## Step 4: Passports and reports (8–10 Dec)
+## Step 4: Passports and reports (8–10 Dec) ✅ code done; print test on the real printer pending
 
-- [ ] 4.1 **Passport:** print view (A5, one per page, "print all") with the QR code, plus the public `/p/[token]` page (noindex, no-referrer), and reprint that rotates the token.
-- [ ] 4.2 **Reports + CSV:** every number in SPEC "Success Criteria", with unit tests on a fixture.
-- [ ] 4.3 **Privacy:** delete one child; bulk delete on the retention date.
+- [x] 4.1 **Passport:** print view (A5, one per page, "print all") with the QR code, plus the public `/p/[token]` page (noindex, no-referrer), and reprint that rotates the token.
+- [x] 4.2 **Reports + CSV:** every number in SPEC "Success Criteria", with unit tests on a fixture.
+- [x] 4.3 **Privacy:** delete one child; bulk delete on the retention date.
 
 ## Step 5: Rehearsal and the day (both, 10–12 Dec)
 

@@ -1,21 +1,8 @@
 import { recordDecision } from '@/app/teacher/actions'
 import { ActionForm } from '@/components/ui/action-form'
 import { SubmitButton } from '@/components/ui/submit-button'
-import { LEVELS, type Level } from '@/lib/progress'
+import { type Decision, DECISION_LABELS, DECISIONS, LEVEL_LABELS, LEVELS, type Level } from '@/lib/progress'
 import type { Strings } from '@/lib/strings'
-import type { Decision } from '@/server/data/facilitation'
-
-const LEVEL_LABELS: Record<Level, keyof Strings> = {
-  basic: 'levelBasic',
-  intermediate: 'levelIntermediate',
-  advanced: 'levelAdvanced',
-}
-
-const DECISIONS: [Decision, keyof Strings][] = [
-  ['proficient', 'decisionProficient'],
-  ['further_practice', 'decisionFurtherPractice'],
-  ['individual_guidance', 'decisionIndividualGuidance'],
-]
 
 type Saved = { level: Level; decision: Decision; neededHelp: boolean; feedback: string | null }
 
@@ -33,7 +20,7 @@ export function DecisionForms({ childId, saved, t }: { childId: number; saved: S
             <input type="hidden" name="level" value={level} />
             <fieldset className="choices">
               <legend>{t[LEVEL_LABELS[level]]}</legend>
-              {DECISIONS.map(([decision, label]) => (
+              {DECISIONS.map((decision) => (
                 <label key={decision} className="choice">
                   <input
                     type="radio"
@@ -42,7 +29,7 @@ export function DecisionForms({ childId, saved, t }: { childId: number; saved: S
                     defaultChecked={record?.decision === decision}
                     required
                   />
-                  {t[label]}
+                  {t[DECISION_LABELS[decision]]}
                 </label>
               ))}
             </fieldset>

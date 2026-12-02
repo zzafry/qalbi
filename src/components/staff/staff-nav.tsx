@@ -13,6 +13,9 @@ export function StaffNav({ t, isAdmin }: { t: Strings; isAdmin: boolean }) {
           ['/admin/groups', t.groups],
           ['/admin/staff', t.staff],
           ['/admin/checklist', t.checklist],
+          ['/admin/passports', t.passports],
+          ['/admin/reports', t.reports],
+          ['/admin/privacy', t.privacy],
         ] as [string, string][])
       : []),
   ]

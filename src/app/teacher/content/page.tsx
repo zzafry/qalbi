@@ -6,13 +6,11 @@ import { ConfirmButton } from '@/components/ui/confirm-button'
 import { SubmitButton } from '@/components/ui/submit-button'
 import { getStrings } from '@/lib/i18n'
 import { notesAreEmpty } from '@/lib/notes'
-import { LEVELS } from '@/lib/progress'
+import { LEVEL_LABELS, LEVELS } from '@/lib/progress'
 import { hasRole } from '@/lib/roles'
 import { requireTeacher } from '@/server/auth-guard'
 import { listTopicsForEditing } from '@/server/data/content'
 import { addTopic, removeTopic } from '../../admin/actions'
-
-const LEVEL_LABELS = { basic: 'levelBasic', intermediate: 'levelIntermediate', advanced: 'levelAdvanced' } as const
 
 // SPEC T7 + T8: every topic with its approval status. Open one to edit notes, add audio or approve.
 export default async function ContentPage() {

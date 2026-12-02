@@ -1,17 +1,8 @@
 import { recordActivity } from '@/app/teacher/actions'
 import { ActionForm } from '@/components/ui/action-form'
 import { SubmitButton } from '@/components/ui/submit-button'
-import { ACTIVITIES, type Activity } from '@/lib/progress'
+import { ACTIVITIES, ACTIVITY_LABELS, type Activity } from '@/lib/progress'
 import type { Strings } from '@/lib/strings'
-
-const LABELS: Record<Activity, keyof Strings> = {
-  qalbi_intro: 'activityQalbiIntro',
-  hearing: 'activityHearing',
-  sight: 'activitySight',
-  touch: 'activityTouch',
-  smell: 'activitySmell',
-  group_recitation: 'activityRecitation',
-}
 
 type Saved = { activity: Activity; completed: boolean; note: string | null }
 
@@ -28,7 +19,7 @@ export function ActivityForms({ childId, saved, t }: { childId: number; saved: S
             <input type="hidden" name="activity" value={activity} />
             <label className="choice">
               <input type="checkbox" name="completed" defaultChecked={record?.completed} />
-              {t[LABELS[activity]]}
+              {t[ACTIVITY_LABELS[activity]]}
             </label>
             <div className="row">
               <label className="grow">

@@ -2,7 +2,7 @@ import 'server-only'
 import type { Prisma } from '@/generated/prisma/client'
 import type { ScoredCriterion } from '@/lib/assessment'
 import type { FeedbackAnswers } from '@/lib/feedback'
-import type { Activity, ChildProgress, Level } from '@/lib/progress'
+import type { Activity, ChildProgress, Decision, Level } from '@/lib/progress'
 import { requireTeacher } from '@/server/auth-guard'
 import { db } from '@/server/db'
 import { isConflict } from './prisma-errors'
@@ -143,8 +143,6 @@ export function saveActivity(childId: number, activity: Activity, completed: boo
     }),
   )
 }
-
-export type Decision = 'proficient' | 'further_practice' | 'individual_guidance'
 
 export function saveDecision(
   childId: number,
