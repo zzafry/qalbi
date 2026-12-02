@@ -1,11 +1,12 @@
 'use server'
 
-import { refresh } from 'next/cache'
+import { refresh, updateTag } from 'next/cache'
 import { z } from 'zod'
 import type { ActionResult } from '@/lib/action-result'
 import { scoreCriteria } from '@/lib/assessment'
 import { getStrings } from '@/lib/i18n'
 import { idSchema } from '@/lib/validation/children'
+import { audioSchema, topicSchema } from '@/lib/validation/content'
 import { parseFeedback } from '@/lib/feedback'
 import {
   activitySchema,
@@ -25,15 +26,29 @@ import {
   saveFeedback,
   setAttendance,
 } from '@/server/data/facilitation'
+import { addAudio, approveAudio, approveTopic, CONTENT_TAG, deleteAudio, updateTopic } from '@/server/data/content'
 import { createLogbookEntry, deleteLogbookEntry } from '@/server/data/logbook'
 
 const booleanSchema = z.enum(['true', 'false']).transform((v) => v === 'true')
 
 async function fail(
-  key: 'invalidInput' | 'scoreEveryCriterion' | 'answerEveryQuestion' | 'pickTopic' = 'invalidInput',
+  key:
+    | 'invalidInput'
+    | 'scoreEveryCriterion'
+    | 'answerEveryQuestion'
+    | 'pickTopic'
+    | 'ownEdit'
+    | 'emptyNotes' = 'invalidInput',
 ): Promise<ActionResult> {
   const { t } = await getStrings()
   return { ok: false, error: t[key] }
+}
+
+// After a content change: the public pages show it at once.
+function contentChanged(): ActionResult {
+  updateTag(CONTENT_TAG)
+  refresh()
+  return { ok: true }
 }
 
 async function result(saved: boolean): Promise<ActionResult> {
@@ -109,4 +124,57 @@ export async function removeLogbookEntry(_: unknown, form: FormData): Promise<Ac
   if (!id.success) return fail()
   await deleteLogbookEntry(id.data)
   return result(true)
+}
+
+export async function saveTopic(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireTeacher()
+  const id = idSchema.safeParse(form.get('id'))
+  const parsed = topicSchema.safeParse({
+    titleMs: form.get('titleMs'),
+    titleEn: form.get('titleEn'),
+    surahRange: form.get('surahRange') ?? '',
+    notesMs: form.get('notesMs') ?? '',
+    notesEn: form.get('notesEn') ?? '',
+  })
+  if (!id.success || !parsed.success) return fail()
+  await updateTopic(id.data, parsed.data)
+  return contentChanged()
+}
+
+export async function approveTopicContent(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireTeacher()
+  const id = idSchema.safeParse(form.get('id'))
+  if (!id.success) return fail()
+  const outcome = await approveTopic(id.data)
+  if (outcome === 'ownEdit') return fail('ownEdit')
+  if (outcome === 'empty') return fail('emptyNotes')
+  return contentChanged()
+}
+
+export async function addTopicAudio(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireTeacher()
+  const parsed = audioSchema.safeParse({
+    topicId: form.get('topicId'),
+    surah: form.get('surah'),
+    ayah: form.get('ayah'),
+  })
+  if (!parsed.success) return fail()
+  await addAudio(parsed.data.topicId, parsed.data.surah, parsed.data.ayah)
+  return contentChanged()
+}
+
+export async function approveTopicAudio(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireTeacher()
+  const id = idSchema.safeParse(form.get('id'))
+  if (!id.success) return fail()
+  if ((await approveAudio(id.data)) === 'ownEdit') return fail('ownEdit')
+  return contentChanged()
+}
+
+export async function removeTopicAudio(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireTeacher()
+  const id = idSchema.safeParse(form.get('id'))
+  if (!id.success) return fail()
+  await deleteAudio(id.data)
+  return contentChanged()
 }

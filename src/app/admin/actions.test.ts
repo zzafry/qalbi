@@ -4,11 +4,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const requireAdmin = vi.fn()
 const dal = vi.fn()
 vi.mock('server-only', () => ({}))
-vi.mock('next/cache', () => ({ refresh: vi.fn() }))
+vi.mock('next/cache', () => ({ refresh: vi.fn(), updateTag: vi.fn() }))
 vi.mock('@/lib/i18n', () => ({ getStrings: async () => ({ t: {} }) }))
 vi.mock('@/server/auth-guard', () => ({ requireAdmin }))
 vi.mock('@/server/data/checklist', () => ({ createCriterion: dal, updateCriterion: dal }))
 vi.mock('@/server/data/children', () => ({ createChild: dal, setChildGroup: dal }))
+vi.mock('@/server/data/content', () => ({ CONTENT_TAG: 'content', createTopic: dal, deleteTopic: dal }))
 vi.mock('@/server/data/groups', () => ({
   createGroup: dal,
   renameGroup: dal,
@@ -23,6 +24,9 @@ const form = new FormData()
 for (const [key, value] of Object.entries({
   id: '1',
   name: 'Ali',
+  level: 'basic',
+  titleMs: 'Hukum Nun',
+  titleEn: 'Rules of Nun',
   guardianName: 'Aminah',
   consentDate: '2026-12-01',
   groupId: '1',

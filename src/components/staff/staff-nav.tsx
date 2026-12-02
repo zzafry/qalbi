@@ -6,6 +6,7 @@ export function StaffNav({ t, isAdmin }: { t: Strings; isAdmin: boolean }) {
   const links: [string, string][] = [
     ['/teacher', t.myGroups],
     ['/teacher/logbook', t.logbook],
+    ['/teacher/content', t.content],
     ...(isAdmin
       ? ([
           ['/admin/children', t.children],

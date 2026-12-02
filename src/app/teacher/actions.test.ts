@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const requireTeacher = vi.fn()
 const dal = vi.fn()
 vi.mock('server-only', () => ({}))
-vi.mock('next/cache', () => ({ refresh: vi.fn() }))
+vi.mock('next/cache', () => ({ refresh: vi.fn(), updateTag: vi.fn() }))
 vi.mock('@/lib/i18n', () => ({ getStrings: async () => ({ t: {} }) }))
 vi.mock('@/server/auth-guard', () => ({ requireTeacher }))
 vi.mock('@/server/data/facilitation', () => ({
@@ -15,6 +15,14 @@ vi.mock('@/server/data/facilitation', () => ({
   saveDecision: dal,
   saveFeedback: dal,
 }))
+vi.mock('@/server/data/content', () => ({
+  CONTENT_TAG: 'content',
+  updateTopic: dal,
+  approveTopic: dal,
+  addAudio: dal,
+  approveAudio: dal,
+  deleteAudio: dal,
+}))
 vi.mock('@/server/data/logbook', () => ({ createLogbookEntry: dal, deleteLogbookEntry: dal }))
 const actions = await import('./actions')
 
@@ -22,8 +30,12 @@ const actions = await import('./actions')
 const form = new FormData()
 for (const [key, value] of Object.entries({
   id: '1',
-  session: 'teaching1',
+  titleMs: 'Hukum Nun',
+  titleEn: 'Rules of Nun',
   topicId: '1',
+  surah: '114',
+  ayah: '',
+  session: 'teaching1',
   notes: '',
   childId: '1',
   present: 'true',
