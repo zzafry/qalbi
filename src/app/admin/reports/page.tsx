@@ -6,6 +6,7 @@ import { ACTIVITY_LABELS, LEVEL_LABELS } from '@/lib/progress'
 import { buildReport, COMPLETION_TARGET, PROFICIENT_TARGET } from '@/lib/reports'
 import type { Strings } from '@/lib/strings'
 import { listLogbook } from '@/server/data/logbook'
+import { getReportArchive } from '@/server/data/privacy'
 import { getReportChildren } from '@/server/data/reports'
 
 const pct = (share: number | null) => (share === null ? '–' : `${Math.round(share * 100)}%`)
@@ -21,8 +22,15 @@ function Target({ met, label, t }: { met: boolean; label: string; t: Strings }) 
 
 // SPEC A4: every number in "Success Criteria" (proposal §3.2), printable, with a per-child CSV.
 export default async function ReportsPage() {
-  const [children, logbook, { t, lang }] = await Promise.all([getReportChildren(), listLogbook(), getStrings()])
-  const report = buildReport(children)
+  const [children, archive, logbook, { t, lang }] = await Promise.all([
+    getReportChildren(),
+    getReportArchive(),
+    listLogbook(),
+    getStrings(),
+  ])
+  // After the retention delete, the anonymous numbers saved at that moment stand in for the live ones.
+  const archived = children.length === 0 && archive
+  const report = archived ? archive.report : buildReport(children)
   const intro = report.activities.find((a) => a.activity === 'qalbi_intro')?.count ?? 0
   return (
     <main className="page stack">
@@ -30,6 +38,11 @@ export default async function ReportsPage() {
         <StaffNav t={t} isAdmin />
       </div>
       <h1>{t.reports}</h1>
+      {archived && (
+        <p className="badge grey">
+          {t.archivedReport}: {archive.archivedOn}
+        </p>
+      )}
       <div className="row no-print">
         <PrintButton label={t.print} />
         <a className="button secondary pill" href="/admin/reports/csv" download>

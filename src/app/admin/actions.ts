@@ -14,12 +14,13 @@ import { createChild, setChildGroup } from '@/server/data/children'
 import { CONTENT_TAG, createTopic, deleteTopic } from '@/server/data/content'
 import { createGroup, deleteGroup, renameGroup, setGroupFacilitators } from '@/server/data/groups'
 import { rotatePassportToken } from '@/server/data/passports'
+import { deleteAllChildren, deleteChild, setRetentionDate } from '@/server/data/privacy'
 import { createStaff, deleteStaff, setStaffPassword } from '@/server/data/staff'
 
 const userIdSchema = z.string().min(1).max(64)
 const userIdsSchema = z.array(userIdSchema).max(50)
 
-async function fail(key: 'invalidInput' | 'nameTaken' | 'emailTaken'): Promise<ActionResult> {
+async function fail(key: 'invalidInput' | 'nameTaken' | 'emailTaken' | 'notYetRetention'): Promise<ActionResult> {
   const { t } = await getStrings()
   return { ok: false, error: t[key] }
 }
@@ -163,4 +164,25 @@ export async function newPassportLink(_: unknown, form: FormData): Promise<Actio
   if (!id.success) return fail('invalidInput')
   await rotatePassportToken(id.data)
   return done()
+}
+
+export async function removeChild(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireAdmin()
+  const id = idSchema.safeParse(form.get('id'))
+  if (!id.success) return fail('invalidInput')
+  await deleteChild(id.data)
+  return done()
+}
+
+export async function saveRetentionDate(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireAdmin()
+  const date = z.union([z.iso.date(), z.literal('')]).safeParse(form.get('retentionDate'))
+  if (!date.success) return fail('invalidInput')
+  await setRetentionDate(date.data || null)
+  return done()
+}
+
+export async function removeAllChildren(): Promise<ActionResult> {
+  await requireAdmin()
+  return (await deleteAllChildren()) ? done() : fail('notYetRetention')
 }

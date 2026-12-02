@@ -211,6 +211,20 @@ const ms = {
   kpiLogbook: 'Penyampaian kandungan (buku log)',
   ofAttended: 'daripada yang hadir',
   noDecisions: 'Belum ada keputusan',
+  privacy: 'Privasi',
+  deleteChild: 'Padam rekod kanak-kanak',
+  deleteChildConfirm: 'Padam semua rekod kanak-kanak ini (permintaan penjaga)? Ini tidak boleh dibatalkan.',
+  retentionDate: 'Tarikh padam data',
+  retentionHint:
+    'Pada atau selepas tarikh ini, jawatankuasa boleh memadam semua data peribadi kanak-kanak. Nombor laporan tanpa nama disimpan.',
+  retentionNotSet: 'Tarikh belum ditetapkan (Soalan Terbuka 4 dalam SPEC).',
+  deleteAllChildren: 'Padam semua data kanak-kanak',
+  deleteAllConfirm:
+    'Padam nama, penjaga dan semua rekod setiap kanak-kanak? Nombor laporan tanpa nama disimpan. Ini tidak boleh dibatalkan.',
+  deleteAllLocked: 'Boleh dipadam pada atau selepas tarikh padam data.',
+  childrenStored: 'kanak-kanak disimpan',
+  notYetRetention: 'Tarikh padam data belum tiba.',
+  archivedReport: 'Laporan tanpa nama yang disimpan semasa data kanak-kanak dipadam',
 }
 
 const en: Record<keyof typeof ms, string> = {
@@ -425,6 +439,20 @@ const en: Record<keyof typeof ms, string> = {
   kpiLogbook: 'Learning content delivery (log book)',
   ofAttended: 'of those present',
   noDecisions: 'No decisions yet',
+  privacy: 'Privacy',
+  deleteChild: "Delete child's record",
+  deleteChildConfirm: "Delete everything about this child (guardian's request)? This can't be undone.",
+  retentionDate: 'Retention date',
+  retentionHint:
+    "On or after this date the committee can delete all children's personal data. The anonymous report numbers are kept.",
+  retentionNotSet: 'No date set yet (SPEC Open Question 4).',
+  deleteAllChildren: "Delete all children's data",
+  deleteAllConfirm:
+    "Delete every child's name, guardian and records? The anonymous report numbers are kept. This can't be undone.",
+  deleteAllLocked: 'Available on or after the retention date.',
+  childrenStored: 'children stored',
+  notYetRetention: "The retention date hasn't come yet.",
+  archivedReport: "Anonymous report saved when the children's data was deleted",
 }
 
 export type Lang = 'ms' | 'en'

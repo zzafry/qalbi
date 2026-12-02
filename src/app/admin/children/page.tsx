@@ -9,7 +9,7 @@ import { getStrings } from '@/lib/i18n'
 import type { Strings } from '@/lib/strings'
 import { listChildren } from '@/server/data/children'
 import { listGroups } from '@/server/data/groups'
-import { addChild, moveChild, newPassportLink } from '../actions'
+import { addChild, moveChild, newPassportLink, removeChild } from '../actions'
 
 type Group = { id: number; name: string }
 
@@ -87,6 +87,12 @@ export default async function ChildrenPage() {
               <input type="hidden" name="id" value={child.id} />
               <ConfirmButton message={t.newPassportConfirm} confirmLabel={t.newPassportLink} cancelLabel={t.cancel}>
                 {t.newPassportLink}
+              </ConfirmButton>
+            </ActionForm>
+            <ActionForm action={removeChild}>
+              <input type="hidden" name="id" value={child.id} />
+              <ConfirmButton message={t.deleteChildConfirm} confirmLabel={t.delete} cancelLabel={t.cancel}>
+                {t.deleteChild}
               </ConfirmButton>
             </ActionForm>
           </div>

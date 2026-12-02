@@ -17,6 +17,7 @@ vi.mock('@/server/data/groups', () => ({
   setGroupFacilitators: dal,
 }))
 vi.mock('@/server/data/passports', () => ({ rotatePassportToken: dal }))
+vi.mock('@/server/data/privacy', () => ({ deleteChild: dal, setRetentionDate: dal, deleteAllChildren: dal }))
 vi.mock('@/server/data/staff', () => ({ createStaff: dal, setStaffPassword: dal, deleteStaff: dal }))
 const actions = await import('./actions')
 
@@ -40,6 +41,7 @@ for (const [key, value] of Object.entries({
   maxScore: '3',
   position: '1',
   active: 'on',
+  retentionDate: '2027-06-30',
 })) {
   form.set(key, value)
 }
