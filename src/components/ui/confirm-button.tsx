@@ -8,6 +8,7 @@ type Props = {
   message: string
   confirmLabel: string
   pendingLabel?: string
+  cancelLabel?: string
   className?: string
   'aria-label'?: string
 }
@@ -19,6 +20,7 @@ export function ConfirmButton({
   message,
   confirmLabel,
   pendingLabel = 'Working…',
+  cancelLabel = 'Cancel',
   className = 'secondary pill',
   ...rest
 }: Props) {
@@ -46,7 +48,7 @@ export function ConfirmButton({
           {confirmLabel}
         </SubmitButton>
         <button ref={cancel} type="button" className="secondary pill" onClick={() => setOpen(false)}>
-          Cancel
+          {cancelLabel}
         </button>
       </div>
     </div>
