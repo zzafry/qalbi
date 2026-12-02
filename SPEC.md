@@ -143,8 +143,8 @@ DB:     npx supabase db push   # apply migrations in supabase/migrations
 ```
 app/
   (participant)/       → home, today, learn, listen, submit, passport, exercises, feedback
-  teacher/             → dashboard, queue, review, live-log, day1 (attendance), independent, day2, logbook, approve
-  admin/               → participants, content, rubric, reports (+ CSV), privacy, settings
+  teacher/             → dashboard, queue, review, live-log, day1 (attendance), independent, day2, logbook, content, approve
+  admin/               → participants, rubric, reports (+ CSV), privacy, settings
   k/page.tsx           → QR card login (client component)
   login/page.tsx       → staff email + password login
   api/cron/            → keep-alive and retention purge (Vercel Cron)

@@ -33,8 +33,8 @@
   --tab-bar: 76px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  --font-body: var(--font-source-sans), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: var(--font-lexend), var(--font-body);
+  --font-body: var(--font-source-sans), var(--font-arabic), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: var(--font-lexend), var(--font-source-sans), var(--font-arabic), system-ui, sans-serif;
 
   font-family: var(--font-body);
   font-size: 20px;
@@ -320,6 +320,67 @@ td .choice { min-height: 48px; }
 
 .welcome-art { display: grid; place-items: center; width: 120px; height: 120px; margin: 0 auto; border-radius: 36px; background: var(--green-700); color: var(--white); box-shadow: var(--shadow-lg); transform: rotate(-4deg); }
 
+
+/* ─── Rich notes (topic notes: editor and learner view share this look) ── */
+.rich { display: flex; flex-direction: column; gap: var(--space-3); overflow-wrap: anywhere; line-height: 1.9; } /* room for harakat */
+.rich > * { margin: 0; }
+.rich :is(p, li, h2, h3, blockquote) { unicode-bidi: plaintext; text-align: start; } /* Arabic lines read right-to-left */
+.rich h2 { font-size: 1.35rem; margin-top: var(--space-2); }
+.rich h3 { font-size: 1.12rem; color: var(--green-700); }
+.rich mark { background: var(--gold-100); color: inherit; padding: 0 0.15em; border-radius: 4px; box-shadow: inset 0 -0.35em 0 #f6dc8f; }
+.rich ul, .rich ol { padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--space-1); }
+.rich blockquote { padding: var(--space-3) var(--space-4); border-left: 4px solid var(--green-700); background: var(--green-50); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.rich hr { border: 0; border-top: 1px solid var(--line); width: 100%; }
+.approve-notes .rich { font-size: 0.9rem; max-height: 24rem; overflow-y: auto; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+
+.editor { display: flex; flex-direction: column; border: 2px solid #8a8f8c; border-radius: var(--radius); background: var(--white); overflow: hidden; }
+.editor:focus-within { border-color: var(--green-700); outline: 3px solid var(--green-100); }
+.editor-label { padding: var(--space-3) var(--space-4) 0; font-weight: 600; }
+.editor-toolbar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--space-1); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); background: var(--white); }
+.editor-toolbar .tool { min-height: 40px; min-width: 40px; padding: 0 var(--space-2); font-size: 0.8rem; color: var(--green-900); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.editor-toolbar .tool[aria-pressed='true'] { color: var(--white); background: var(--green-700); border-color: var(--green-700); }
+.editor-toolbar .tool-group { display: inline-flex; gap: var(--space-1); margin-left: auto; }
+.editor-surface { min-height: 16rem; padding: var(--space-4) var(--space-5); outline: none; font-size: 1rem; }
+.editor-surface:focus-visible { outline: none; border-radius: 0; }
+@media (hover: hover) {
+  .editor-toolbar .tool:not(:disabled):hover { background: var(--green-50); border-color: var(--green-700); }
+  .editor-toolbar .tool[aria-pressed='true']:hover { background: var(--green-700); }
+}
+
+/* ─── Surah/ayah scroll wheels ───────────────────────────────────────── */
+.ayah-picker { display: flex; flex-direction: column; gap: var(--space-3); }
+.wheels { display: grid; grid-template-columns: 3fr 2fr; gap: var(--space-2); }
+.wheel-col { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.wheel-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.wheel { position: relative; height: 220px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--white); overflow: hidden; }
+.wheel::before { /* the highlighted middle row */
+  content: ''; position: absolute; left: 6px; right: 6px; top: 86px; height: 44px; pointer-events: none;
+  background: var(--green-50); border: 2px solid var(--green-700); border-radius: var(--radius-sm);
+}
+.wheel::after { /* fade top and bottom like a phone wheel */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(var(--white), transparent 30%, transparent 70%, var(--white));
+}
+.wheel-scroll { position: relative; height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; padding: 86px 0; scrollbar-width: none; overscroll-behavior: contain; cursor: grab; touch-action: pan-y; }
+.wheel-scroll::-webkit-scrollbar { display: none; }
+.wheel-scroll.dragging { cursor: grabbing; scroll-snap-type: none; }
+.wheel-scroll:focus-visible { outline: 3px solid var(--gold-700); outline-offset: -3px; border-radius: var(--radius); }
+.wheel-item { height: 44px; display: flex; align-items: center; justify-content: center; padding: 0 var(--space-2); scroll-snap-align: start; font-size: 0.95rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: none; position: relative; }
+.wheel-item.selected { font-weight: 700; color: var(--green-900); }
+.editor-panel { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); border-bottom: 1px solid var(--line); background: var(--cream); }
+
+/* ▶ ayah play buttons inside notes */
+.rich button[data-ayah] {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 2px 12px; margin: 0 2px; vertical-align: middle;
+  font-size: 0.8em; font-weight: 700; line-height: 1.2; color: var(--green-900); background: var(--green-100);
+  border: 1px solid var(--green-700); border-radius: 999px; unicode-bidi: isolate; direction: ltr;
+}
+.rich button[data-ayah][data-playing] { color: var(--white); background: var(--green-700); }
+.editor-surface button[data-ayah] { cursor: default; }
+@media (hover: hover) {
+  .rich button[data-ayah]:hover { background: var(--green-50); }
+  .rich button[data-ayah][data-playing]:hover { background: var(--green-700); }
+}
 
 /* ─── Audio player (Listen, Recorder playback) ─────────────────────────── */
 .player { display: flex; align-items: center; gap: var(--space-3); }

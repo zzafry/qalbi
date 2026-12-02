@@ -1,9 +1,12 @@
 import { Trash2 } from 'lucide-react'
 import { AutoSubmitForm } from '@/components/AutoSubmitForm'
 import { ConfirmButton } from '@/components/ConfirmButton'
+import { RichTextEditor } from '@/components/RichTextEditor'
 import { SubmitButton } from '@/components/SubmitButton'
 import { requireRole } from '@/lib/auth'
-import { addAudio, addExercise, deleteItem, saveTopic } from './actions'
+import { firstSurahIn } from '@/lib/quran'
+import { AudioAdder } from './AudioAdder'
+import { addExercise, deleteItem, saveTopic } from './actions'
 
 type Topic = { id: number; title_en: string; surah_range: string; notes_ms: string; notes_en: string; approved_at: string | null }
 type Audio = { id: number; topic_id: number; surah: string; url: string; approved_at: string | null }
@@ -23,8 +26,8 @@ function DeleteButton({ table, id }: { table: string; id: number }) {
   )
 }
 
-export default async function Content({ searchParams }: PageProps<'/admin/content'>) {
-  const { supabase } = await requireRole('admin')
+export default async function Content({ searchParams }: PageProps<'/teacher/content'>) {
+  const { supabase } = await requireRole('teacher', 'admin')
   const q = (await searchParams) as { topic?: string }
   const [topics, audio, exercises] = await Promise.all([
     supabase.from('topics').select('id, title_en, surah_range, notes_ms, notes_en, approved_at').order('id'),
@@ -69,23 +72,19 @@ export default async function Content({ searchParams }: PageProps<'/admin/conten
         <p className="muted small">{topic.surah_range}</p>
         <form action={saveTopic} className="stack">
           <input type="hidden" name="id" value={topic.id} />
-          <div className="grid-2">
-            <label>
-              Notes (BM)
-              <textarea name="notes_ms" rows={8} defaultValue={topic.notes_ms} />
-            </label>
-            <label>
-              Notes (EN)
-              <textarea name="notes_en" rows={8} defaultValue={topic.notes_en} />
-            </label>
-          </div>
+          <p className="muted small">
+            Type or paste your notes (from Notion, Word or Google Docs), then use the toolbar: <strong>Title</strong>, <strong>Subtitle</strong>, bold, italic,
+            highlight, lists, quotes and <strong>▶ Ayah</strong> play buttons. Arabic can be mixed in and reads right-to-left on its own line.
+          </p>
+          <RichTextEditor key={`ms-${topic.id}`} name="notes_ms" label="Notes (BM)" lang="ms" defaultValue={topic.notes_ms} startSurah={firstSurahIn(topic.surah_range) ?? 1} />
+          <RichTextEditor key={`en-${topic.id}`} name="notes_en" label="Notes (EN)" lang="en" defaultValue={topic.notes_en} startSurah={firstSurahIn(topic.surah_range) ?? 1} />
           <SubmitButton pendingLabel="Saving…">Save notes</SubmitButton>
         </form>
       </section>
 
       <section className="card stack">
         <h2>Model audio</h2>
-        <p className="muted small">Link to Mishary Alafasy’s recitation from Quran.com / EveryAyah (SPEC Decision 5). Don’t upload copies.</p>
+        <p className="muted small">Scroll the wheels to a surah, and pick one ayah or the whole surah. Press Listen to check it, then add it. Mishary Alafasy’s recitation is linked, not copied (SPEC Decision 5).</p>
         {topicAudio.map((a) => (
           <div key={a.id} className="stack-sm" style={{ borderTop: '1px solid var(--line)', paddingTop: 'var(--space-3)' }}>
             <div className="row between">
@@ -98,20 +97,7 @@ export default async function Content({ searchParams }: PageProps<'/admin/conten
             <audio controls preload="none" src={a.url} />
           </div>
         ))}
-        <form action={addAudio} className="grid-2">
-          <input type="hidden" name="topic_id" value={topic.id} />
-          <label>
-            Surah
-            <input name="surah" placeholder="e.g. al-Nas" required />
-          </label>
-          <label>
-            Audio link
-            <input name="url" type="url" placeholder="https://…mp3" required />
-          </label>
-          <SubmitButton className="secondary" pendingLabel="Adding…">
-            Add audio
-          </SubmitButton>
-        </form>
+        <AudioAdder key={topic.id} topicId={topic.id} startSurah={firstSurahIn(topic.surah_range) ?? 1} />
       </section>
 
       <section className="card stack">

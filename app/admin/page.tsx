@@ -4,7 +4,7 @@ import { requireRole } from '@/lib/auth'
 
 const sections = [
   ['/admin/participants', Users, 'Participants', 'Register with consent, print and reprint QR cards'],
-  ['/admin/content', SquarePen, 'Content', 'Topic notes, model audio links and extra exercises'],
+  ['/teacher/content', SquarePen, 'Content', 'Topic notes, model audio links and extra exercises'],
   ['/admin/rubric', Star, 'Rubric', 'Assessment criteria and score scale'],
   ['/admin/reports', BarChart3, 'Reports', 'KPIs, graduation list, CSV and print'],
   ['/admin/privacy', ShieldCheck, 'Privacy', 'Delete recordings on request or after retention'],

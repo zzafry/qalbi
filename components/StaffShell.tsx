@@ -10,13 +10,13 @@ const TEACHING: NavLink[] = [
   { href: '/teacher/independent', label: 'Independent use', icon: 'independent' },
   { href: '/teacher/day2', label: 'Day 2 follow-up', icon: 'day2' },
   { href: '/teacher/logbook', label: 'Log Book', icon: 'logbook' },
+  { href: '/teacher/content', label: 'Content', icon: 'content' },
   { href: '/teacher/approve', label: 'Approve content', icon: 'approve' },
 ]
 
 const ADMIN: NavLink[] = [
   { href: '/admin', label: 'Admin home', icon: 'dashboard' },
   { href: '/admin/participants', label: 'Participants', icon: 'participants' },
-  { href: '/admin/content', label: 'Content', icon: 'content' },
   { href: '/admin/rubric', label: 'Rubric', icon: 'rubric' },
   { href: '/admin/reports', label: 'Reports', icon: 'reports' },
   { href: '/admin/privacy', label: 'Privacy', icon: 'privacy' },

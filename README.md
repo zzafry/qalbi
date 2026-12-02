@@ -92,8 +92,8 @@ Also built: Today's target and practice ticks, extra exercises, the feedback for
 
 ```
 app/(participant)/   home, today, learn, listen, submit, passport, exercises, feedback
-app/teacher/         dashboard, queue, review/[id], live-log, day1 (attendance), independent, day2, logbook, approve
-app/admin/           participants, content, rubric, reports (+ csv), privacy, settings
+app/teacher/         dashboard, queue, review/[id], live-log, day1 (attendance), independent, day2, logbook, content, approve
+app/admin/           participants, rubric, reports (+ csv), privacy, settings
 app/k/               QR card login
 app/login/           staff login
 app/api/cron/        keep-alive for the free Supabase project
