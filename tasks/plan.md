@@ -28,9 +28,9 @@ Nobody owns a task. Whoever is free takes the next open task whose dependencies 
 
 | Task | Needs merged first | Can run in parallel with |
 |---|---|---|
-| 1.1 Tooling | — | nothing, merge it fast |
-| 1.2 Database | 1.1 | 1.4 |
-| 1.4 Remove Supabase | 1.1 | 1.2 |
+| 1.4 Remove Supabase | — | nothing (done first, so 1.1 moves far fewer files) |
+| 1.1 Tooling | 1.4 | nothing, merge it fast |
+| 1.2 Database | 1.1 | 2.3, 2.4 |
 | 1.3 Staff login | 1.2 | 2.3, 2.4 |
 | 2.1 Learn and Listen | 1.2 | 2.3, 2.4, Step 3 |
 | 2.2 Content and Approve | 1.3 | Step 3 |
@@ -74,7 +74,7 @@ Everything else depends on this. One PR per task.
 - [ ] 1.1 **Tooling:** move to pnpm, `src/` layout, TypeScript 6, Prettier, Tailwind 4, `pnpm check`, `.nvmrc`, and a GitHub Actions `check` workflow (format, lint, typecheck, test, build). Delete `vercel.json` (the keep-alive cron isn't needed on Neon).
 - [ ] 1.2 **Database:** Prisma 7 + `prisma.config.ts`, the full schema from SPEC "Data model", the first migration, and a seed (proposal topics, draft checklist, first admin from env). The Vercel build runs `pnpm db:deploy`.
 - [ ] 1.3 **Staff login:** Better Auth (email + password, sign-up disabled), `/login`, `requireTeacher` / `requireAdmin`, and access tests.
-- [ ] 1.4 **Remove Supabase:** delete `lib/supabase`, `proxy.ts`, `supabase/`, and the participant, recording, queue, today, independent and Day 2 code. Keep `strings.ts`, the PR #1 components and `lib/quran.ts`.
+- [x] 1.4 **Remove Supabase:** delete `lib/supabase`, `proxy.ts`, `supabase/`, and the participant, recording, queue, today, independent and Day 2 code. Keep `strings.ts`, the PR #1 components and `lib/quran.ts`.
   - **Acceptance:** `pnpm check` and `pnpm build` pass, a seeded admin can log in on the preview link, and a logged-out request to every teacher/admin Server Action is rejected.
 
 ## Step 2: Public pages and content (5–8 Dec)
