@@ -5,7 +5,7 @@ import { EditorContent, useEditor, useEditorState } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import { Bold, Highlighter, Italic, List, ListOrdered, Play, Quote, Redo2, Undo2 } from 'lucide-react'
 import { useState } from 'react'
-import { AyahPicker } from '@/components/AyahPicker'
+import { AyahPicker } from '@/components/content/ayah-picker'
 import { plainToHtml } from '@/lib/notes-format'
 import { Ayah } from '@/lib/tiptap-ayah'
 
@@ -48,18 +48,59 @@ export function RichTextEditor({ name, label, defaultValue, lang, startSurah = 1
         : null,
   })
 
-  const tools = editor && state
-    ? [
-        { label: 'Title', text: 'Title', on: state.title, run: () => editor.chain().focus().toggleHeading({ level: 2 }).run() },
-        { label: 'Subtitle', text: 'Subtitle', on: state.subtitle, run: () => editor.chain().focus().toggleHeading({ level: 3 }).run() },
-        { label: 'Bold', icon: <Bold size={18} />, on: state.bold, run: () => editor.chain().focus().toggleBold().run() },
-        { label: 'Italic', icon: <Italic size={18} />, on: state.italic, run: () => editor.chain().focus().toggleItalic().run() },
-        { label: 'Highlight', icon: <Highlighter size={18} />, on: state.highlight, run: () => editor.chain().focus().toggleHighlight().run() },
-        { label: 'Bullet list', icon: <List size={18} />, on: state.bullets, run: () => editor.chain().focus().toggleBulletList().run() },
-        { label: 'Numbered list', icon: <ListOrdered size={18} />, on: state.numbers, run: () => editor.chain().focus().toggleOrderedList().run() },
-        { label: 'Quote', icon: <Quote size={18} />, on: state.quote, run: () => editor.chain().focus().toggleBlockquote().run() },
-      ]
-    : []
+  const tools =
+    editor && state
+      ? [
+          {
+            label: 'Title',
+            text: 'Title',
+            on: state.title,
+            run: () => editor.chain().focus().toggleHeading({ level: 2 }).run(),
+          },
+          {
+            label: 'Subtitle',
+            text: 'Subtitle',
+            on: state.subtitle,
+            run: () => editor.chain().focus().toggleHeading({ level: 3 }).run(),
+          },
+          {
+            label: 'Bold',
+            icon: <Bold size={18} />,
+            on: state.bold,
+            run: () => editor.chain().focus().toggleBold().run(),
+          },
+          {
+            label: 'Italic',
+            icon: <Italic size={18} />,
+            on: state.italic,
+            run: () => editor.chain().focus().toggleItalic().run(),
+          },
+          {
+            label: 'Highlight',
+            icon: <Highlighter size={18} />,
+            on: state.highlight,
+            run: () => editor.chain().focus().toggleHighlight().run(),
+          },
+          {
+            label: 'Bullet list',
+            icon: <List size={18} />,
+            on: state.bullets,
+            run: () => editor.chain().focus().toggleBulletList().run(),
+          },
+          {
+            label: 'Numbered list',
+            icon: <ListOrdered size={18} />,
+            on: state.numbers,
+            run: () => editor.chain().focus().toggleOrderedList().run(),
+          },
+          {
+            label: 'Quote',
+            icon: <Quote size={18} />,
+            on: state.quote,
+            run: () => editor.chain().focus().toggleBlockquote().run(),
+          },
+        ]
+      : []
 
   return (
     <div className="editor">
@@ -80,16 +121,37 @@ export function RichTextEditor({ name, label, defaultValue, lang, startSurah = 1
           </button>
         ))}
         {editor && (
-          <button type="button" className="tool" aria-pressed={picking} aria-expanded={picking} title="Add an ayah play button" onClick={() => setPicking(!picking)}>
+          <button
+            type="button"
+            className="tool"
+            aria-pressed={picking}
+            aria-expanded={picking}
+            title="Add an ayah play button"
+            onClick={() => setPicking(!picking)}
+          >
             <Play size={16} aria-hidden /> Ayah
           </button>
         )}
         {editor && state && (
           <span className="tool-group">
-            <button type="button" className="tool" aria-label="Undo" title="Undo" disabled={!state.undo} onClick={() => editor.chain().focus().undo().run()}>
+            <button
+              type="button"
+              className="tool"
+              aria-label="Undo"
+              title="Undo"
+              disabled={!state.undo}
+              onClick={() => editor.chain().focus().undo().run()}
+            >
               <Undo2 size={18} />
             </button>
-            <button type="button" className="tool" aria-label="Redo" title="Redo" disabled={!state.redo} onClick={() => editor.chain().focus().redo().run()}>
+            <button
+              type="button"
+              className="tool"
+              aria-label="Redo"
+              title="Redo"
+              disabled={!state.redo}
+              onClick={() => editor.chain().focus().redo().run()}
+            >
               <Redo2 size={18} />
             </button>
           </span>
@@ -97,8 +159,15 @@ export function RichTextEditor({ name, label, defaultValue, lang, startSurah = 1
       </div>
       {editor && picking && (
         <div className="editor-panel">
-          <p className="small muted">Put the cursor after your Arabic example, choose the ayah, then press Insert. Learners tap it to hear Alafasy recite it.</p>
-          <AyahPicker surah={ref.surah} ayah={ref.ayah} onChange={(surah, ayah) => setRef({ surah, ayah: ayah ?? 1 })} />
+          <p className="small muted">
+            Put the cursor after your Arabic example, choose the ayah, then press Insert. Learners tap it to hear
+            Alafasy recite it.
+          </p>
+          <AyahPicker
+            surah={ref.surah}
+            ayah={ref.ayah}
+            onChange={(surah, ayah) => setRef({ surah, ayah: ayah ?? 1 })}
+          />
           <div className="row">
             <button
               type="button"

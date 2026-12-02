@@ -1,7 +1,7 @@
 import { BookOpenText, Languages } from 'lucide-react'
 import Link from 'next/link'
 import { switchLanguage } from '@/app/actions'
-import { PrintButton } from '@/components/PrintButton'
+import { PrintButton } from '@/components/ui/print-button'
 import { getStrings } from '@/lib/i18n'
 
 // P9: BM/EN switch and Print on every page.

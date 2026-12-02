@@ -32,7 +32,11 @@ export const Ayah = Node.create({
 
   renderHTML({ node, HTMLAttributes }) {
     const ref = parseRef(String(node.attrs.ref ?? ''))
-    return ['button', mergeAttributes({ type: 'button' }, HTMLAttributes), ref ? `▶ ${refLabel(ref.surah, ref.ayah)}` : '▶']
+    return [
+      'button',
+      mergeAttributes({ type: 'button' }, HTMLAttributes),
+      ref ? `▶ ${refLabel(ref.surah, ref.ayah)}` : '▶',
+    ]
   },
 
   addCommands() {
@@ -40,7 +44,12 @@ export const Ayah = Node.create({
       insertAyah:
         (ref) =>
         ({ commands }) =>
-          parseRef(ref) ? commands.insertContent([{ type: this.name, attrs: { ref } }, { type: 'text', text: ' ' }]) : false,
+          parseRef(ref)
+            ? commands.insertContent([
+                { type: this.name, attrs: { ref } },
+                { type: 'text', text: ' ' },
+              ])
+            : false,
     }
   },
 })

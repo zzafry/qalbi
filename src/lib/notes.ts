@@ -6,12 +6,30 @@ import { parseRef } from '@/lib/quran'
 // Only what the editor toolbar can make. No links, images, scripts, styles or attributes.
 // The one exception is the ▶ ayah play button: <button type="button" data-ayah="106:4">, with a checked reference.
 const ALLOWED: sanitizeHtml.IOptions = {
-  allowedTags: ['p', 'br', 'h2', 'h3', 'strong', 'em', 'u', 's', 'mark', 'ul', 'ol', 'li', 'blockquote', 'hr', 'button'],
+  allowedTags: [
+    'p',
+    'br',
+    'h2',
+    'h3',
+    'strong',
+    'em',
+    'u',
+    's',
+    'mark',
+    'ul',
+    'ol',
+    'li',
+    'blockquote',
+    'hr',
+    'button',
+  ],
   allowedAttributes: { button: ['type', 'data-ayah'] },
   transformTags: {
     button: (_tag, attribs): sanitizeHtml.Tag => {
       const ref = parseRef(attribs['data-ayah'] ?? '')
-      return ref ? { tagName: 'button', attribs: { type: 'button', 'data-ayah': `${ref.surah}:${ref.ayah}` } } : { tagName: 'span', attribs: {} }
+      return ref
+        ? { tagName: 'button', attribs: { type: 'button', 'data-ayah': `${ref.surah}:${ref.ayah}` } }
+        : { tagName: 'span', attribs: {} }
     },
   },
 }

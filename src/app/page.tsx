@@ -1,5 +1,5 @@
 import { BookOpenText } from 'lucide-react'
-import { AppBar } from '@/components/AppBar'
+import { AppBar } from '@/components/public/app-bar'
 import { getStrings } from '@/lib/i18n'
 
 export default async function Welcome() {

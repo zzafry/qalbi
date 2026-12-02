@@ -2,7 +2,7 @@
 
 import { Pause, Play } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Wheel } from '@/components/Wheel'
+import { Wheel } from '@/components/ui/wheel'
 import { alafasyUrl, refLabel, SURAHS, surah } from '@/lib/quran'
 
 const WHOLE = 0 // "whole surah" row on the ayah wheel
@@ -38,7 +38,10 @@ export function AyahPicker({ surah: s, ayah, onChange, allowWhole = false }: Pro
     const el = (audio.current ??= new Audio())
     el.src = alafasyUrl(s, ayah)
     el.onended = el.onpause = () => setPlaying(false)
-    void el.play().then(() => setPlaying(true)).catch(() => setPlaying(false))
+    void el
+      .play()
+      .then(() => setPlaying(true))
+      .catch(() => setPlaying(false))
   }
 
   return (
@@ -50,7 +53,12 @@ export function AyahPicker({ surah: s, ayah, onChange, allowWhole = false }: Pro
           value={s}
           onChange={(next) => change(next, allowWhole ? null : 1)} // a new surah starts at ayah 1 (or whole)
         />
-        <Wheel label="Ayah" options={ayahOptions} value={ayah ?? WHOLE} onChange={(a) => change(s, a === WHOLE ? null : a)} />
+        <Wheel
+          label="Ayah"
+          options={ayahOptions}
+          value={ayah ?? WHOLE}
+          onChange={(a) => change(s, a === WHOLE ? null : a)}
+        />
       </div>
       <div className="row between">
         <strong>{refLabel(s, ayah)}</strong>

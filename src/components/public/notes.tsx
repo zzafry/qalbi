@@ -1,4 +1,4 @@
-import { AyahArea } from '@/components/AyahArea'
+import { AyahArea } from '@/components/public/ayah-area'
 import { cleanNotes } from '@/lib/notes'
 
 // Shows formatted topic notes. The HTML is sanitised on the server, so only the editor's formatting survives.

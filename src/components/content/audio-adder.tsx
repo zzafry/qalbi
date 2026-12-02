@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { AyahPicker } from '@/components/AyahPicker'
-import { SubmitButton } from '@/components/SubmitButton'
+import { AyahPicker } from '@/components/content/ayah-picker'
+import { SubmitButton } from '@/components/ui/submit-button'
 
 // Pick a surah (and optionally one ayah) on the wheels; the server builds the Alafasy link, so nobody pastes URLs.
 type Props = { topicId: number; startSurah: number; addAudio: (form: FormData) => Promise<void> }
