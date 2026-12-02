@@ -78,12 +78,12 @@ Everything else depends on this. One PR per task.
   - **Acceptance:** `pnpm check` and `pnpm build` pass, a seeded admin can log in on the preview link, and a logged-out request to every teacher/admin Server Action is rejected.
 - [x] 1.4 **Remove Supabase:** delete `lib/supabase`, `proxy.ts`, `supabase/`, and the participant, recording, queue, today, independent and Day 2 code. Keep `strings.ts`, the PR #1 components and `lib/quran.ts`.
 
-## Step 2: Public pages and content (5–8 Dec)
+## Step 2: Public pages and content (5–8 Dec) ✅ code done; content from the committee pending
 
-- [ ] 2.1 **Learn and Listen, public:** levels → topics, no lock, projector-friendly type, Amiri Quran, ▶ ayah buttons. Cached with `"use cache"` + `cacheTag`.
-- [ ] 2.2 **Content editor and Approve** ported to Prisma: rich notes (PR #1), surah/ayah audio picker, approval resets on edit, can't approve your own edit.
-- [ ] 2.3 **Child-friendly theme:** Tailwind tokens, colours, big buttons, BM/EN switch.
-- [ ] 2.4 **Blind Mouse page** `/play/blind-mouse`: title, the activity's level, and "coming soon". No game logic yet (SPEC Decision 7).
+- [x] 2.1 **Learn and Listen, public:** levels → topics, no lock, projector-friendly type, Amiri Quran, ▶ ayah buttons. Cached with `"use cache"` + `cacheTag`.
+- [x] 2.2 **Content editor and Approve** ported to Prisma: rich notes (PR #1), surah/ayah audio picker, approval resets on edit, can't approve your own edit.
+- [x] 2.3 **Child-friendly theme:** Tailwind tokens, colours, big buttons, BM/EN switch.
+- [x] 2.4 **Blind Mouse page** `/play/blind-mouse`: title, the activity's level, and "coming soon". No game logic yet (SPEC Decision 7).
 
 ## Step 3: The day's facilitator flow (5–9 Dec) ✅ code done; acceptance test on a phone pending
 

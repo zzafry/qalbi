@@ -1,15 +1,17 @@
 'use server'
 
-import { refresh } from 'next/cache'
+import { refresh, updateTag } from 'next/cache'
 import { z } from 'zod'
 import type { ActionResult } from '@/lib/action-result'
 import { getStrings } from '@/lib/i18n'
+import { newTopicSchema } from '@/lib/validation/content'
 import { childGroupSchema, childSchema, groupSchema, idSchema } from '@/lib/validation/children'
 import { criterionSchema } from '@/lib/validation/records'
 import { passwordSchema, staffSchema } from '@/lib/validation/staff'
 import { requireAdmin } from '@/server/auth-guard'
 import { createCriterion, updateCriterion } from '@/server/data/checklist'
 import { createChild, setChildGroup } from '@/server/data/children'
+import { CONTENT_TAG, createTopic, deleteTopic } from '@/server/data/content'
 import { createGroup, deleteGroup, renameGroup, setGroupFacilitators } from '@/server/data/groups'
 import { createStaff, deleteStaff, setStaffPassword } from '@/server/data/staff'
 
@@ -128,5 +130,28 @@ export async function editCriterion(_: unknown, form: FormData): Promise<ActionR
   const parsed = parseCriterion(form)
   if (!id.success || !parsed.success) return fail('invalidInput')
   await updateCriterion(id.data, parsed.data)
+  return done()
+}
+
+export async function addTopic(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireAdmin()
+  const parsed = newTopicSchema.safeParse({
+    level: form.get('level'),
+    titleMs: form.get('titleMs'),
+    titleEn: form.get('titleEn'),
+    surahRange: form.get('surahRange') ?? '',
+  })
+  if (!parsed.success) return fail('invalidInput')
+  await createTopic(parsed.data.level, parsed.data.titleMs, parsed.data.titleEn, parsed.data.surahRange)
+  updateTag(CONTENT_TAG)
+  return done()
+}
+
+export async function removeTopic(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireAdmin()
+  const id = idSchema.safeParse(form.get('id'))
+  if (!id.success) return fail('invalidInput')
+  await deleteTopic(id.data)
+  updateTag(CONTENT_TAG)
   return done()
 }

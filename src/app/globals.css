@@ -1,7 +1,23 @@
 @import 'tailwindcss';
 
-/* QALBI styles. The old hand-written design system below stays until task 2.3 replaces it with Tailwind tokens
-   in @theme. Unlayered rules here win over Tailwind's layered utilities. */
+/* QALBI theme. Brand and level colours are Tailwind tokens (@theme), so new code can use utilities such as
+   bg-intermediate-soft or text-advanced. Every colour pair below meets WCAG AA (4.5:1) for text.
+   shortcut: the older hand-written classes further down still use the --green/--gold variables; move them to
+   utilities when a page is redesigned, not all at once. Unlayered rules here win over Tailwind's utilities. */
+@theme {
+  --color-brand: #0b6b45;
+  --color-brand-dark: #063b27;
+  --color-sun: #c89211;
+  --color-cream: #faf7ee;
+  /* One colour per level, so children can tell Basic, Intermediate and Advanced apart (always with a label). */
+  --color-basic: #0b6b45;
+  --color-basic-soft: #e3f2ea;
+  --color-intermediate: #1d4ed8;
+  --color-intermediate-soft: #dbeafe;
+  --color-advanced: #6d28d9;
+  --color-advanced-soft: #ede9fe;
+}
+
 :root {
   --green-900: #063b27;
   --green-700: #0b6b45; /* primary: 6.6:1 on white */
@@ -1607,4 +1623,48 @@ td .choice {
 .chips .badge {
   min-height: 44px;
   text-decoration: none;
+}
+
+/* ─── Levels and projector (public pages) ──────────────────────────────── */
+.level-basic {
+  --level: var(--color-basic);
+  --level-soft: var(--color-basic-soft);
+}
+.level-intermediate {
+  --level: var(--color-intermediate);
+  --level-soft: var(--color-intermediate-soft);
+}
+.level-advanced {
+  --level: var(--color-advanced);
+  --level-soft: var(--color-advanced-soft);
+}
+.card:is(.level-basic, .level-intermediate, .level-advanced),
+.tile:is(.level-basic, .level-intermediate, .level-advanced) {
+  border-left: 8px solid var(--level);
+}
+:is(.tile, .card):is(.level-basic, .level-intermediate, .level-advanced) .icon-circle,
+.badge:is(.level-basic, .level-intermediate, .level-advanced) {
+  background: var(--level-soft);
+  color: var(--level);
+}
+.card:is(.level-basic, .level-intermediate, .level-advanced) h2 {
+  color: var(--level);
+}
+.tile:is(.level-basic, .level-intermediate, .level-advanced) {
+  min-height: 120px;
+  font-size: 1.4rem;
+}
+
+/* Learn and Listen are projected during teaching sessions: wider, bigger text on large screens. */
+@media (min-width: 1024px) {
+  .page.projector {
+    max-width: 64rem;
+    font-size: 1.25rem;
+  }
+  .projector h1 {
+    font-size: 2.4rem;
+  }
+  .projector .rich {
+    font-size: 1.2em;
+  }
 }
