@@ -1,14 +1,22 @@
 'use server'
 
 import { refresh } from 'next/cache'
+import { z } from 'zod'
 import type { ActionResult } from '@/lib/action-result'
 import { getStrings } from '@/lib/i18n'
 import { childGroupSchema, childSchema, groupSchema, idSchema } from '@/lib/validation/children'
+import { criterionSchema } from '@/lib/validation/records'
+import { passwordSchema, staffSchema } from '@/lib/validation/staff'
 import { requireAdmin } from '@/server/auth-guard'
+import { createCriterion, updateCriterion } from '@/server/data/checklist'
 import { createChild, setChildGroup } from '@/server/data/children'
-import { createGroup, deleteGroup, renameGroup } from '@/server/data/groups'
+import { createGroup, deleteGroup, renameGroup, setGroupFacilitators } from '@/server/data/groups'
+import { createStaff, deleteStaff, setStaffPassword } from '@/server/data/staff'
 
-async function fail(key: 'invalidInput' | 'nameTaken'): Promise<ActionResult> {
+const userIdSchema = z.string().min(1).max(64)
+const userIdsSchema = z.array(userIdSchema).max(50)
+
+async function fail(key: 'invalidInput' | 'nameTaken' | 'emailTaken'): Promise<ActionResult> {
   const { t } = await getStrings()
   return { ok: false, error: t[key] }
 }
@@ -58,4 +66,67 @@ export async function moveChild(_: unknown, form: FormData): Promise<ActionResul
   const parsed = childGroupSchema.safeParse({ id: form.get('id'), groupId: form.get('groupId') })
   if (!parsed.success) return fail('invalidInput')
   return (await setChildGroup(parsed.data.id, parsed.data.groupId)) ? done() : fail('invalidInput')
+}
+
+export async function assignFacilitators(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireAdmin()
+  const id = idSchema.safeParse(form.get('id'))
+  const userIds = userIdsSchema.safeParse(form.getAll('userId'))
+  if (!id.success || !userIds.success) return fail('invalidInput')
+  return (await setGroupFacilitators(id.data, userIds.data)) ? done() : fail('invalidInput')
+}
+
+export async function addStaff(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireAdmin()
+  const parsed = staffSchema.safeParse({
+    name: form.get('name'),
+    email: form.get('email'),
+    role: form.get('role'),
+    password: form.get('password'),
+  })
+  if (!parsed.success) return fail('invalidInput')
+  return (await createStaff(parsed.data)) ? done() : fail('emailTaken')
+}
+
+export async function changeStaffPassword(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireAdmin()
+  const userId = userIdSchema.safeParse(form.get('userId'))
+  const password = passwordSchema.safeParse(form.get('password'))
+  if (!userId.success || !password.success) return fail('invalidInput')
+  await setStaffPassword(userId.data, password.data)
+  return done()
+}
+
+export async function removeStaff(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireAdmin()
+  const userId = userIdSchema.safeParse(form.get('userId'))
+  if (!userId.success) return fail('invalidInput')
+  return (await deleteStaff(userId.data)) ? done() : fail('invalidInput')
+}
+
+function parseCriterion(form: FormData) {
+  return criterionSchema.safeParse({
+    nameMs: form.get('nameMs'),
+    nameEn: form.get('nameEn'),
+    maxScore: form.get('maxScore'),
+    position: form.get('position'),
+    active: form.get('active'),
+  })
+}
+
+export async function addCriterion(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireAdmin()
+  const parsed = parseCriterion(form)
+  if (!parsed.success) return fail('invalidInput')
+  await createCriterion(parsed.data)
+  return done()
+}
+
+export async function editCriterion(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireAdmin()
+  const id = idSchema.safeParse(form.get('id'))
+  const parsed = parseCriterion(form)
+  if (!id.success || !parsed.success) return fail('invalidInput')
+  await updateCriterion(id.data, parsed.data)
+  return done()
 }

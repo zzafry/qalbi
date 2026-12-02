@@ -189,7 +189,8 @@ pnpm db:seed        # topics from the proposal, default checklist, first admin
 3. **Blind Mouse rules:** board, cards, scoring, timing. Waiting for the games team.
 4. **Retention:** when are children's names and guardian details deleted? Proposed: 30 Jun 2027, keeping anonymous counts for reports.
 5. **Pre/post checklist:** the real criteria from the Bureau of Teachers. Until then a draft is seeded.
-6. **Groups:** how many groups, and which facilitators lead each?
+6. **Groups:** how many groups, and which facilitators lead each? Admins create and name groups freely, so any answer fits (up to 30 children, proposal "Targeted Participants").
 7. **Content approver:** which ustaz or teacher signs off the notes and audio?
 8. **Module examples:** every "Contoh" in the module document is blank. We need the examples (ayah references) to add ▶ buttons.
 9. **Maintenance after the programme:** who owns the Vercel and Neon accounts and updates dependencies after December?
+10. **Child feedback form:** which questions does the child answer? Until then QALBI asks 3 draft questions with 3 faces (no / okay / yes): did you enjoy today, did you like the games, do you want to learn more Qur'an (`src/lib/feedback.ts`).

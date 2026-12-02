@@ -85,16 +85,16 @@ Everything else depends on this. One PR per task.
 - [ ] 2.3 **Child-friendly theme:** Tailwind tokens, colours, big buttons, BM/EN switch.
 - [ ] 2.4 **Blind Mouse page** `/play/blind-mouse`: title, the activity's level, and "coming soon". No game logic yet (SPEC Decision 7).
 
-## Step 3: The day's facilitator flow (5–9 Dec)
+## Step 3: The day's facilitator flow (5–9 Dec) ✅ code done; acceptance test on a phone pending
 
-- [ ] 3.1 **Children and groups (admin)**, in two PRs:
-  - [/] 3.1a Groups (add, rename, delete) and children (register with guardian consent, assign a group). Up to 30 children, shown as a counter, not enforced.
-  - [ ] 3.1b Staff accounts (SPEC A2: admin creates teacher and admin accounts) and assigning facilitators to groups.
-- [ ] 3.2 **My group (teacher):** one row per child with status chips; attendance in one tap.
-- [ ] 3.3 **Pre/post assessment** with the editable checklist, plus the checklist editor (admin).
-- [ ] 3.4 **Activity ticks** (QALBI intro, Hearing, Sight, Touch, Smell, group recitation) with notes.
-- [ ] 3.5 **Checkpoint decision per level** and the smiley-face feedback form.
-- [ ] 3.6 **Log Book** for the 3 teaching sessions.
+- [x] 3.1 **Children and groups (admin)**:
+  - [x] 3.1a Groups (add, rename, delete) and children (register with guardian consent, assign a group). Up to 30 children, shown as a counter, not enforced.
+  - [x] 3.1b Staff accounts (SPEC A2: admin creates teacher and admin accounts) and assigning facilitators to groups.
+- [x] 3.2 **My group (teacher):** one row per child with status chips; attendance in one tap.
+- [x] 3.3 **Pre/post assessment** with the editable checklist, plus the checklist editor (admin).
+- [x] 3.4 **Activity ticks** (QALBI intro, Hearing, Sight, Touch, Smell, group recitation) with notes.
+- [x] 3.5 **Checkpoint decision per level** and the smiley-face feedback form.
+- [x] 3.6 **Log Book** for the 3 teaching sessions.
   - **Acceptance:** on a phone, a facilitator records one child's whole day in under 2 minutes in total.
 
 ## Step 4: Passports and reports (8–10 Dec)

@@ -1,17 +1,18 @@
-import { AdminNav } from '@/components/admin/admin-nav'
+import { StaffNav } from '@/components/staff/staff-nav'
 import { ActionForm } from '@/components/ui/action-form'
 import { ConfirmButton } from '@/components/ui/confirm-button'
 import { SubmitButton } from '@/components/ui/submit-button'
 import { getStrings } from '@/lib/i18n'
 import { listGroups } from '@/server/data/groups'
-import { addGroup, editGroup, removeGroup } from '../actions'
+import { listStaff } from '@/server/data/staff'
+import { addGroup, assignFacilitators, editGroup, removeGroup } from '../actions'
 
 export default async function GroupsPage() {
-  const groups = await listGroups()
+  const [groups, staff] = await Promise.all([listGroups(), listStaff()])
   const { t } = await getStrings()
   return (
     <main className="page stack">
-      <AdminNav t={t} />
+      <StaffNav t={t} isAdmin />
       <h1>{t.groups}</h1>
 
       <ActionForm action={addGroup} className="card stack-sm">
@@ -31,6 +32,27 @@ export default async function GroupsPage() {
               <span className="visually-hidden">{t.groupName}</span>
               <input name="name" defaultValue={group.name} maxLength={40} required />
             </label>
+            <SubmitButton className="secondary pill" pendingLabel={t.saving}>
+              {t.save}
+            </SubmitButton>
+          </ActionForm>
+          <ActionForm action={assignFacilitators} className="stack-sm">
+            <input type="hidden" name="id" value={group.id} />
+            <fieldset className="choices inline">
+              <legend>{t.facilitators}</legend>
+              {staff.length === 0 && <p className="muted small">{t.noStaff}</p>}
+              {staff.map((user) => (
+                <label key={user.id} className="choice">
+                  <input
+                    type="checkbox"
+                    name="userId"
+                    value={user.id}
+                    defaultChecked={group.facilitators.some((f) => f.id === user.id)}
+                  />
+                  {user.name}
+                </label>
+              ))}
+            </fieldset>
             <SubmitButton className="secondary pill" pendingLabel={t.saving}>
               {t.save}
             </SubmitButton>

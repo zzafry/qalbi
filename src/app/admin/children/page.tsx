@@ -1,4 +1,4 @@
-import { AdminNav } from '@/components/admin/admin-nav'
+import { StaffNav } from '@/components/staff/staff-nav'
 import { ActionForm } from '@/components/ui/action-form'
 import { SubmitButton } from '@/components/ui/submit-button'
 import { TARGET_CHILDREN } from '@/config/site'
@@ -30,7 +30,7 @@ export default async function ChildrenPage() {
   const today = klDate()
   return (
     <main className="page stack">
-      <AdminNav t={t} />
+      <StaffNav t={t} isAdmin />
       <div className="row between">
         <h1>{t.children}</h1>
         <span className="badge">
