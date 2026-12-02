@@ -1,224 +1,189 @@
-# Spec: QALBI — Digital Qur'an Companion website
+# Spec: QALBI — Beyond the Pages
 
-Source of truth for requirements: `references/QALBI .pdf` (section numbers below refer to it).
-Flow diagram: `qalbi-system-flow.png` (the current flow).
+Source of truth: `references/latest_sources/QALBI @ Akar Budi.docx` (the proposal, section numbers below refer to it) and `references/latest_sources/Module Tajweed UIA Section 90.docx` (the tajweed notes). Both are gitignored; ask the project owner for copies.
 
-## Decisions (from review on 13 Nov 2026)
+> **This spec replaces the earlier one** for elderly learners at PAWE Sungai Tua (27 hours over several weeks, recordings, QR login for each learner). Code from that version is being reshaped to this spec. See `tasks/plan.md`.
 
-1. **It is a website people can add to their home screen.** Participants open it in the browser of their phone or tablet (many different brands). Both Android (Chrome: "Add to Home screen" / "Install app") and iOS (Safari: "Add to Home Screen") can put it on the home screen. From there it opens full-screen with the QALBI icon, like a normal app. It does not need to work offline.
-2. **Size:** up to **40 participants** (the target; the final number isn't confirmed) and fewer than 15 teachers.
-3. **Login uses a QR card.** Each participant gets a printed card with their name and a QR code. They scan it once with the phone camera, the site logs them in, and **they stay logged in on that device**. If they lose the card, an admin reprints it and the old card stops working. Teachers and admins log in with email and password. *Why:* it is the fewest steps for an elderly person. There is nothing to type or remember, and on Day 1 a volunteer can set it up for them in about 10 seconds.
-4. **Recording happens in the browser.** Recordings are capped at 3 minutes and use low-bitrate speech audio (about 32 kbps). If in-browser recording fails, the fallback is the phone's own voice recorder, opened through `<input type="file" accept="audio/*" capture>`.
-5. **Model audio is Mishary Alafasy's recitation, taken from a widely used Qur'an audio source** (Quran.com, from the Quran Foundation, or EveryAyah), and linked rather than copied. Nothing is shown to participants until the **Bureau of Teachers or the programme's ustaz signs it off in QALBI** (T10). That sign-off is our certification step. It is recorded with the approver's name and date.
-6. **Recording retention:** audio is deleted on **1 Mar 2027**, which is 30 days after the 1-month follow-up. If a participant asks, their audio is deleted sooner. Text records (assessments, Passport, feedback) are kept, so participants can keep using QALBI after the programme (§4, Sustainability).
-7. **Rubric:** we don't have it yet. Its criteria are **editable data**, not code (A5). The site launches with a draft rubric for the teachers to replace. Draft: Makhraj · Tajweed rule of the topic · Fluency · Waqaf/Ibtida', each scored 1–3.
-8. **Content:** the PDF only gives the 9 topic titles and their surah ranges (§5.1). The topic notes therefore have to be written:
-   - **Preferred source:** the actual *Bustan al-'Ilmi Module 8* text from the course lecturer.
-   - **Fallback:** we draft the notes from recognised Malaysian tajweed references and Rasm Uthmani Qur'an text.
-   - **Either way:** the ustaz approves the notes before they are published.
-9. **Three roles:** `participant`, `teacher` and `admin`. One person can hold both teacher and admin.
-10. **Deadlines:** the participant features and the Day 1 tools must be live by **16 Dec 2026**. The checkpoint tools are needed by 18 Dec, and the Day 2 tools by 30 Dec.
+## Decisions (confirmed 2 Dec 2026)
+
+1. **Audience:** up to **30 primary school children** at Pusat Akar Budi IIUM, Batu 11. A one-day programme on **Saturday 12 Dec 2026** (§6, §7).
+2. **Children have no devices and never log in.** The committee **projects** QALBI on a screen during teaching sessions. **Facilitators log in on their own phones** and record attendance, assessments, activity completion and decisions for their group.
+3. **Each child gets a printed Learning Passport** at the end of the day (budget §9: RM5 × 30). It carries a **QR code** that opens a read-only online copy of that child's passport, so parents can see their child's progress and practise at home with no account. The QR holds an unguessable secret link. Reprinting a passport issues a new link and the old one stops working.
+4. **No recordings.** Children's recitation is assessed live by facilitators (§5.3). QALBI stores no audio files.
+5. **Learn and Listen are public.** The approved notes and model audio contain no personal data, so anyone with the link can read and play them (for projecting and for practice at home). Everything about a child is private to staff, plus the passport link holder.
+6. **Model audio** is Mishary Rashid Alafasy, **linked** from EveryAyah (per ayah) and mp3quran (per surah), never copied. Nothing shows publicly until a teacher **approves** it (§5.4).
+7. **Tajweed GO – Blind Mouse Challenge** (the Sight game, §5.2) will be a projector page inside QALBI. Its rules aren't final, so **only the page and its route are built now**. The game itself is built after the games team confirms the rules.
+8. **Content is not final.** The proposal lists 9 topics (§5.1). The module document has 3 phases (Nun Mati/Tanwin, Mad, Qalqalah). Until the module is finished, the data model holds **levels → topics** with editable titles and notes, so either structure fits without code changes.
+9. **Two staff roles:** `teacher` (instructors and facilitators) and `admin` (committee). An admin can do everything a teacher can. There are no public sign-ups.
+10. **Stack:** Next.js on Vercel, Postgres on **Neon** with **Prisma**, **Better Auth** for staff login. Everything runs on free tiers (see Tech Stack).
+11. **Repository is public** on GitHub so Vercel deploys every collaborator's branch and PR. No secrets, child data or proposal PDFs are ever committed.
 
 ## Objective
 
-Build a private website that supports the QALBI programme for elderly learners at PAWE Sungai Tua (§1, §5). The programme runs 27 hours over Basic → Intermediate → Advanced, covering 9 topics from Bustan al-'Ilmi Module 8 (§5.1, §5.2).
+Support the one-day QALBI programme and let children keep learning afterwards:
+- **On the day:** project tajweed notes and model recitation during the 3 teaching sessions. Let facilitators record each child's journey quickly on a phone. Print every child's passport before they go home.
+- **After the day:** parents open the passport through its QR code. Anyone can keep using Learn and Listen. The committee exports KPI evidence for CCAP (§3.2, §5.5).
 
-**Users and what they need**
+### The day, and what QALBI does at each step (§5.2, §7)
 
-| Role | Needs |
-|---|---|
-| Participant (warga emas) | Learn each topic, replay model recitations, practise daily, submit recordings without help, and see their progress and feedback |
-| Teacher (Bureau of Teachers) | Review recordings, run live hearings, decide whether each participant progresses, give feedback, and log what was taught |
-| Admin (committee) | Register participants with consent, manage content, produce KPI evidence, and delete data on schedule |
+| Time | Step | QALBI |
+|---|---|---|
+| Before | Registration and parental consent | Admin registers each child with guardian consent and assigns a group |
+| 8:30 | Registration on the day | Facilitator marks attendance |
+| 9:00 | QALBI introduction and initial observation | Projected intro. Facilitator records the **pre-assessment** for each child and ticks **QALBI introduced** (digital familiarisation) |
+| 9:15 | Teaching 1: Basic | Projected Learn page (Basic topics) and Listen |
+| 9:45 | Hearing: Listener and Reciter | Facilitator ticks completion and an optional note |
+| 11:30 | Teaching 2: Intermediate | Projected Learn page |
+| 12:00 | Sight: Tajweed GO – Blind Mouse | Projected game page (functions later). Facilitator ticks completion |
+| 2:00 | Teaching 3: Advanced | Projected Learn page |
+| 2:30 | Touch: Mystery Makhraj | Facilitator ticks completion |
+| 3:45 | Smell: Scent to Sifat | Facilitator ticks completion |
+| 5:15 | Group recitation and recap | Facilitator ticks completion |
+| 5:45 | Post-assessment, feedback, closing | Facilitator records the **post-assessment**, the **checkpoint decision per level** and the **child's feedback** (child taps smiley faces on the facilitator's phone). Admin prints all passports |
+| After | Parents and follow-up | Passport online through the QR. Reports and CSV for the committee |
 
 ### Features
 
-**Participant**
-- P1 **Login:** scan the QR card and you're in, with no typing. The participant stays logged in on that device. A teacher can log a participant in on a shared tablet by scanning their card.
-- P10 **Add to home screen:** the site shows a one-time BM/EN guide with pictures for Android and for iOS. A web app manifest makes it open full-screen with the QALBI icon.
-- P2 **Home** with 5 large buttons: Today's target, Learn, Listen, Submit recording, My Passport.
-- P3 **Learn:** teacher-approved notes for each of the 9 topics, in simple Malay or English (§5.4.1). Topics above the participant's current level are locked.
-- P4 **Listen:** teacher-approved model audio, replayable, grouped by topic and surah (§5.4.2).
-- P5 **Today's target and practice checklist:** a daily recitation target. The participant ticks off each practice session, and teachers can see the ticks (§2.3, §5.5).
-- P6 **Submit recording:**
-  - The first time, the participant sees a consent screen explaining who can hear the recording, what it's used for and when it's deleted. Recording is blocked until they agree (§5.4, §5.6).
-  - Then a how-to tutorial (§5.4.3).
-  - Then: pick topic → record → play back or re-record → submit. Status becomes `submitted`.
-  - If the microphone fails, they can upload an audio file instead (§5.6).
-- P7 **Extra exercises:** unlocked for a topic when a teacher marks it "Further practice" (§5.3).
-- P8 **Learning Passport:** shows level, status per topic, assessment outcomes, teacher feedback and improvement areas (§5.4.4). After the final assessment it also includes the **programme feedback form** (§3.2).
-- P9 **On every page:** a BM/EN switch, a Print button, large text and high contrast (§5.4.6).
+**Public (no login)**
+- **U1 Home:** the programme name, a large "Belajar / Learn" and "Dengar / Listen" button, and a BM/EN switch.
+- **U2 Learn:** approved notes per topic, grouped by level (Basic, Intermediate, Advanced). Nothing is locked. Large Arabic text (Amiri Quran font) with ▶ buttons that play the linked ayah. Works on a projector (big type, high contrast) and on a phone.
+- **U3 Listen:** approved model audio grouped by topic and surah.
+- **U4 Blind Mouse page:** `/play/blind-mouse`, a projector page. For now it shows the game's name and "coming soon". Functions are added after the rules are confirmed (Decision 7).
+- **U5 Online passport:** `/p/<secret>` shows one child's passport, read-only. It is not indexed by search engines and never shows other children.
 
-**Teacher**
-- T1 **Dashboard** showing pending submissions and participants due a checkpoint.
-- T2 **Submission queue:** filter by level or topic, listen, then fill in the rubric. The rubric has a "needed extra guidance?" tick that feeds the 70% KPI (§3.2).
-- T3 **Decision** for each checkpoint: `proficient`, `further_practice` or `individual_guidance` (§5.3). Choosing `proficient` at a checkpoint unlocks the next level. Any participant can resubmit as many times as needed; nobody is ever locked out of learning.
-- T4 **Checkpoint checklist per participant:** shows whether the recorded audio and the live hearing are each done for that level (§5.3).
-- T5 **Live hearing log** for Online 1, Online 3 and Day 2. It also accepts results entered later from paper assessments (§5.6).
-- T6 **Day 1:** attendance and a baseline recitation record for every attendee (§3.2, §5.5).
-- T7 **Day 2:** improvement areas and the 1-month follow-up date (§5.3).
-- T8 **Log Book:** which topics were taught in each session (§3.2 Syllabus).
-- T9 **Independent-use checklist:** whether each participant used QALBI without help during the SBL (self-based learning) sessions (§3.2 Digital access).
-- T10 **Approve** topic notes and model audio before they are published.
+**Teacher (logged in, phone-first)**
+- **T1 My group:** the children in the facilitator's group, with a row of status chips per child: present · pre · Hearing · Sight · Touch · Smell · recitation · post · decisions · feedback. Tapping a chip opens that step.
+- **T2 Attendance:** one tap per child.
+- **T3 Pre- and post-assessment:** the same editable checklist both times (e.g. letter recognition, makhraj, basic tajweed, fluency, each scored 1–3), so the report can show improvement (§3.2 Baseline and Post Assessment).
+- **T4 Activity completion:** a tick for each of the 4 sensory activities, group recitation, and "QALBI introduced", each with an optional observation note (§5.5 Learning Activities).
+- **T5 Checkpoint decision per level:** Basic, Intermediate and Advanced/Overall, each `proficient`, `further_practice` or `individual_guidance`, plus "needed extra guidance?" and a short feedback note (§5.3). A decision never blocks the child from the next activity.
+- **T6 Feedback:** a child-friendly form with smiley faces, filled in by the child on the facilitator's phone (§3.2 Feedback).
+- **T7 Content:** edit topic notes (rich text editor from PR #1) and add model audio with the surah/ayah picker.
+- **T8 Approve:** approve notes and audio before they go public. A teacher can't approve content they last edited.
+- **T9 Log Book:** what was taught in each of the 3 teaching sessions, and by whom (§3.2 Learning Content Delivery).
 
 **Admin**
-- A1 **Register participants:** record consent (date, and who witnessed it), then generate and print the participant's QR login card. Reprinting a card cancels the old one.
-- A5 **Rubric editor:** add or edit the rubric criteria and score scale. Once teachers have started using it, changes don't alter assessments already saved.
-- A2 **Content management:** edit topic notes, extra exercises and model audio links. Nothing appears to participants until a teacher approves it (T10).
-- A3 **Reports** with CSV export and print: attendance, baseline completion, percentage passing each checkpoint without extra guidance, independent-use percentage, feedback completion and the graduation list. These map to the KPIs in §3.2.
-- A4 **Data and privacy:** delete one participant's recordings on request, plus a bulk delete when the retention period ends (§5.6).
+- **A1 Children:** register a child (name, group, guardian name, consent date and who recorded it). Assign groups. Reprint a passport, which issues a new secret link.
+- **A2 Staff:** create teacher and admin accounts. There is no self sign-up.
+- **A3 Passports:** print all passports (or one) on A5 or A4: name, group, attendance, pre/post scores, activities completed, decisions and feedback per level, and the QR code.
+- **A4 Reports:** KPI numbers from §3.2, print and CSV export (see Success Criteria).
+- **A5 Checklist editor:** edit the pre/post checklist criteria. Changes don't alter assessments already saved.
+- **A6 Privacy:** delete one child's record on a guardian's request. A bulk delete of children's personal data on the retention date (Open Question 4).
 
 ### Not in scope
-- Automatic tajweed or pronunciation scoring. Teachers make every assessment decision (§5).
-- Pages open to the public, or social or sharing features (§5.6: "no public posting").
-- Video calls. The online sessions use whatever tool the teachers already use (for example Google Meet).
-- Needs-assessment interviews (§2.2). These happen offline before the programme.
+- Child accounts or child logins.
+- Recording or storing children's audio, photos or video.
+- Automatic tajweed scoring. Teachers make every decision.
+- Email, SMS or notifications.
+- Building the Blind Mouse game logic before its rules are confirmed.
+- Social or sharing features.
 
-## Tech Stack
+## Tech Stack (all free)
 
-Goal: long-term quality, easy to maintain, and easy for teammates to edit.
-
-| Layer | Choice | Why |
+| Layer | Choice | Free tier that matters |
 |---|---|---|
-| Frontend | Next.js (App Router) + React + TypeScript, plain CSS | The most common React framework, so teammates can find tutorials and help easily. TypeScript catches mistakes before the site goes live. Server code (Route Handlers, Server Actions) runs on Vercel, so we need no separate backend for the few jobs that need the service key |
-| Backend | Supabase (Postgres database, Auth, file Storage, Row Level Security), connected through `@supabase/ssr` | No server for the team to run or patch. Login, private audio storage and per-role access all come built in. Its web dashboard looks like a spreadsheet, so teammates can view and fix data without writing code |
-| Hosting | Vercel (Hobby plan) | Free, and made by the Next.js team, so it runs Next.js with no setup. Every push to GitHub deploys automatically, and every pull request gets its own preview link teammates can click. Secrets live in Vercel's environment variables |
-| Audio | Browser MediaRecorder API, with a file-input fallback | Built into browsers, so no extra library |
-| i18n | One `lib/strings.ts` with `ms` and `en` objects; the choice is kept in a `lang` cookie | Teammates edit one file to change any wording |
-| Home-screen app | `app/manifest.ts` (Next.js built-in) + icons in `app/` | Lets the site install to the home screen on Android and iOS |
+| Hosting | Vercel Hobby | Free for non-commercial use. Every push to a public repo deploys, and every PR gets a preview link |
+| Framework | Next.js 16 App Router, React 19, TypeScript 6 (strict) | n/a |
+| Database | Postgres on **Neon** (Singapore, `aws-ap-southeast-1`) | 0.5 GB per project, scales to zero when idle and wakes on the next request. It doesn't pause the way Supabase does, so no keep-alive cron |
+| ORM | Prisma 7 with `@prisma/adapter-pg` | n/a |
+| Staff login | Better Auth 1.7, email + password, sign-up disabled | Library only, data lives in Neon |
+| Validation | zod 4 | n/a |
+| Styling | Tailwind CSS 4 | n/a |
+| Rich notes | Tiptap 3 + sanitize-html (from PR #1) | n/a |
+| Arabic font | `@fontsource/amiri-quran` (self-hosted) | n/a |
+| QR codes | `qrcode` | n/a |
+| Model audio | Links to EveryAyah and mp3quran | Free, not stored by us |
+| CI and security | GitHub Actions, Dependabot, secret scanning with push protection, CodeQL | Free and unlimited on public repos |
 
-**Who edits what:**
-- Topic notes, audio links, exercises and the rubric are edited in the **admin pages**. No code or developer needed.
-- Wording on screens is edited in `lib/strings.ts`.
-- Everything else is code, changed through GitHub pull requests.
+**Not needed** (and so not used): file storage (no recordings), email (no notifications), a custom domain (`qalbi-eight.vercel.app` is free).
 
-**How QR login works:**
-- Each participant is a Supabase Auth user. Behind the scenes they have an internal email, `p<id>@qalbi.local`, and a random 24-character password.
-- The QR code holds the link `https://<site>/k#<id>.<password>`. Because the secret sits after the `#`, it is never sent to the server or written to Vercel's logs. The `/k` page is therefore a client component that signs in from the browser.
-- Reprinting a card resets the password, so the old card stops working.
-- Creating participants and resetting passwords needs the Supabase service key. That code runs only on the server (a Server Action or Route Handler in `app/`, file marked `import 'server-only'`), and the key is a Vercel environment variable without the `NEXT_PUBLIC_` prefix, so it never reaches the browser.
+**Database size check:** 30 children × a few dozen rows each, plus notes, is far under 1 MB of the 0.5 GB.
 
-**Free-tier limits to watch:**
-- **Storage:** Supabase's free plan includes 1 GB of file storage. 40 people × ~15 recordings × ~0.5 MB comes to roughly 300 MB, which fits.
-- **Pausing:** free projects pause after about 7 days with no activity. Because the site must keep working after the programme (§4), we need either a scheduled ping (a free Vercel Cron Job calling a small Route Handler that queries the database) or the paid plan.
-- **Vercel Hobby:** free for non-commercial use, which this university project is. Cron Jobs on Hobby run at most once a day, which is enough for the ping and the retention purge.
+## Data model (Prisma)
 
-## Data model (sketch)
-
-| Table | Key fields |
+| Model | Key fields |
 |---|---|
-| `profiles` | id, name, role, level (`basic`/`intermediate`/`advanced`/`graduated`), login_code, consent_at + consent_witness (A1, programme consent), recording_consent_at (P6) |
-| `topics` | id, level, order, title_ms, title_en, notes_ms, notes_en, surah_range, approved_by |
-| `model_audio` | id, topic_id, reciter, surah, url, approved_by |
-| `exercises` | id, topic_id, body_ms, body_en, approved_by |
-| `practice_log` | participant_id, date, topic_id |
-| `submissions` | id, participant_id, topic_id, audio_path, status (`submitted`/`reviewed`), created_at |
-| `rubric_criteria` | id, name_ms, name_en, max_score, active |
-| `assessments` | id, participant_id, topic_id or checkpoint, source (`submission`/`live`/`paper`/`baseline`), rubric jsonb, needed_help bool, decision, feedback, teacher_id |
-| `attendance` | participant_id, session (`day1`/`online1..4`/`day2`), present |
-| `independent_use` | participant_id, sbl (1–3), independent bool, teacher_id |
-| `logbook` | session, topic_id, teacher_id, notes |
-| `followups` | participant_id, improvement_areas, follow_up_date |
-| `feedback_forms` | participant_id, answers jsonb, submitted_at |
+| `User`, `Session`, `Account`, `Verification` | Better Auth's tables. `User.role`: `teacher` \| `admin` (an admin can also do everything a teacher can) |
+| `Group` | id, name, `facilitators` (users) |
+| `Child` | id, name, groupId, guardianName, consentAt, consentRecordedById, passportToken (unique, 32 random bytes, base64url), passportIssuedAt |
+| `Topic` | id, level (`basic`/`intermediate`/`advanced`), position, titleMs, titleEn, notesMs, notesEn (sanitised HTML), surahRange, lastEditedById, approvedById, approvedAt |
+| `ModelAudio` | id, topicId, surah, ayah (null = whole surah), url, lastEditedById, approvedById, approvedAt |
+| `ChecklistCriterion` | id, position, nameMs, nameEn, maxScore, active |
+| `Assessment` | id, childId, kind (`pre`/`post`), scores (json, a snapshot of criteria and scores), note, teacherId |
+| `ActivityRecord` | childId, activity (`qalbi_intro`/`hearing`/`sight`/`touch`/`smell`/`group_recitation`), completed, note, teacherId. Unique on (childId, activity) |
+| `CheckpointDecision` | childId, level (`basic`/`intermediate`/`advanced`), decision, neededHelp, feedback, teacherId. Unique on (childId, level) |
+| `Attendance` | childId, present, markedById |
+| `Feedback` | childId, answers (json), submittedAt |
+| `LogbookEntry` | session (`teaching1`/`teaching2`/`teaching3`), topicIds, teacherId, notes |
+| `Setting` | key, value (programme date, retention date) |
 
-Access rules (Row Level Security):
-- A participant can only read and write their own rows.
-- A teacher can read all participant data and write assessments, attendance, logbook entries and follow-ups.
-- An admin can do everything, including deletes.
-- The audio storage bucket is private. Files are served through signed URLs that expire.
-
-## Commands
-
-```
-Dev:    npm run dev            # next dev, http://localhost:3000
-Build:  npm run build          # next build (also type-checks)
-Test:   npm test               # vitest run
-Lint:   npm run lint           # eslint (create-next-app default)
-E2E:    npx playwright test    # smoke tests only
-DB:     npx supabase db push   # apply migrations in supabase/migrations
-```
+**Access rules** (checked in server code, see CLAUDE.md):
+- Public: approved topics and audio only, and one child's passport by its exact token.
+- Teacher: read every child, write attendance, assessments, activities, decisions, feedback, content and logbook.
+- Admin: everything, including registering children, staff accounts, reprints and deletes.
 
 ## Project Structure
 
 ```
-app/
-  (participant)/       → home, today, learn, listen, submit, passport, exercises, feedback
-  teacher/             → dashboard, queue, review, live-log, day1 (attendance), independent, day2, logbook, content, approve
-  admin/               → participants, rubric, reports (+ CSV), privacy, settings
-  k/page.tsx           → QR card login (client component)
-  login/page.tsx       → staff email + password login
-  api/cron/            → keep-alive and retention purge (Vercel Cron)
-  manifest.ts          → home-screen manifest
-components/            → AppBar, TabBar, StaffShell, Recorder, LoginCard, AssessmentFields
-lib/supabase/          → client.ts (browser), server.ts (server components, actions)
-lib/progression.ts     → level-unlock rules (pure functions, unit-tested)
-lib/strings.ts         → ms / en strings
-supabase/migrations/   → SQL schema + RLS policies
-vercel.json            → cron schedule
-tests/                 → vitest unit tests
-e2e/                   → playwright smoke tests
-references/            → proposal PDFs (read-only)
+src/app/(public)/         home, learn, learn/[id], listen, play/blind-mouse, p/[token]
+src/app/login/            staff login
+src/app/teacher/          group, child/[id], content, approve, logbook
+src/app/admin/            children, staff, passports, reports (+ csv), checklist, privacy
+src/app/api/auth/[...all] Better Auth route handler
+src/components/           ui/ and one folder per area
+src/config/               env loaders (zod) and site constants
+src/lib/                  pure logic with unit tests: reports, passport token, levels, quran links, notes sanitising
+src/lib/validation/       zod schemas
+src/server/               server-only: db, auth, auth-guard
+src/server/data/          the data access layer, the ONLY code that queries Prisma
+prisma/                   schema.prisma, migrations/, seed.ts
 ```
 
-## Code Style
+## Commands
 
-TypeScript strict mode, function components, no state-management library. Cache Components is off (`next.config.ts`), because every page depends on the logged-in user. Pages are Server Components by default; add `'use client'` only where the page needs the browser (recording, QR login, ticking checklists). Business rules live in `lib/` as pure functions:
-
-```ts
-// lib/progression.ts
-export type Decision = 'proficient' | 'further_practice' | 'individual_guidance'
-export type Level = 'basic' | 'intermediate' | 'advanced' | 'graduated'
-
-const NEXT: Record<Level, Level> = {
-  basic: 'intermediate', intermediate: 'advanced', advanced: 'graduated', graduated: 'graduated',
-}
-
-export function levelAfterCheckpoint(level: Level, decision: Decision): Level {
-  return decision === 'proficient' ? NEXT[level] : level
-}
 ```
-
-- File names: Next.js route files (`page.tsx`, `layout.tsx`, `route.ts`) in lowercase kebab-case folders, `PascalCase.tsx` for components and `camelCase.ts` for lib files.
-- Each role's section (`app/teacher`, `app/admin`) checks the user's role in its `layout.tsx` and redirects otherwise. This is for convenience only; RLS is the real gate.
-- Text participants see always comes from `strings.ts`. Never hard-code it.
-- Minimum body font is 20px, tap targets are at least 48px, and colour contrast meets WCAG AA or better.
+pnpm dev            # http://localhost:3000
+pnpm check          # lint + typecheck + test
+pnpm build          # production build
+pnpm db:migrate --name <change>
+pnpm db:deploy      # apply migrations (runs in the Vercel build)
+pnpm db:seed        # topics from the proposal, default checklist, first admin
+```
 
 ## Testing Strategy
 
-- **Unit tests (Vitest):** `lib/progression.ts`, the report and KPI calculations, and the strings check (every key exists in both `ms` and `en`).
-- **Database (SQL tests or a Supabase test script):** RLS tests proving that participant A cannot read participant B's submissions or audio, and that a participant cannot write assessments.
-- **E2E (Playwright, 3 smoke tests):**
-  1. A participant logs in, records (fake media stream) and submits.
-  2. A teacher reviews the submission and marks it `proficient`, which unlocks the participant's next level.
-  3. An admin exports the graduation CSV.
-- **Manual:** before Day 1, record and submit on at least one Android Chrome device and one iPhone Safari device.
+- **Unit (Vitest):** report and KPI calculations, passport token generation and lookup, notes sanitising, Quran link building, and the strings check (every key in `ms` and `en`).
+- **Access tests:** every teacher and admin Server Action rejects a logged-out caller and a caller with the wrong role. A passport token returns exactly one child, and a wrong or rotated token returns the same "not found".
+- **Manual rehearsal before the day:** the projector laptop shows Learn and Listen and plays audio through the venue speakers. Two facilitators record a full fake child on their phones (Android and iPhone). One passport prints, and its QR opens on a parent's phone.
 
 ## Boundaries
 
-- **Always:** keep RLS on for every table. Serve audio only through signed URLs. Keep the service key in server-only files. Run `npm test` before every commit. Put all participant-facing text in BM and EN.
-- **Ask first:** schema changes after Day 1, adding any dependency, changing the retention period, any feature not listed in this spec.
-- **Never:** make recordings or participant data public. Commit Supabase service keys, or give the service key a `NEXT_PUBLIC_` name. Delete data outside the agreed retention process. Let software decide a participant's level without a teacher's decision.
+- **Always:** keep children's data behind staff login or the exact passport token. Validate every input with zod on the server. Put child-facing and public text in BM and EN.
+- **Ask first:** schema changes after 10 Dec, new dependencies, the retention date, any feature not in this spec.
+- **Never:** commit secrets, `.env*` files or files from `references/`. Put a child's name or passport token in logs, analytics or a URL other than `/p/<token>`. Store audio, photos or video of children. Let software decide a child's level.
 
-## Success Criteria
+## Success Criteria (from §3.2)
 
-Each of these maps to a §3.2 indicator:
-
-1. All Day 1 attendees have an attendance record and a baseline assessment in QALBI by the end of 16 Dec.
-2. Every participant can log in and submit a recording during SBL 1. Independent-use completion is recorded for 100% of participants.
-3. At each checkpoint, teachers can see each participant's checklist (recorded audio plus live hearing) and record a decision. Choosing `proficient` unlocks the next level automatically.
-4. The report shows the percentage of participants passing each checkpoint without extra guidance (target ≥ 70%).
-5. Every participant who finishes the final assessment is offered the feedback form in their Passport.
-6. The graduation list exports as CSV and prints on A4.
-7. No participant can access another participant's data. This is proven by the RLS tests.
-8. All participant pages work at 360px width with 20px+ text, and every participant page prints cleanly.
-9. A participant goes from scanning their QR card to the Home screen with no typing, and reopening QALBI from the home-screen icon needs no login.
-10. Recording and submitting works on at least 1 Android (Chrome) and 1 iPhone (Safari) device before Day 1, with the file-upload fallback tested on both.
-11. The system handles 40 participants with all audio inside the free storage quota.
+1. Every registered child has a guardian consent record (Targeted Participants).
+2. The report shows how many children completed all 4 activities plus group recitation. Target: at least 25 (Completion).
+3. Every attending child has a pre- and a post-assessment, and the report shows the change (Baseline and Post Assessment).
+4. The report shows, per level, the % of children who were Proficient without needing extra guidance. Target: at least 70% (Progress).
+5. The report shows participation in each sensory activity (Activity Participation).
+6. Every child has "QALBI introduced" ticked (Digital Familiarisation).
+7. The report shows feedback completion (Feedback).
+8. The Log Book shows the topics taught in each teaching session (Learning Content Delivery).
+9. All passports print on the day, and each QR opens only that child's passport.
+10. Facilitator screens work at 360px width with 44px tap targets. Learn is readable from the back of the room on a projector.
+11. No logged-out person can read any child's data except through that child's passport link (access tests).
 
 ## Open Questions
 
-1. **Bustan al-'Ilmi Module 8 text:** can you get the actual module from the course lecturer? It is the most authoritative source for the topic notes. Without it, we draft the notes from tajweed references and the ustaz reviews them.
-2. **Content approver:** who is the named ustaz or Bureau of Teachers member who signs off the notes and audio (T10)? We need them before 16 Dec.
-3. **Rubric:** the teachers' final criteria. Until then the draft in Decision 7 is used.
-4. **Free-tier pausing:** do we use a Vercel Cron keep-alive ping (free), or does the team pay for Supabase Pro (about USD 25/month) after the programme?
-5. **Participant count:** confirm the final number when PAWE replies. The design works for up to 40.
+1. **Topics:** 9 topics from the proposal, or the module's 3 phases (Nun Mati/Tanwin, Mad, Qalqalah)? Waiting for the finished module.
+2. **Checkpoint mapping:** §5.3 pairs Basic with Sight and Intermediate with Hearing, but §5.2 and §7 pair Basic with Hearing and Intermediate with Sight. QALBI records decisions per level, so this only affects wording. Which is correct?
+3. **Blind Mouse rules:** board, cards, scoring, timing. Waiting for the games team.
+4. **Retention:** when are children's names and guardian details deleted? Proposed: 30 Jun 2027, keeping anonymous counts for reports.
+5. **Pre/post checklist:** the real criteria from the Bureau of Teachers. Until then a draft is seeded.
+6. **Groups:** how many groups, and which facilitators lead each?
+7. **Content approver:** which ustaz or teacher signs off the notes and audio?
+8. **Module examples:** every "Contoh" in the module document is blank. We need the examples (ayah references) to add ▶ buttons.
+9. **Maintenance after the programme:** who owns the Vercel and Neon accounts and updates dependencies after December?
