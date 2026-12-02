@@ -24,7 +24,7 @@ The Vercel project sits on Zafri's Hobby account, which can't add members, so Ve
    - `DATABASE_URL_UNPOOLED`: your Neon **direct** URL
    - `BETTER_AUTH_SECRET`: output of `openssl rand -base64 32`
    - `BETTER_AUTH_URL` and `NEXT_PUBLIC_SITE_URL`: `http://localhost:3000`
-   - `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD`: any values, for your local admin login
+   - `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` (at least 12 characters): your local admin login
 4. Install, set up the database and run:
    ```bash
    pnpm install

@@ -8,6 +8,15 @@ const ms = {
   play: 'Main',
   pause: 'Jeda',
   replay: 'Ulang dari awal',
+  staffLogin: 'Log masuk fasilitator',
+  email: 'E-mel',
+  password: 'Kata laluan',
+  logIn: 'Log masuk',
+  loggingIn: 'Sedang log masuk…',
+  loginFailed: 'E-mel atau kata laluan salah.',
+  logOut: 'Log keluar',
+  signedInAs: 'Log masuk sebagai',
+  committee: 'Jawatankuasa',
 }
 
 const en: Record<keyof typeof ms, string> = {
@@ -19,6 +28,15 @@ const en: Record<keyof typeof ms, string> = {
   play: 'Play',
   pause: 'Pause',
   replay: 'Play from the start',
+  staffLogin: 'Facilitator login',
+  email: 'Email',
+  password: 'Password',
+  logIn: 'Log in',
+  loggingIn: 'Logging in…',
+  loginFailed: 'Wrong email or password.',
+  logOut: 'Log out',
+  signedInAs: 'Signed in as',
+  committee: 'Committee',
 }
 
 export type Lang = 'ms' | 'en'

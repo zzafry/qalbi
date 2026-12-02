@@ -1,5 +1,7 @@
 // Seeds the reference data. Safe to run again: each part is skipped when its table already has rows.
-// The first admin account is added by task 1.3 (it needs Better Auth's password hashing).
+// The first admin comes from SEED_ADMIN_* and is skipped when that email already exists.
+import { randomUUID } from 'node:crypto'
+import { hashPassword } from 'better-auth/crypto'
 import { config } from 'dotenv'
 import { PrismaPg } from '@prisma/adapter-pg'
 import { PrismaClient } from '../src/generated/prisma/client'
@@ -68,6 +70,27 @@ async function main() {
     update: {},
     create: { key: 'programme_date', value: '2026-12-12' },
   })
+
+  const email = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase()
+  const password = process.env.SEED_ADMIN_PASSWORD
+  if (email && password && !(await db.user.findUnique({ where: { email } }))) {
+    if (password.length < 12) throw new Error('SEED_ADMIN_PASSWORD must be at least 12 characters')
+    const id = randomUUID()
+    await db.user.create({
+      data: {
+        id,
+        email,
+        name: process.env.SEED_ADMIN_NAME || 'Admin',
+        role: 'admin',
+        emailVerified: true,
+        // The same shape Better Auth writes for an email + password account.
+        accounts: {
+          create: { id: randomUUID(), accountId: id, providerId: 'credential', password: await hashPassword(password) },
+        },
+      },
+    })
+    console.log('Added the first admin')
+  }
 }
 
 main()
