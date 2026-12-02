@@ -3,10 +3,11 @@
 import { useState } from 'react'
 import { AyahPicker } from '@/components/AyahPicker'
 import { SubmitButton } from '@/components/SubmitButton'
-import { addAudio } from './actions'
 
 // Pick a surah (and optionally one ayah) on the wheels; the server builds the Alafasy link, so nobody pastes URLs.
-export function AudioAdder({ topicId, startSurah }: { topicId: number; startSurah: number }) {
+type Props = { topicId: number; startSurah: number; addAudio: (form: FormData) => Promise<void> }
+
+export function AudioAdder({ topicId, startSurah, addAudio }: Props) {
   const [ref, setRef] = useState<{ surah: number; ayah: number | null }>({ surah: startSurah, ayah: null })
   return (
     <div className="stack">
