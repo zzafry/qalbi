@@ -1,134 +1,113 @@
-# Implementation Plan: QALBI website
+# Plan: QALBI — Beyond the Pages
 
-Spec: `../SPEC.md` · Flow: `../qalbi-system-flow.png` · Task list: `todo.md`
+Spec: `../SPEC.md` · Rules: `../CLAUDE.md` · Contributing: `../CONTRIBUTING.md`
 
-## Overview
-QALBI is a private website that elderly participants can add to their home screen. Participants learn the 9 tajweed topics, replay model audio, practise, and submit recordings. Teachers assess the recordings, record decisions and give feedback. Admins register participants, manage content and pull the KPI reports.
+> `todo.md` describes the old elderly-learner build. It will be deleted once PR #1 is merged. This file replaces it.
 
-The work is built as vertical slices, in the order the programme needs them:
+**Event:** Saturday 12 Dec 2026. **Code freeze:** Thursday 10 Dec, 23:59. After the freeze, only fixes found in the rehearsal go in.
 
-| Programme date | Features that must be live |
+**Developers (equal say on every decision):** **Z** = Zafri (@zzafry) and **A** = Adib (@mitbol22). Either can review, approve and merge, and either can approve a new dependency or a stack change. The only difference is account ownership: the GitHub repo, the Vercel project and the Neon project sit under Zafri's accounts, so a few settings clicks (marked **Z**) need him until access is shared (0.2).
+
+**C** = committee (non-code: content, consent, children list).
+
+---
+
+## Step 0: Before any code (2–3 Dec)
+
+- [x] 0.1 **(Z) Review and merge PR #1.** Its editor, Arabic font and ayah pickers are reused in the rebuild (see "PR #1" below).
+- [ ] 0.2 **(Z) Share ownership with Adib:**
+  - GitHub → Settings → Collaborators → change @mitbol22's role from Write to **Admin**, so he can manage rulesets, secrets and settings too.
+  - Neon → project `qalbi` → Settings → Collaborators (once 0.6 exists) → invite Adib's email, so either of you can manage the database.
+  - Vercel Hobby can't add team members. Zafri keeps the Vercel project, and Adib never needs it: with a public repo his pushes deploy on their own. Changes to Vercel env vars go through Zafri.
+- [x] 0.3 **(Z) Make the repo public:** GitHub → Settings → General → Danger Zone → Change visibility → Public. `references/` and `.env*` are gitignored and git history has no secrets (checked 2 Dec).
+- [x] 0.4 **(Z or A) Protect `main`:** Settings → Rules → Rulesets → New branch ruleset, target `main`:
+  - Require a pull request before merging (required approvals: **0**, so either developer can merge their own PR once CI is green; ask the other for a review on auth, passports or schema).
+  - Require status checks to pass: `check`. **Add this only after task 1.1 has merged and CI has run once.** A required check that never runs blocks every merge.
+  - Block force pushes and deletions.
+- [/] 0.5 **(Z or A) Turn on free security:** Settings → Advanced Security → Dependabot alerts, Dependabot security updates, Secret scanning with push protection, CodeQL (default setup).
+- [/] 0.6 **(Z) Create the Neon project:** neon.tech → sign up (free, no card) → project `qalbi`, region **AWS Asia Pacific (Singapore)**, Postgres 17. Rename the default branch to `production`, then create a branch `preview`.
+- [/] 0.7 **(Z) Vercel env vars** (Project → Settings → Environment Variables):
+
+  | Variable | Production | Preview |
+  |---|---|---|
+  | `DATABASE_URL` | Neon `production` pooled URL | Neon `preview` pooled URL |
+  | `DATABASE_URL_UNPOOLED` | Neon `production` direct URL | Neon `preview` direct URL |
+  | `BETTER_AUTH_SECRET` | `openssl rand -base64 32` | a different value |
+  | `BETTER_AUTH_URL` | `https://qalbi-eight.vercel.app` | leave unset; task 1.3 builds it from Vercel's `VERCEL_URL` |
+  | `NEXT_PUBLIC_SITE_URL` | `https://qalbi-eight.vercel.app` | leave unset; the code falls back to Vercel's `NEXT_PUBLIC_VERCEL_URL`, because a preview's passports live in the `preview` database and their QRs must open the preview |
+
+  Keep the old Supabase variables (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `CRON_SECRET`) until task 1.4 is live, then delete them.
+
+- [x] 0.8 ~~**(A) Re-run the failed preview on PR #1**~~ Not needed: PR #1 was merged on 2 Dec and production deployed.
+- [/] 0.9 **(Z and A) Agree the split** below, and both set up locally with `CONTRIBUTING.md`.
+
+## Step 1: New stack skeleton (Z and A, 3–5 Dec)
+
+Everything else depends on this. One PR per task. Z does 1.1 → 1.2 while A does 1.4, then 1.3 once 1.2's schema is merged.
+
+- [ ] 1.1 **(Z) Tooling:** move to pnpm, `src/` layout, TypeScript 6, Prettier, Tailwind 4, `pnpm check`, `.nvmrc`, and a GitHub Actions `check` workflow (format, lint, typecheck, test, build). Delete `vercel.json` (the keep-alive cron isn't needed on Neon).
+- [ ] 1.2 **(Z) Database:** Prisma 7 + `prisma.config.ts`, the full schema from SPEC "Data model", the first migration, and a seed (proposal topics, draft checklist, first admin from env). The Vercel build runs `pnpm db:deploy`.
+- [ ] 1.3 **(A) Staff login:** Better Auth (email + password, sign-up disabled), `/login`, `requireTeacher` / `requireAdmin`, and access tests.
+- [ ] 1.4 **(A) Remove Supabase:** delete `lib/supabase`, `proxy.ts`, `supabase/`, and the participant, recording, queue, today, independent and Day 2 code. Keep `strings.ts`, the PR #1 components and `lib/quran.ts`.
+  - **Acceptance:** `pnpm check` and `pnpm build` pass, a seeded admin can log in on the preview link, and a logged-out request to every teacher/admin Server Action is rejected.
+
+## Step 2: Public pages and content (A, 5–8 Dec)
+
+- [ ] 2.1 **Learn and Listen, public:** levels → topics, no lock, projector-friendly type, Amiri Quran, ▶ ayah buttons. Cached with `"use cache"` + `cacheTag`.
+- [ ] 2.2 **Content editor and Approve** ported to Prisma: rich notes (PR #1), surah/ayah audio picker, approval resets on edit, can't approve your own edit.
+- [ ] 2.3 **Child-friendly theme:** Tailwind tokens, colours, big buttons, BM/EN switch.
+- [ ] 2.4 **Blind Mouse page** `/play/blind-mouse`: title, the activity's level, and "coming soon". No game logic yet (SPEC Decision 7).
+
+## Step 3: The day's facilitator flow (Z, 5–9 Dec)
+
+- [ ] 3.1 **Children and groups (admin):** register with guardian consent, assign group, assign facilitators to groups.
+- [ ] 3.2 **My group (teacher):** one row per child with status chips; attendance in one tap.
+- [ ] 3.3 **Pre/post assessment** with the editable checklist, plus the checklist editor (admin).
+- [ ] 3.4 **Activity ticks** (QALBI intro, Hearing, Sight, Touch, Smell, group recitation) with notes.
+- [ ] 3.5 **Checkpoint decision per level** and the smiley-face feedback form.
+- [ ] 3.6 **Log Book** for the 3 teaching sessions.
+  - **Acceptance:** on a phone, a facilitator records one child's whole day in under 2 minutes in total.
+
+## Step 4: Passports and reports (A for 4.1, Z for 4.2–4.3; 8–10 Dec)
+
+- [ ] 4.1 **Passport:** print view (A5, one per page, "print all") with the QR code, plus the public `/p/[token]` page (noindex, no-referrer), and reprint that rotates the token.
+- [ ] 4.2 **Reports + CSV:** every number in SPEC "Success Criteria", with unit tests on a fixture.
+- [ ] 4.3 **Privacy:** delete one child; bulk delete on the retention date.
+
+## Step 5: Rehearsal and the day (everyone, 10–12 Dec)
+
+- [ ] 5.1 **Thu 10 Dec, rehearsal:** projector laptop and venue speakers, 2 facilitators (Android and iPhone) record a fake child end to end, print 1 passport and scan its QR on another phone. Fix what breaks. **Freeze at 23:59.**
+- [ ] 5.2 **Fri 11 Dec (C + Z + A):** delete rehearsal data. Load the real children, groups and staff accounts. Approve the final content. Print a staff login sheet (handed out privately) and paper backup checklists (Risk §5.6).
+- [ ] 5.3 **Sat 12 Dec:** one person on standby for QALBI issues. Print all passports after the post-assessment (about 5:45 pm). Bring a backup laptop and printer.
+- [ ] 5.4 **After the day:** export reports and CSV for CCAP, post-mortem, and change all staff passwords or delete staff accounts that aren't needed.
+
+## After 12 Dec
+
+- [ ] Blind Mouse game logic, once the rules are confirmed (Open Question 3).
+- [ ] Final module content (Open Questions 1 and 8).
+- [ ] Retention delete on the agreed date (Open Question 4).
+- [ ] Monthly: merge Dependabot PRs and check the free-tier usage on Neon and Vercel.
+
+## Committee to-do (C, non-code; Z and A follow up)
+
+- [ ] Answer SPEC Open Questions 1–9, especially groups (6) and approver (7) by **8 Dec**.
+- [ ] Guardian consent form wording that mentions QALBI and the passport QR. Collect forms before the day.
+- [ ] The final children list (name, group, guardian name, consent date).
+- [ ] Teacher list (name, email) for staff accounts.
+- [ ] Topic notes and ayah examples (module "Contoh") approved by the ustaz.
+- [ ] Blind Mouse game rules from the games team.
+- [ ] Book the projector, speakers, printer and paper (passports are in the budget: RM5 × 30).
+
+## PR #1 (Adib's rich notes, Arabic font, ayah pickers)
+
+**Merge it first, before the rebuild.** Checked on 2 Dec: it is mergeable, and lint, 31 tests and the build pass locally. Its UI parts (`RichTextEditor`, `Wheel`, `AyahPicker`, `AyahArea`, `Notes`, `lib/notes.ts`, `lib/quran.ts`, the Amiri font) are exactly what Learn and Content need. Only its Supabase `actions.ts` is rewritten in 2.2. Merging now avoids a large conflict later. Before merging, click through Content → add audio and the ▶ buttons on its preview link (step 0.8) or locally (`gh pr checkout 1 && npm install && npm run dev`).
+
+## Risks
+
+| Risk | Mitigation |
 |---|---|
-| Day 1 (16 Dec) | Participant learning and submitting, Day 1 attendance and baseline |
-| Online 1 (18 Dec) | Assessment |
-| Day 2 (30 Dec) | Follow-up, feedback form, reports |
-
-## Architecture Decisions
-- **Next.js (App Router) + TypeScript + Supabase + Vercel** (SPEC, Tech Stack). There is no separate backend: the few jobs that need the Supabase service key (creating participants, reprinting cards, purging recordings, the keep-alive ping) run as Next.js Server Actions or Route Handlers on Vercel. All access rules are enforced in the database with Row Level Security (RLS), so the Next.js code is never the only gate.
-- **QR login** (SPEC, Decision 3): the participant's credentials sit after the `#` in the URL, so they are never sent to the server. Reprinting a card rotates the password and cancels the old card.
-- **Progression rules are pure functions** in `lib/progression.ts`, unit-tested. The UI and reports call them; they are never written out again inline.
-- **Content and rubric are data, not code.** Notes, audio links, exercises, rubric criteria and the daily target live in tables that the admin pages edit. The open questions (rubric, daily target, Module 8 text) therefore don't block the code, only the content.
-- **Every submission links to a topic. A checkpoint is a level.** This handles either answer to essential question 3:
-  - "One recording per topic": the checkpoint needs all 3 topic recordings.
-  - "One recording per level": the checkpoint needs any 1 recording at that level.
-
-  The rule lives in a single setting.
-- **Recording is the riskiest part, so it is built first**, as a spike tested on real phones (Task 3).
-
-## Dependency Graph
-```
-1 Scaffold + deploy
-└─ 2 Supabase schema base + roles + staff login
-   ├─ 3 Recorder spike (real phones)        ← highest risk, early
-   ├─ 4 QR login + register participant
-   │   └─ 9 Home + BM/EN + print + install guide
-   ├─ 5 Topics + Learn ─┬─ 6 Listen
-   │                    ├─ 7 Content editor + approve
-   │                    └─ 8 Submit flow (needs 3, 4)
-   │                         └─ 10 Daily target + practice checklist
-   ├─ 11 Day 1 attendance + baseline (needs 4)
-   ├─ 12 progression.ts ─ 13 Rubric ─ 14 Review queue + decision (needs 8)
-   │                                   ├─ 15 Live/paper log + checkpoint checklist
-   │                                   ├─ 16 Passport
-   │                                   └─ 17 Extra exercises
-   ├─ 18 Independent-use + Log Book
-   ├─ 19 Day 2 follow-up + feedback form (needs 16)
-   ├─ 20 Reports + CSV (needs 11, 14, 18, 19)
-   └─ 21 Privacy deletes + keep-alive
-22 E2E smoke tests (after 20)
-C1–C3 content track runs in parallel; not code.
-```
-
-## Task List (details in `todo.md`)
-
-> **Status (16 Nov 2026):** every feature in the SPEC has a working first version (Tasks 1–21), with a mobile-first UI. Task 22 (Playwright E2E) is not written yet. Tick a task only after its acceptance criteria pass against the real Supabase project and on real phones.
-
-### Phase 0: Foundation (target 22 Nov)
-- [ ] 1 Scaffold, lint, test and deploy to Vercel
-- [ ] 2 Supabase base schema, roles, RLS and staff login
-- [ ] 3 Recorder spike on real Android and iPhone
-- [ ] 4 Register participant and QR card login
-### Checkpoint A: a participant can scan a card on a real phone, record, and the file lands in private storage
-
-### Phase 1: Participant core and Day 1 (target 7 Dec, trial with elderly users 9–10 Dec)
-- [ ] 5 Topics schema and Learn page with level lock
-- [ ] 6 Listen: model audio library
-- [ ] 7 Content editor and teacher approval
-- [ ] 8 Submit flow: consent, tutorial, record, submit
-- [ ] 9 Home, BM/EN switch, print styles, install guide
-- [ ] 10 Today's target and practice checklist
-- [ ] 11 Day 1: attendance and baseline record
-### Checkpoint B: the whole Day 1 flow works end to end on phones, and the elderly-user trial is done
-
-### Phase 2: Assessment (target 17 Dec, before Online 1 on 18 Dec)
-- [x] 12 progression.ts and unit tests
-- [ ] 13 Rubric criteria, editor and draft seed
-- [ ] 14 Teacher queue, review and decision that unlocks the next level
-- [ ] 15 Live hearing log (incl. paper results) and checkpoint checklist
-- [ ] 16 Learning Passport
-- [ ] 17 Extra exercises after Further practice
-- [ ] 18 Independent-use checklist and Log Book
-### Checkpoint C: from submission to a teacher decision to the next level unlocked, both with a recording and with a live hearing
-
-### Phase 3: Day 2, reports and privacy (target 29 Dec)
-- [ ] 19 Day 2 follow-up and programme feedback form
-- [ ] 20 Reports, CSV and print
-- [ ] 21 Privacy deletes and keep-alive job
-- [ ] 22 E2E smoke tests
-### Checkpoint D: every SPEC success criterion is met
-
-### Content track (parallel, owner: content team plus the approving ustaz)
-- [ ] C1 Topic notes for 9 topics, BM and EN (from Module 8, or drafted from references)
-- [ ] C2 Alafasy audio links for every surah in §5.1
-- [ ] C3 Extra exercises and the consent text
-
-## How the open answers affect the tasks
-| Essential question | Tasks affected | Can we start before the answer? |
-|---|---|---|
-| Q1 approving ustaz | 7, C1–C3 | Yes. Build the approve role; only the named approver is pending |
-| Q2 audio source | 6, C2 | Yes. Build with Quran.com links and swap them if the answer changes |
-| Q3 recordings per topic or per level | 8, 12, 15 | Yes. It is one setting (see Architecture Decisions) |
-| Q4 daily target | 10 | Yes. The target is an editable value |
-| Q5 Module 8 text | C1 | Content only |
-| Q6 IIUM consent form | 8, C3 | Yes. The consent text is editable |
-| Q7 participants' phones | 3 | Partly. Test on any Android and iPhone now, and retest on their models later |
-| Q8 Wi-Fi at the venue | Day 1 logistics | Code isn't affected. Bring a mobile hotspot |
-| Q9 who codes and who enters content | Parallel work | Yes |
-| Q10 who maintains it after the programme | 21 | Yes |
-
-## Risks and Mitigations
-| Risk | Impact | Mitigation |
-|---|---|---|
-| In-browser recording fails on some Android or iOS devices | High | Task 3 is a spike on real phones, with the phone's own voice recorder as a file-upload fallback. Volunteers help on Day 1 |
-| Topic notes not ready or not approved by 16 Dec | High | Run the content track in parallel. The Day 1 teaching is face-to-face anyway, and the notes are only needed for SBL 1 |
-| An RLS mistake exposes other participants' recordings | High | RLS tests for every table; the storage bucket is private and served only through signed URLs |
-| The service key leaks to the browser | High | Only server files (`import 'server-only'`) read it, and its env var never has the `NEXT_PUBLIC_` prefix |
-| Elderly users can't scan the QR card | Med | A volunteer scans it on Day 1, and the site stays logged in afterwards. A teacher can also log them in on a shared tablet |
-| Supabase free project pauses after the programme | Med | Daily Vercel Cron ping (Task 21) |
-| The rubric arrives late | Low | The rubric is editable data, seeded with the draft |
-| Teammates new to React and Next.js | Med | Small tasks and a code-review checkpoint at the end of each phase |
-
-## Parallelization (if more than one teammate codes)
-- Tasks 1, 2 and 4 must be done in order.
-- After Checkpoint A, these four streams can run in parallel:
-  - {5, 6, 7}
-  - {8, 10}
-  - {9}
-  - {11}
-- Task 12 can be done any time.
-- After Task 14, these four streams can run in parallel:
-  - {15}
-  - {16, 17}
-  - {18}
-  - {19}
-- Database migrations must be done one at a time. Whoever owns a migration merges it before anyone builds on it.
+| 10 days for a stack switch and new flow | Step 1 is the critical path. If it isn't done by 5 Dec, keep Supabase for the day and switch after. Decide on 5 Dec |
+| Venue Wi-Fi or mobile data fails | Facilitators keep paper checklists as backup. The committee types results in afterwards. Passports can be printed after the day and sent home |
+| Content not final by 11 Dec | Show only approved topics. Unapproved ones stay hidden |
+| Neon cold start on the first request of the day | Open the site once before 8:30 |
+| A passport link is shared further than the parent | It only shows that child's name and progress. Reprint rotates the link |
