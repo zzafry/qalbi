@@ -49,8 +49,8 @@ Between 1.4 and 1.3 the live site has no login. Nobody uses it before 12 Dec, so
 - [x] 0.2 Make Adib an Admin on GitHub and a collaborator on Neon.
 - [x] 0.3 Make the repo public. `references/` and `.env*` are gitignored and git history has no secrets (checked 2 Dec).
 - [x] 0.4 Protect `main` with the `protect-main` ruleset: PR required (0 approvals), no force pushes or deletions.
-  - **After 1.1 merges and CI has run once:** edit the ruleset → Require status checks → add `check`. A required check that never runs blocks every merge.
-- [x] 0.5 Dependabot alerts and security updates, secret scanning and push protection on. CodeQL is off, and gets turned back on (Default setup) after Step 1.
+  - Required status check `check` added (3 Dec).
+- [x] 0.5 Dependabot alerts and security updates, secret scanning and push protection on. CodeQL (Default setup) back on since 3 Dec.
 - [x] 0.6 Neon project `qalbi` (Singapore) with branches `production` and `preview`.
 - [x] 0.7 Vercel env vars:
 
@@ -68,13 +68,13 @@ Between 1.4 and 1.3 the live site has no login. Nobody uses it before 12 Dec, so
 - [ ] 0.9 Commit the new docs (`docs/new-spec` PR), and both set up locally with `CONTRIBUTING.md`.
 - [x] 0.10 Merge Dependabot PRs #2 (cross-spawn) and #3 (minimatch, typescript-eslint). Both only change `package-lock.json`, their Vercel builds pass, and they clear the 3 open alerts. Task 1.1 replaces the lockfile anyway.
 
-## Step 1: New stack skeleton (3–5 Dec)
+## Step 1: New stack skeleton (3–5 Dec) ✅
 
 Everything else depends on this. One PR per task.
 
 - [x] 1.1 **Tooling:** move to pnpm, `src/` layout, TypeScript 6, Prettier, Tailwind 4, `pnpm check`, `.nvmrc`, and a GitHub Actions `check` workflow (format, lint, typecheck, test, build). Delete `vercel.json` (the keep-alive cron isn't needed on Neon).
 - [x] 1.2 **Database:** Prisma 7 + `prisma.config.ts`, the full schema from SPEC "Data model", the first migration, and a seed (proposal topics, draft checklist, first admin from env). The Vercel build runs `pnpm db:deploy`.
-- [/] 1.3 **Staff login:** Better Auth (email + password, sign-up disabled), `/login`, `requireTeacher` / `requireAdmin`, and access tests.
+- [x] 1.3 **Staff login:** Better Auth (email + password, sign-up disabled), `/login`, `requireTeacher` / `requireAdmin`, and access tests.
   - **Acceptance:** `pnpm check` and `pnpm build` pass, a seeded admin can log in on the preview link, and a logged-out request to every teacher/admin Server Action is rejected.
 - [x] 1.4 **Remove Supabase:** delete `lib/supabase`, `proxy.ts`, `supabase/`, and the participant, recording, queue, today, independent and Day 2 code. Keep `strings.ts`, the PR #1 components and `lib/quran.ts`.
 
@@ -87,7 +87,9 @@ Everything else depends on this. One PR per task.
 
 ## Step 3: The day's facilitator flow (5–9 Dec)
 
-- [ ] 3.1 **Children and groups (admin):** register with guardian consent, assign group, assign facilitators to groups.
+- [ ] 3.1 **Children and groups (admin)**, in two PRs:
+  - [/] 3.1a Groups (add, rename, delete) and children (register with guardian consent, assign a group). Up to 30 children, shown as a counter, not enforced.
+  - [ ] 3.1b Staff accounts (SPEC A2: admin creates teacher and admin accounts) and assigning facilitators to groups.
 - [ ] 3.2 **My group (teacher):** one row per child with status chips; attendance in one tap.
 - [ ] 3.3 **Pre/post assessment** with the editable checklist, plus the checklist editor (admin).
 - [ ] 3.4 **Activity ticks** (QALBI intro, Hearing, Sight, Touch, Smell, group recitation) with notes.

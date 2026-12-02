@@ -1,7 +1,7 @@
+import { AdminNav } from '@/components/admin/admin-nav'
 import { getStrings } from '@/lib/i18n'
 import { requireAdmin } from '@/server/auth-guard'
 
-// Placeholder until task 3.1 (Children and groups).
 export default async function AdminHome() {
   const user = await requireAdmin()
   const { t } = await getStrings()
@@ -11,6 +11,7 @@ export default async function AdminHome() {
       <p>
         {t.signedInAs} <strong>{user.name}</strong>
       </p>
+      <AdminNav t={t} />
     </main>
   )
 }
