@@ -7,12 +7,23 @@ vi.mock('server-only', () => ({}))
 vi.mock('next/cache', () => ({ refresh: vi.fn() }))
 vi.mock('@/lib/i18n', () => ({ getStrings: async () => ({ t: {} }) }))
 vi.mock('@/server/auth-guard', () => ({ requireTeacher }))
-vi.mock('@/server/data/facilitation', () => ({ setAttendance: dal }))
+vi.mock('@/server/data/facilitation', () => ({
+  listActiveCriteria: async () => [{ id: 1, nameMs: 'a', nameEn: 'a', maxScore: 3 }],
+  setAttendance: dal,
+  saveAssessment: dal,
+}))
 const actions = await import('./actions')
 
 // Valid input for every action, so a rejection can only come from the auth check.
 const form = new FormData()
-for (const [key, value] of Object.entries({ childId: '1', present: 'true' })) form.set(key, value)
+for (const [key, value] of Object.entries({
+  childId: '1',
+  present: 'true',
+  kind: 'pre',
+  note: '',
+  score_1: '2',
+}))
+  form.set(key, value)
 
 describe('teacher Server Actions', () => {
   beforeEach(() => {

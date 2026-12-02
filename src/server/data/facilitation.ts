@@ -1,5 +1,6 @@
 import 'server-only'
 import type { Prisma } from '@/generated/prisma/client'
+import type { ScoredCriterion } from '@/lib/assessment'
 import type { ChildProgress } from '@/lib/progress'
 import { requireTeacher } from '@/server/auth-guard'
 import { db } from '@/server/db'
@@ -66,11 +67,33 @@ export async function getChild(id: number) {
   await requireTeacher()
   const child = await db.child.findUnique({
     where: { id },
-    select: { id: true, name: true, groupId: true, group: { select: { name: true } }, ...progressSelect },
+    select: {
+      id: true,
+      name: true,
+      groupId: true,
+      group: { select: { name: true } },
+      ...progressSelect,
+      assessments: { select: { kind: true, scores: true, note: true } },
+    },
   })
-  return (
-    child && { id: child.id, name: child.name, groupId: child.groupId, group: child.group, progress: toProgress(child) }
-  )
+  if (!child) return null
+  return {
+    id: child.id,
+    name: child.name,
+    groupId: child.groupId,
+    group: child.group,
+    assessments: child.assessments,
+    progress: toProgress(child),
+  }
+}
+
+export async function listActiveCriteria() {
+  await requireTeacher()
+  return db.checklistCriterion.findMany({
+    where: { active: true },
+    orderBy: [{ position: 'asc' }, { id: 'asc' }],
+    select: { id: true, nameMs: true, nameEn: true, maxScore: true },
+  })
 }
 
 // Returns false when the child was deleted meanwhile.
@@ -91,6 +114,16 @@ export function setAttendance(childId: number, present: boolean) {
       where: { childId },
       create: { childId, present, markedById },
       update: { present, markedById, markedAt: new Date() },
+    }),
+  )
+}
+
+export function saveAssessment(childId: number, kind: 'pre' | 'post', scores: ScoredCriterion[], note: string | null) {
+  return save((teacherId) =>
+    db.assessment.upsert({
+      where: { childId_kind: { childId, kind } },
+      create: { childId, kind, scores, note, teacherId },
+      update: { scores, note, teacherId },
     }),
   )
 }

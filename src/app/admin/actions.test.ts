@@ -7,6 +7,7 @@ vi.mock('server-only', () => ({}))
 vi.mock('next/cache', () => ({ refresh: vi.fn() }))
 vi.mock('@/lib/i18n', () => ({ getStrings: async () => ({ t: {} }) }))
 vi.mock('@/server/auth-guard', () => ({ requireAdmin }))
+vi.mock('@/server/data/checklist', () => ({ createCriterion: dal, updateCriterion: dal }))
 vi.mock('@/server/data/children', () => ({ createChild: dal, setChildGroup: dal }))
 vi.mock('@/server/data/groups', () => ({
   createGroup: dal,
@@ -29,6 +30,11 @@ for (const [key, value] of Object.entries({
   email: 'staff@example.com',
   role: 'teacher',
   password: 'a-long-enough-password',
+  nameMs: 'Makhraj',
+  nameEn: 'Makhraj',
+  maxScore: '3',
+  position: '1',
+  active: 'on',
 })) {
   form.set(key, value)
 }

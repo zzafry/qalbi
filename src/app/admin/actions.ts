@@ -5,8 +5,10 @@ import { z } from 'zod'
 import type { ActionResult } from '@/lib/action-result'
 import { getStrings } from '@/lib/i18n'
 import { childGroupSchema, childSchema, groupSchema, idSchema } from '@/lib/validation/children'
+import { criterionSchema } from '@/lib/validation/records'
 import { passwordSchema, staffSchema } from '@/lib/validation/staff'
 import { requireAdmin } from '@/server/auth-guard'
+import { createCriterion, updateCriterion } from '@/server/data/checklist'
 import { createChild, setChildGroup } from '@/server/data/children'
 import { createGroup, deleteGroup, renameGroup, setGroupFacilitators } from '@/server/data/groups'
 import { createStaff, deleteStaff, setStaffPassword } from '@/server/data/staff'
@@ -100,4 +102,31 @@ export async function removeStaff(_: unknown, form: FormData): Promise<ActionRes
   const userId = userIdSchema.safeParse(form.get('userId'))
   if (!userId.success) return fail('invalidInput')
   return (await deleteStaff(userId.data)) ? done() : fail('invalidInput')
+}
+
+function parseCriterion(form: FormData) {
+  return criterionSchema.safeParse({
+    nameMs: form.get('nameMs'),
+    nameEn: form.get('nameEn'),
+    maxScore: form.get('maxScore'),
+    position: form.get('position'),
+    active: form.get('active'),
+  })
+}
+
+export async function addCriterion(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireAdmin()
+  const parsed = parseCriterion(form)
+  if (!parsed.success) return fail('invalidInput')
+  await createCriterion(parsed.data)
+  return done()
+}
+
+export async function editCriterion(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireAdmin()
+  const id = idSchema.safeParse(form.get('id'))
+  const parsed = parseCriterion(form)
+  if (!id.success || !parsed.success) return fail('invalidInput')
+  await updateCriterion(id.data, parsed.data)
+  return done()
 }

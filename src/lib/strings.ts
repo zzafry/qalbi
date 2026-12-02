@@ -81,6 +81,21 @@ const ms = {
   checklist: 'Senarai semak',
   childrenNoGroup: 'Kanak-kanak tanpa kumpulan',
   noChildrenInGroup: 'Tiada kanak-kanak dalam kumpulan ini.',
+  preAssessment: 'Penilaian awal (pra)',
+  postAssessment: 'Penilaian akhir (pasca)',
+  scoreHint: '1 = perlu bimbingan, nilai tertinggi = mahir',
+  note: 'Catatan (pilihan)',
+  total: 'Jumlah',
+  savedBy: 'Disimpan',
+  noCriteria: 'Tiada kriteria aktif. Jawatankuasa boleh menambahnya di Senarai semak.',
+  scoreEveryCriterion: 'Beri skor untuk setiap kriteria.',
+  checklistHint: 'Perubahan tidak mengubah penilaian yang sudah disimpan.',
+  addCriterion: 'Tambah kriteria',
+  nameMs: 'Nama (BM)',
+  nameEn: 'Nama (EN)',
+  maxScore: 'Skor maksimum',
+  position: 'Susunan',
+  active: 'Aktif',
 }
 
 const en: Record<keyof typeof ms, string> = {
@@ -165,6 +180,21 @@ const en: Record<keyof typeof ms, string> = {
   checklist: 'Checklist',
   childrenNoGroup: 'Children without a group',
   noChildrenInGroup: 'No children in this group.',
+  preAssessment: 'Pre-assessment',
+  postAssessment: 'Post-assessment',
+  scoreHint: '1 = needs guidance, highest = confident',
+  note: 'Note (optional)',
+  total: 'Total',
+  savedBy: 'Saved',
+  noCriteria: 'No active criteria. The committee can add them under Checklist.',
+  scoreEveryCriterion: 'Give a score for every criterion.',
+  checklistHint: "Changes don't alter assessments already saved.",
+  addCriterion: 'Add criterion',
+  nameMs: 'Name (Malay)',
+  nameEn: 'Name (English)',
+  maxScore: 'Highest score',
+  position: 'Order',
+  active: 'Active',
 }
 
 export type Lang = 'ms' | 'en'
