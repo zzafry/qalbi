@@ -26,18 +26,18 @@ Nobody owns a task. Whoever is free takes the next open task whose dependencies 
 
 ## Order and dependencies
 
-| Task | Needs merged first | Can run in parallel with |
-|---|---|---|
-| 1.4 Remove Supabase | — | nothing (done first, so 1.1 moves far fewer files) |
-| 1.1 Tooling | 1.4 | nothing, merge it fast |
-| 1.2 Database | 1.1 | 2.3, 2.4 |
-| 1.3 Staff login | 1.2 | 2.3, 2.4 |
-| 2.1 Learn and Listen | 1.2 | 2.3, 2.4, Step 3 |
-| 2.2 Content and Approve | 1.3 | Step 3 |
-| 2.3 Theme, 2.4 Blind Mouse page | 1.1 | anything |
-| 3.1–3.6 Facilitator flow | 1.3 (3.2–3.6 also need 3.1) | Step 2 |
-| 4.1 Passport | 3.1 | 4.2, 4.3 |
-| 4.2 Reports, 4.3 Privacy | 3.5 (4.2), 3.1 (4.3) | 4.1 |
+| Task                            | Needs merged first          | Can run in parallel with                           |
+| ------------------------------- | --------------------------- | -------------------------------------------------- |
+| 1.4 Remove Supabase             | —                           | nothing (done first, so 1.1 moves far fewer files) |
+| 1.1 Tooling                     | 1.4                         | nothing, merge it fast                             |
+| 1.2 Database                    | 1.1                         | 2.3, 2.4                                           |
+| 1.3 Staff login                 | 1.2                         | 2.3, 2.4                                           |
+| 2.1 Learn and Listen            | 1.2                         | 2.3, 2.4, Step 3                                   |
+| 2.2 Content and Approve         | 1.3                         | Step 3                                             |
+| 2.3 Theme, 2.4 Blind Mouse page | 1.1                         | anything                                           |
+| 3.1–3.6 Facilitator flow        | 1.3 (3.2–3.6 also need 3.1) | Step 2                                             |
+| 4.1 Passport                    | 3.1                         | 4.2, 4.3                                           |
+| 4.2 Reports, 4.3 Privacy        | 3.5 (4.2), 3.1 (4.3)        | 4.1                                                |
 
 Between 1.4 and 1.3 the live site has no login. Nobody uses it before 12 Dec, so that's fine.
 
@@ -54,24 +54,25 @@ Between 1.4 and 1.3 the live site has no login. Nobody uses it before 12 Dec, so
 - [x] 0.6 Neon project `qalbi` (Singapore) with branches `production` and `preview`.
 - [x] 0.7 Vercel env vars:
 
-  | Variable | Production | Preview |
-  |---|---|---|
-  | `DATABASE_URL` | Neon `production` pooled URL | Neon `preview` pooled URL |
-  | `DATABASE_URL_UNPOOLED` | Neon `production` direct URL | Neon `preview` direct URL |
-  | `BETTER_AUTH_SECRET` | `openssl rand -base64 32` | a different value |
-  | `BETTER_AUTH_URL` | `https://qalbi-eight.vercel.app` | unset; task 1.3 builds it from Vercel's `VERCEL_URL` |
-  | `NEXT_PUBLIC_SITE_URL` | `https://qalbi-eight.vercel.app` | unset; the code falls back to `NEXT_PUBLIC_VERCEL_URL`, because a preview's passports live in the `preview` database |
+  | Variable                | Production                       | Preview                                                                                                              |
+  | ----------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+  | `DATABASE_URL`          | Neon `production` pooled URL     | Neon `preview` pooled URL                                                                                            |
+  | `DATABASE_URL_UNPOOLED` | Neon `production` direct URL     | Neon `preview` direct URL                                                                                            |
+  | `BETTER_AUTH_SECRET`    | `openssl rand -base64 32`        | a different value                                                                                                    |
+  | `BETTER_AUTH_URL`       | `https://qalbi-eight.vercel.app` | unset; task 1.3 builds it from Vercel's `VERCEL_URL`                                                                 |
+  | `NEXT_PUBLIC_SITE_URL`  | `https://qalbi-eight.vercel.app` | unset; the code falls back to `NEXT_PUBLIC_VERCEL_URL`, because a preview's passports live in the `preview` database |
 
   Keep the old Supabase variables until task 1.4 is live, then delete them.
+
 - [x] 0.8 Not needed: PR #1 was merged and production deployed.
 - [ ] 0.9 Commit the new docs (`docs/new-spec` PR), and both set up locally with `CONTRIBUTING.md`.
-- [ ] 0.10 Merge Dependabot PRs #2 (cross-spawn) and #3 (minimatch, typescript-eslint). Both only change `package-lock.json`, their Vercel builds pass, and they clear the 3 open alerts. Task 1.1 replaces the lockfile anyway.
+- [x] 0.10 Merge Dependabot PRs #2 (cross-spawn) and #3 (minimatch, typescript-eslint). Both only change `package-lock.json`, their Vercel builds pass, and they clear the 3 open alerts. Task 1.1 replaces the lockfile anyway.
 
 ## Step 1: New stack skeleton (3–5 Dec)
 
 Everything else depends on this. One PR per task.
 
-- [ ] 1.1 **Tooling:** move to pnpm, `src/` layout, TypeScript 6, Prettier, Tailwind 4, `pnpm check`, `.nvmrc`, and a GitHub Actions `check` workflow (format, lint, typecheck, test, build). Delete `vercel.json` (the keep-alive cron isn't needed on Neon).
+- [x] 1.1 **Tooling:** move to pnpm, `src/` layout, TypeScript 6, Prettier, Tailwind 4, `pnpm check`, `.nvmrc`, and a GitHub Actions `check` workflow (format, lint, typecheck, test, build). Delete `vercel.json` (the keep-alive cron isn't needed on Neon).
 - [ ] 1.2 **Database:** Prisma 7 + `prisma.config.ts`, the full schema from SPEC "Data model", the first migration, and a seed (proposal topics, draft checklist, first admin from env). The Vercel build runs `pnpm db:deploy`.
 - [ ] 1.3 **Staff login:** Better Auth (email + password, sign-up disabled), `/login`, `requireTeacher` / `requireAdmin`, and access tests.
 - [x] 1.4 **Remove Supabase:** delete `lib/supabase`, `proxy.ts`, `supabase/`, and the participant, recording, queue, today, independent and Day 2 code. Keep `strings.ts`, the PR #1 components and `lib/quran.ts`.
@@ -126,10 +127,10 @@ Everything else depends on this. One PR per task.
 
 ## Risks
 
-| Risk | Mitigation |
-|---|---|
-| 10 days for a stack switch and new flow | Step 1 is the critical path. If it isn't done by 5 Dec, keep Supabase for the day and switch after. Decide on 5 Dec |
-| Venue Wi-Fi or mobile data fails | Facilitators keep paper checklists as backup. The committee types results in afterwards. Passports can be printed after the day and sent home |
-| Content not final by 11 Dec | Show only approved topics. Unapproved ones stay hidden |
-| Neon cold start on the first request of the day | Open the site once before 8:30 |
-| A passport link is shared further than the parent | It only shows that child's name and progress. Reprint rotates the link |
+| Risk                                              | Mitigation                                                                                                                                    |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| 10 days for a stack switch and new flow           | Step 1 is the critical path. If it isn't done by 5 Dec, keep Supabase for the day and switch after. Decide on 5 Dec                           |
+| Venue Wi-Fi or mobile data fails                  | Facilitators keep paper checklists as backup. The committee types results in afterwards. Passports can be printed after the day and sent home |
+| Content not final by 11 Dec                       | Show only approved topics. Unapproved ones stay hidden                                                                                        |
+| Neon cold start on the first request of the day   | Open the site once before 8:30                                                                                                                |
+| A passport link is shared further than the parent | It only shows that child's name and progress. Reprint rotates the link                                                                        |

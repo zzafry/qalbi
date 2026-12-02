@@ -13,7 +13,10 @@ export function Wheel({ label, options, value, onChange }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const settle = useRef<ReturnType<typeof setTimeout> | null>(null)
   const drag = useRef<{ y: number; top: number } | null>(null)
-  const index = Math.max(0, options.findIndex((o) => o.value === value))
+  const index = Math.max(
+    0,
+    options.findIndex((o) => o.value === value),
+  )
 
   // Keep the wheel on the selected row when the value or the list changes from outside.
   useEffect(() => {
@@ -82,7 +85,12 @@ export function Wheel({ label, options, value, onChange }: Props) {
           }}
         >
           {options.map((o, i) => (
-            <div key={o.value} className={`wheel-item${i === index ? ' selected' : ''}`} onClick={() => pick(i)} aria-hidden>
+            <div
+              key={o.value}
+              className={`wheel-item${i === index ? ' selected' : ''}`}
+              onClick={() => pick(i)}
+              aria-hidden
+            >
               {o.label}
             </div>
           ))}

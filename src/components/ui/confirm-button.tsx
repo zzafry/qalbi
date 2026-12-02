@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { SubmitButton } from '@/components/SubmitButton'
+import { SubmitButton } from '@/components/ui/submit-button'
 
 type Props = {
   children: React.ReactNode
@@ -14,7 +14,14 @@ type Props = {
 
 // In-page "are you sure?" step for destructive form actions. Replaces window.confirm(), which is easy to tap
 // through without reading and is blocked in some in-app browsers. Must sit inside the <form> it submits.
-export function ConfirmButton({ children, message, confirmLabel, pendingLabel = 'Working…', className = 'secondary pill', ...rest }: Props) {
+export function ConfirmButton({
+  children,
+  message,
+  confirmLabel,
+  pendingLabel = 'Working…',
+  className = 'secondary pill',
+  ...rest
+}: Props) {
   const [open, setOpen] = useState(false)
   const cancel = useRef<HTMLButtonElement>(null)
 

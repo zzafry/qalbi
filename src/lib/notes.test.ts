@@ -6,7 +6,9 @@ const { plainToHtml } = await import('@/lib/notes-format')
 
 describe('topic notes', () => {
   it('turns old plain-text notes into paragraphs', () => {
-    expect(plainToHtml('Baris satu\nBaris dua\n\nPerenggan baharu')).toBe('<p>Baris satu<br>Baris dua</p><p>Perenggan baharu</p>')
+    expect(plainToHtml('Baris satu\nBaris dua\n\nPerenggan baharu')).toBe(
+      '<p>Baris satu<br>Baris dua</p><p>Perenggan baharu</p>',
+    )
     expect(plainToHtml('   ')).toBe('')
   })
 
@@ -15,7 +17,8 @@ describe('topic notes', () => {
   })
 
   it('keeps editor formatting', () => {
-    const html = '<h2>Izhar</h2><h3>Maksud</h3><p><strong>Jelas</strong> <em>nyata</em> <mark>penting</mark></p><ul><li>ء</li></ul><blockquote><p>مَنْ ءَامَنَ</p></blockquote>'
+    const html =
+      '<h2>Izhar</h2><h3>Maksud</h3><p><strong>Jelas</strong> <em>nyata</em> <mark>penting</mark></p><ul><li>ء</li></ul><blockquote><p>مَنْ ءَامَنَ</p></blockquote>'
     expect(cleanNotes(html)).toBe(html)
   })
 

@@ -21,30 +21,32 @@ Source of truth: `references/latest_sources/QALBI @ Akar Budi.docx` (the proposa
 ## Objective
 
 Support the one-day QALBI programme and let children keep learning afterwards:
+
 - **On the day:** project tajweed notes and model recitation during the 3 teaching sessions. Let facilitators record each child's journey quickly on a phone. Print every child's passport before they go home.
 - **After the day:** parents open the passport through its QR code. Anyone can keep using Learn and Listen. The committee exports KPI evidence for CCAP (§3.2, §5.5).
 
 ### The day, and what QALBI does at each step (§5.2, §7)
 
-| Time | Step | QALBI |
-|---|---|---|
-| Before | Registration and parental consent | Admin registers each child with guardian consent and assigns a group |
-| 8:30 | Registration on the day | Facilitator marks attendance |
-| 9:00 | QALBI introduction and initial observation | Projected intro. Facilitator records the **pre-assessment** for each child and ticks **QALBI introduced** (digital familiarisation) |
-| 9:15 | Teaching 1: Basic | Projected Learn page (Basic topics) and Listen |
-| 9:45 | Hearing: Listener and Reciter | Facilitator ticks completion and an optional note |
-| 11:30 | Teaching 2: Intermediate | Projected Learn page |
-| 12:00 | Sight: Tajweed GO – Blind Mouse | Projected game page (functions later). Facilitator ticks completion |
-| 2:00 | Teaching 3: Advanced | Projected Learn page |
-| 2:30 | Touch: Mystery Makhraj | Facilitator ticks completion |
-| 3:45 | Smell: Scent to Sifat | Facilitator ticks completion |
-| 5:15 | Group recitation and recap | Facilitator ticks completion |
-| 5:45 | Post-assessment, feedback, closing | Facilitator records the **post-assessment**, the **checkpoint decision per level** and the **child's feedback** (child taps smiley faces on the facilitator's phone). Admin prints all passports |
-| After | Parents and follow-up | Passport online through the QR. Reports and CSV for the committee |
+| Time   | Step                                       | QALBI                                                                                                                                                                                            |
+| ------ | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Before | Registration and parental consent          | Admin registers each child with guardian consent and assigns a group                                                                                                                             |
+| 8:30   | Registration on the day                    | Facilitator marks attendance                                                                                                                                                                     |
+| 9:00   | QALBI introduction and initial observation | Projected intro. Facilitator records the **pre-assessment** for each child and ticks **QALBI introduced** (digital familiarisation)                                                              |
+| 9:15   | Teaching 1: Basic                          | Projected Learn page (Basic topics) and Listen                                                                                                                                                   |
+| 9:45   | Hearing: Listener and Reciter              | Facilitator ticks completion and an optional note                                                                                                                                                |
+| 11:30  | Teaching 2: Intermediate                   | Projected Learn page                                                                                                                                                                             |
+| 12:00  | Sight: Tajweed GO – Blind Mouse            | Projected game page (functions later). Facilitator ticks completion                                                                                                                              |
+| 2:00   | Teaching 3: Advanced                       | Projected Learn page                                                                                                                                                                             |
+| 2:30   | Touch: Mystery Makhraj                     | Facilitator ticks completion                                                                                                                                                                     |
+| 3:45   | Smell: Scent to Sifat                      | Facilitator ticks completion                                                                                                                                                                     |
+| 5:15   | Group recitation and recap                 | Facilitator ticks completion                                                                                                                                                                     |
+| 5:45   | Post-assessment, feedback, closing         | Facilitator records the **post-assessment**, the **checkpoint decision per level** and the **child's feedback** (child taps smiley faces on the facilitator's phone). Admin prints all passports |
+| After  | Parents and follow-up                      | Passport online through the QR. Reports and CSV for the committee                                                                                                                                |
 
 ### Features
 
 **Public (no login)**
+
 - **U1 Home:** the programme name, a large "Belajar / Learn" and "Dengar / Listen" button, and a BM/EN switch.
 - **U2 Learn:** approved notes per topic, grouped by level (Basic, Intermediate, Advanced). Nothing is locked. Large Arabic text (Amiri Quran font) with ▶ buttons that play the linked ayah. Works on a projector (big type, high contrast) and on a phone.
 - **U3 Listen:** approved model audio grouped by topic and surah.
@@ -52,6 +54,7 @@ Support the one-day QALBI programme and let children keep learning afterwards:
 - **U5 Online passport:** `/p/<secret>` shows one child's passport, read-only. It is not indexed by search engines and never shows other children.
 
 **Teacher (logged in, phone-first)**
+
 - **T1 My group:** the children in the facilitator's group, with a row of status chips per child: present · pre · Hearing · Sight · Touch · Smell · recitation · post · decisions · feedback. Tapping a chip opens that step.
 - **T2 Attendance:** one tap per child.
 - **T3 Pre- and post-assessment:** the same editable checklist both times (e.g. letter recognition, makhraj, basic tajweed, fluency, each scored 1–3), so the report can show improvement (§3.2 Baseline and Post Assessment).
@@ -63,6 +66,7 @@ Support the one-day QALBI programme and let children keep learning afterwards:
 - **T9 Log Book:** what was taught in each of the 3 teaching sessions, and by whom (§3.2 Learning Content Delivery).
 
 **Admin**
+
 - **A1 Children:** register a child (name, group, guardian name, consent date and who recorded it). Assign groups. Reprint a passport, which issues a new secret link.
 - **A2 Staff:** create teacher and admin accounts. There is no self sign-up.
 - **A3 Passports:** print all passports (or one) on A5 or A4: name, group, attendance, pre/post scores, activities completed, decisions and feedback per level, and the QR code.
@@ -71,6 +75,7 @@ Support the one-day QALBI programme and let children keep learning afterwards:
 - **A6 Privacy:** delete one child's record on a guardian's request. A bulk delete of children's personal data on the retention date (Open Question 4).
 
 ### Not in scope
+
 - Child accounts or child logins.
 - Recording or storing children's audio, photos or video.
 - Automatic tajweed scoring. Teachers make every decision.
@@ -80,20 +85,20 @@ Support the one-day QALBI programme and let children keep learning afterwards:
 
 ## Tech Stack (all free)
 
-| Layer | Choice | Free tier that matters |
-|---|---|---|
-| Hosting | Vercel Hobby | Free for non-commercial use. Every push to a public repo deploys, and every PR gets a preview link |
-| Framework | Next.js 16 App Router, React 19, TypeScript 6 (strict) | n/a |
-| Database | Postgres on **Neon** (Singapore, `aws-ap-southeast-1`) | 0.5 GB per project, scales to zero when idle and wakes on the next request. It doesn't pause the way Supabase does, so no keep-alive cron |
-| ORM | Prisma 7 with `@prisma/adapter-pg` | n/a |
-| Staff login | Better Auth 1.7, email + password, sign-up disabled | Library only, data lives in Neon |
-| Validation | zod 4 | n/a |
-| Styling | Tailwind CSS 4 | n/a |
-| Rich notes | Tiptap 3 + sanitize-html (from PR #1) | n/a |
-| Arabic font | `@fontsource/amiri-quran` (self-hosted) | n/a |
-| QR codes | `qrcode` | n/a |
-| Model audio | Links to EveryAyah and mp3quran | Free, not stored by us |
-| CI and security | GitHub Actions, Dependabot, secret scanning with push protection, CodeQL | Free and unlimited on public repos |
+| Layer           | Choice                                                                   | Free tier that matters                                                                                                                    |
+| --------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Hosting         | Vercel Hobby                                                             | Free for non-commercial use. Every push to a public repo deploys, and every PR gets a preview link                                        |
+| Framework       | Next.js 16 App Router, React 19, TypeScript 6 (strict)                   | n/a                                                                                                                                       |
+| Database        | Postgres on **Neon** (Singapore, `aws-ap-southeast-1`)                   | 0.5 GB per project, scales to zero when idle and wakes on the next request. It doesn't pause the way Supabase does, so no keep-alive cron |
+| ORM             | Prisma 7 with `@prisma/adapter-pg`                                       | n/a                                                                                                                                       |
+| Staff login     | Better Auth 1.7, email + password, sign-up disabled                      | Library only, data lives in Neon                                                                                                          |
+| Validation      | zod 4                                                                    | n/a                                                                                                                                       |
+| Styling         | Tailwind CSS 4                                                           | n/a                                                                                                                                       |
+| Rich notes      | Tiptap 3 + sanitize-html (from PR #1)                                    | n/a                                                                                                                                       |
+| Arabic font     | `@fontsource/amiri-quran` (self-hosted)                                  | n/a                                                                                                                                       |
+| QR codes        | `qrcode`                                                                 | n/a                                                                                                                                       |
+| Model audio     | Links to EveryAyah and mp3quran                                          | Free, not stored by us                                                                                                                    |
+| CI and security | GitHub Actions, Dependabot, secret scanning with push protection, CodeQL | Free and unlimited on public repos                                                                                                        |
 
 **Not needed** (and so not used): file storage (no recordings), email (no notifications), a custom domain (`qalbi-eight.vercel.app` is free).
 
@@ -101,23 +106,24 @@ Support the one-day QALBI programme and let children keep learning afterwards:
 
 ## Data model (Prisma)
 
-| Model | Key fields |
-|---|---|
-| `User`, `Session`, `Account`, `Verification` | Better Auth's tables. `User.role`: `teacher` \| `admin` (an admin can also do everything a teacher can) |
-| `Group` | id, name, `facilitators` (users) |
-| `Child` | id, name, groupId, guardianName, consentAt, consentRecordedById, passportToken (unique, 32 random bytes, base64url), passportIssuedAt |
-| `Topic` | id, level (`basic`/`intermediate`/`advanced`), position, titleMs, titleEn, notesMs, notesEn (sanitised HTML), surahRange, lastEditedById, approvedById, approvedAt |
-| `ModelAudio` | id, topicId, surah, ayah (null = whole surah), url, lastEditedById, approvedById, approvedAt |
-| `ChecklistCriterion` | id, position, nameMs, nameEn, maxScore, active |
-| `Assessment` | id, childId, kind (`pre`/`post`), scores (json, a snapshot of criteria and scores), note, teacherId |
-| `ActivityRecord` | childId, activity (`qalbi_intro`/`hearing`/`sight`/`touch`/`smell`/`group_recitation`), completed, note, teacherId. Unique on (childId, activity) |
-| `CheckpointDecision` | childId, level (`basic`/`intermediate`/`advanced`), decision, neededHelp, feedback, teacherId. Unique on (childId, level) |
-| `Attendance` | childId, present, markedById |
-| `Feedback` | childId, answers (json), submittedAt |
-| `LogbookEntry` | session (`teaching1`/`teaching2`/`teaching3`), topicIds, teacherId, notes |
-| `Setting` | key, value (programme date, retention date) |
+| Model                                        | Key fields                                                                                                                                                         |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `User`, `Session`, `Account`, `Verification` | Better Auth's tables. `User.role`: `teacher` \| `admin` (an admin can also do everything a teacher can)                                                            |
+| `Group`                                      | id, name, `facilitators` (users)                                                                                                                                   |
+| `Child`                                      | id, name, groupId, guardianName, consentAt, consentRecordedById, passportToken (unique, 32 random bytes, base64url), passportIssuedAt                              |
+| `Topic`                                      | id, level (`basic`/`intermediate`/`advanced`), position, titleMs, titleEn, notesMs, notesEn (sanitised HTML), surahRange, lastEditedById, approvedById, approvedAt |
+| `ModelAudio`                                 | id, topicId, surah, ayah (null = whole surah), url, lastEditedById, approvedById, approvedAt                                                                       |
+| `ChecklistCriterion`                         | id, position, nameMs, nameEn, maxScore, active                                                                                                                     |
+| `Assessment`                                 | id, childId, kind (`pre`/`post`), scores (json, a snapshot of criteria and scores), note, teacherId                                                                |
+| `ActivityRecord`                             | childId, activity (`qalbi_intro`/`hearing`/`sight`/`touch`/`smell`/`group_recitation`), completed, note, teacherId. Unique on (childId, activity)                  |
+| `CheckpointDecision`                         | childId, level (`basic`/`intermediate`/`advanced`), decision, neededHelp, feedback, teacherId. Unique on (childId, level)                                          |
+| `Attendance`                                 | childId, present, markedById                                                                                                                                       |
+| `Feedback`                                   | childId, answers (json), submittedAt                                                                                                                               |
+| `LogbookEntry`                               | session (`teaching1`/`teaching2`/`teaching3`), topicIds, teacherId, notes                                                                                          |
+| `Setting`                                    | key, value (programme date, retention date)                                                                                                                        |
 
 **Access rules** (checked in server code, see CLAUDE.md):
+
 - Public: approved topics and audio only, and one child's passport by its exact token.
 - Teacher: read every child, write attendance, assessments, activities, decisions, feedback, content and logbook.
 - Admin: everything, including registering children, staff accounts, reprints and deletes.

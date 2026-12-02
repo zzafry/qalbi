@@ -30,7 +30,7 @@ in Malay and English. `SPEC.md` is the source of truth for features.
 | Package mgr | pnpm (pinned via `packageManager`, use Corepack)        | 12.25       |
 | Framework   | Next.js App Router + React                              | 16.4 / 19.3 |
 | Language    | TypeScript, strict                                      | 6.0         |
-| Styling     | Tailwind CSS (via `@tailwindcss/turbopack`)             | 4.3         |
+| Styling     | Tailwind CSS (via `@tailwindcss/postcss`)               | 4.3         |
 | Database    | Postgres on Neon + Prisma ORM (`@prisma/adapter-pg`)    | Prisma 7.10 |
 | Auth        | Better Auth (email + password, staff only, no sign-up)  | 1.7         |
 | Validation  | zod                                                     | 4.6         |
