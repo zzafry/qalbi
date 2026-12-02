@@ -14,6 +14,7 @@ import {
   decisionSchema,
   levelSchema,
   noteSchema,
+  teachingSessionSchema,
 } from '@/lib/validation/records'
 import { requireTeacher } from '@/server/auth-guard'
 import {
@@ -24,11 +25,12 @@ import {
   saveFeedback,
   setAttendance,
 } from '@/server/data/facilitation'
+import { createLogbookEntry, deleteLogbookEntry } from '@/server/data/logbook'
 
 const booleanSchema = z.enum(['true', 'false']).transform((v) => v === 'true')
 
 async function fail(
-  key: 'invalidInput' | 'scoreEveryCriterion' | 'answerEveryQuestion' = 'invalidInput',
+  key: 'invalidInput' | 'scoreEveryCriterion' | 'answerEveryQuestion' | 'pickTopic' = 'invalidInput',
 ): Promise<ActionResult> {
   const { t } = await getStrings()
   return { ok: false, error: t[key] }
@@ -89,4 +91,22 @@ export async function recordFeedback(_: unknown, form: FormData): Promise<Action
   const answers = parseFeedback((question) => form.get(question))
   if (!answers) return fail('answerEveryQuestion')
   return result(await saveFeedback(childId.data, answers))
+}
+
+export async function addLogbookEntry(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireTeacher()
+  const session = teachingSessionSchema.safeParse(form.get('session'))
+  const topicIds = z.array(idSchema).max(20).safeParse(form.getAll('topicId'))
+  const notes = noteSchema.safeParse(form.get('notes') ?? '')
+  if (!session.success || !topicIds.success || !notes.success) return fail()
+  if (topicIds.data.length === 0) return fail('pickTopic')
+  return result(await createLogbookEntry(session.data, topicIds.data, notes.data))
+}
+
+export async function removeLogbookEntry(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireTeacher()
+  const id = idSchema.safeParse(form.get('id'))
+  if (!id.success) return fail()
+  await deleteLogbookEntry(id.data)
+  return result(true)
 }

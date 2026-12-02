@@ -128,6 +128,16 @@ const ms = {
   send: 'Hantar',
   thankYou: 'Terima kasih!',
   answerEveryQuestion: 'Jawab setiap soalan.',
+  logbookHint: 'Rekod apa yang diajar dalam setiap sesi pengajaran, dan oleh siapa.',
+  addLogbookEntry: 'Tambah catatan',
+  teachingSession: 'Sesi pengajaran',
+  teaching1: 'Sesi 1: Asas',
+  teaching2: 'Sesi 2: Pertengahan',
+  teaching3: 'Sesi 3: Lanjutan',
+  topicsTaught: 'Topik yang diajar',
+  pickTopic: 'Pilih sekurang-kurangnya satu topik.',
+  noLogbookEntries: 'Belum ada catatan.',
+  deleteEntryConfirm: 'Padam catatan ini?',
 }
 
 const en: Record<keyof typeof ms, string> = {
@@ -259,6 +269,16 @@ const en: Record<keyof typeof ms, string> = {
   send: 'Send',
   thankYou: 'Thank you!',
   answerEveryQuestion: 'Answer every question.',
+  logbookHint: 'Record what was taught in each teaching session, and by whom.',
+  addLogbookEntry: 'Add entry',
+  teachingSession: 'Teaching session',
+  teaching1: 'Session 1: Basic',
+  teaching2: 'Session 2: Intermediate',
+  teaching3: 'Session 3: Advanced',
+  topicsTaught: 'Topics taught',
+  pickTopic: 'Pick at least one topic.',
+  noLogbookEntries: 'No entries yet.',
+  deleteEntryConfirm: 'Delete this entry?',
 }
 
 export type Lang = 'ms' | 'en'

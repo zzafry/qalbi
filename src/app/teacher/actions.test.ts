@@ -15,11 +15,16 @@ vi.mock('@/server/data/facilitation', () => ({
   saveDecision: dal,
   saveFeedback: dal,
 }))
+vi.mock('@/server/data/logbook', () => ({ createLogbookEntry: dal, deleteLogbookEntry: dal }))
 const actions = await import('./actions')
 
 // Valid input for every action, so a rejection can only come from the auth check.
 const form = new FormData()
 for (const [key, value] of Object.entries({
+  id: '1',
+  session: 'teaching1',
+  topicId: '1',
+  notes: '',
   childId: '1',
   present: 'true',
   kind: 'pre',

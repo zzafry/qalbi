@@ -13,6 +13,8 @@ export const levelSchema = z.enum(['basic', 'intermediate', 'advanced'])
 
 export const decisionSchema = z.enum(['proficient', 'further_practice', 'individual_guidance'])
 
+export const teachingSessionSchema = z.enum(['teaching1', 'teaching2', 'teaching3'])
+
 export const assessmentKindSchema = z.enum(['pre', 'post'])
 
 // An unticked checkbox sends nothing, a ticked one sends 'on'.
