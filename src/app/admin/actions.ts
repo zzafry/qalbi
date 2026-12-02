@@ -13,6 +13,7 @@ import { createCriterion, updateCriterion } from '@/server/data/checklist'
 import { createChild, setChildGroup } from '@/server/data/children'
 import { CONTENT_TAG, createTopic, deleteTopic } from '@/server/data/content'
 import { createGroup, deleteGroup, renameGroup, setGroupFacilitators } from '@/server/data/groups'
+import { rotatePassportToken } from '@/server/data/passports'
 import { createStaff, deleteStaff, setStaffPassword } from '@/server/data/staff'
 
 const userIdSchema = z.string().min(1).max(64)
@@ -153,5 +154,13 @@ export async function removeTopic(_: unknown, form: FormData): Promise<ActionRes
   if (!id.success) return fail('invalidInput')
   await deleteTopic(id.data)
   updateTag(CONTENT_TAG)
+  return done()
+}
+
+export async function newPassportLink(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireAdmin()
+  const id = idSchema.safeParse(form.get('id'))
+  if (!id.success) return fail('invalidInput')
+  await rotatePassportToken(id.data)
   return done()
 }

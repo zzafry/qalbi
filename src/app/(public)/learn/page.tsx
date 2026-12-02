@@ -1,10 +1,8 @@
 import Link from 'next/link'
 import { AppBar } from '@/components/public/app-bar'
 import { getStrings } from '@/lib/i18n'
-import { LEVELS } from '@/lib/progress'
+import { LEVEL_LABELS, LEVELS } from '@/lib/progress'
 import { getPublicTopics } from '@/server/data/content'
-
-const LEVEL_LABELS = { basic: 'levelBasic', intermediate: 'levelIntermediate', advanced: 'levelAdvanced' } as const
 
 // SPEC U2: approved topics by level. Nothing is locked.
 export default async function LearnPage() {

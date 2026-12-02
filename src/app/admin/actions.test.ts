@@ -16,6 +16,7 @@ vi.mock('@/server/data/groups', () => ({
   deleteGroup: dal,
   setGroupFacilitators: dal,
 }))
+vi.mock('@/server/data/passports', () => ({ rotatePassportToken: dal }))
 vi.mock('@/server/data/staff', () => ({ createStaff: dal, setStaffPassword: dal, deleteStaff: dal }))
 const actions = await import('./actions')
 

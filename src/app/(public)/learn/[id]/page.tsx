@@ -4,11 +4,10 @@ import { AppBar } from '@/components/public/app-bar'
 import { AudioPlayer } from '@/components/public/audio-player'
 import { Notes } from '@/components/public/notes'
 import { getStrings } from '@/lib/i18n'
+import { LEVEL_LABELS } from '@/lib/progress'
 import { notesAreEmpty } from '@/lib/notes'
 import { idSchema } from '@/lib/validation/children'
 import { getPublicTopic } from '@/server/data/content'
-
-const LEVEL_LABELS = { basic: 'levelBasic', intermediate: 'levelIntermediate', advanced: 'levelAdvanced' } as const
 
 // One topic, sized for projecting during a teaching session. English notes fall back to Malay.
 export default async function TopicPage({ params }: PageProps<'/learn/[id]'>) {

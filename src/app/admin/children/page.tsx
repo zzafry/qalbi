@@ -1,5 +1,7 @@
 import { StaffNav } from '@/components/staff/staff-nav'
+import Link from 'next/link'
 import { ActionForm } from '@/components/ui/action-form'
+import { ConfirmButton } from '@/components/ui/confirm-button'
 import { SubmitButton } from '@/components/ui/submit-button'
 import { TARGET_CHILDREN } from '@/config/site'
 import { klDate } from '@/lib/dates'
@@ -7,7 +9,7 @@ import { getStrings } from '@/lib/i18n'
 import type { Strings } from '@/lib/strings'
 import { listChildren } from '@/server/data/children'
 import { listGroups } from '@/server/data/groups'
-import { addChild, moveChild } from '../actions'
+import { addChild, moveChild, newPassportLink } from '../actions'
 
 type Group = { id: number; name: string }
 
@@ -62,13 +64,13 @@ export default async function ChildrenPage() {
 
       {children.length === 0 && <p className="muted">{t.noChildren}</p>}
       {children.map((child) => (
-        <ActionForm key={child.id} action={moveChild} className="card stack-sm">
-          <input type="hidden" name="id" value={child.id} />
+        <div key={child.id} className="card stack-sm">
           <strong>{child.name}</strong>
           <span className="muted small">
             {t.guardianName}: {child.guardianName} · {t.consentDate}: {klDate(child.consentAt)}
           </span>
-          <div className="row">
+          <ActionForm action={moveChild} className="row">
+            <input type="hidden" name="id" value={child.id} />
             <label className="grow">
               <span className="visually-hidden">{t.group}</span>
               <GroupSelect groups={groups} value={child.groupId} t={t} />
@@ -76,8 +78,19 @@ export default async function ChildrenPage() {
             <SubmitButton className="secondary pill" pendingLabel={t.saving}>
               {t.save}
             </SubmitButton>
+          </ActionForm>
+          <div className="row">
+            <Link className="button secondary pill" href={`/admin/passports?child=${child.id}`}>
+              {t.printPassport}
+            </Link>
+            <ActionForm action={newPassportLink}>
+              <input type="hidden" name="id" value={child.id} />
+              <ConfirmButton message={t.newPassportConfirm} confirmLabel={t.newPassportLink} cancelLabel={t.cancel}>
+                {t.newPassportLink}
+              </ConfirmButton>
+            </ActionForm>
           </div>
-        </ActionForm>
+        </div>
       ))}
     </main>
   )
