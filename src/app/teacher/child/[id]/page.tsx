@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { ActivityForms } from '@/components/staff/activity-forms'
 import { AssessmentForm } from '@/components/staff/assessment-form'
 import { AttendanceForm } from '@/components/staff/attendance-form'
+import { DecisionForms } from '@/components/staff/decision-forms'
 import { StaffNav } from '@/components/staff/staff-nav'
 import { StepChips } from '@/components/staff/step-chips'
 import { getStrings } from '@/lib/i18n'
@@ -37,8 +38,16 @@ export default async function ChildPage({ params }: PageProps<'/teacher/child/[i
 
       <AssessmentForm childId={child.id} kind="pre" criteria={criteria} saved={assessment('pre')} lang={lang} t={t} />
       <ActivityForms childId={child.id} saved={child.activities} t={t} />
-      {/* SECTIONS */}
       <AssessmentForm childId={child.id} kind="post" criteria={criteria} saved={assessment('post')} lang={lang} t={t} />
+      <DecisionForms childId={child.id} saved={child.decisions} t={t} />
+
+      <section id="feedback" className="card stack-sm">
+        <h2>{t.feedback}</h2>
+        {child.feedback && <p className="badge">{t.feedbackGiven}</p>}
+        <Link className="button" href={`/teacher/child/${child.id}/feedback`}>
+          {t.openFeedback}
+        </Link>
+      </section>
     </main>
   )
 }

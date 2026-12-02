@@ -1,7 +1,8 @@
 import 'server-only'
 import type { Prisma } from '@/generated/prisma/client'
 import type { ScoredCriterion } from '@/lib/assessment'
-import type { Activity, ChildProgress } from '@/lib/progress'
+import type { FeedbackAnswers } from '@/lib/feedback'
+import type { Activity, ChildProgress, Level } from '@/lib/progress'
 import { requireTeacher } from '@/server/auth-guard'
 import { db } from '@/server/db'
 import { isConflict } from './prisma-errors'
@@ -13,7 +14,7 @@ const progressSelect = {
   assessments: { select: { kind: true } },
   activities: { select: { activity: true, completed: true, note: true } },
   decisions: { select: { level: true } },
-  feedback: { select: { childId: true } },
+  feedback: { select: { submittedAt: true } },
 } satisfies Prisma.ChildSelect
 
 function toProgress(child: Prisma.ChildGetPayload<{ select: typeof progressSelect }>): ChildProgress {
@@ -74,6 +75,8 @@ export async function getChild(id: number) {
       group: { select: { name: true } },
       ...progressSelect,
       assessments: { select: { kind: true, scores: true, note: true } },
+      decisions: { select: { level: true, decision: true, neededHelp: true, feedback: true } },
+      feedback: { select: { submittedAt: true, answers: true } },
     },
   })
   if (!child) return null
@@ -84,6 +87,8 @@ export async function getChild(id: number) {
     group: child.group,
     assessments: child.assessments,
     activities: child.activities,
+    decisions: child.decisions,
+    feedback: child.feedback,
     progress: toProgress(child),
   }
 }
@@ -135,6 +140,34 @@ export function saveActivity(childId: number, activity: Activity, completed: boo
       where: { childId_activity: { childId, activity } },
       create: { childId, activity, completed, note, teacherId },
       update: { completed, note, teacherId },
+    }),
+  )
+}
+
+export type Decision = 'proficient' | 'further_practice' | 'individual_guidance'
+
+export function saveDecision(
+  childId: number,
+  level: Level,
+  decision: Decision,
+  neededHelp: boolean,
+  feedback: string | null,
+) {
+  return save((teacherId) =>
+    db.checkpointDecision.upsert({
+      where: { childId_level: { childId, level } },
+      create: { childId, level, decision, neededHelp, feedback, teacherId },
+      update: { decision, neededHelp, feedback, teacherId },
+    }),
+  )
+}
+
+export function saveFeedback(childId: number, answers: FeedbackAnswers) {
+  return save(() =>
+    db.feedback.upsert({
+      where: { childId },
+      create: { childId, answers },
+      update: { answers, submittedAt: new Date() },
     }),
   )
 }

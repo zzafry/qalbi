@@ -6,13 +6,30 @@ import type { ActionResult } from '@/lib/action-result'
 import { scoreCriteria } from '@/lib/assessment'
 import { getStrings } from '@/lib/i18n'
 import { idSchema } from '@/lib/validation/children'
-import { activitySchema, assessmentKindSchema, checkboxSchema, noteSchema } from '@/lib/validation/records'
+import { parseFeedback } from '@/lib/feedback'
+import {
+  activitySchema,
+  assessmentKindSchema,
+  checkboxSchema,
+  decisionSchema,
+  levelSchema,
+  noteSchema,
+} from '@/lib/validation/records'
 import { requireTeacher } from '@/server/auth-guard'
-import { listActiveCriteria, saveActivity, saveAssessment, setAttendance } from '@/server/data/facilitation'
+import {
+  listActiveCriteria,
+  saveActivity,
+  saveAssessment,
+  saveDecision,
+  saveFeedback,
+  setAttendance,
+} from '@/server/data/facilitation'
 
 const booleanSchema = z.enum(['true', 'false']).transform((v) => v === 'true')
 
-async function fail(key: 'invalidInput' | 'scoreEveryCriterion' = 'invalidInput'): Promise<ActionResult> {
+async function fail(
+  key: 'invalidInput' | 'scoreEveryCriterion' | 'answerEveryQuestion' = 'invalidInput',
+): Promise<ActionResult> {
   const { t } = await getStrings()
   return { ok: false, error: t[key] }
 }
@@ -50,4 +67,26 @@ export async function recordActivity(_: unknown, form: FormData): Promise<Action
   const note = noteSchema.safeParse(form.get('note') ?? '')
   if (!childId.success || !activity.success || !completed.success || !note.success) return fail()
   return result(await saveActivity(childId.data, activity.data, completed.data, note.data))
+}
+
+export async function recordDecision(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireTeacher()
+  const childId = idSchema.safeParse(form.get('childId'))
+  const level = levelSchema.safeParse(form.get('level'))
+  const decision = decisionSchema.safeParse(form.get('decision'))
+  const neededHelp = checkboxSchema.safeParse(form.get('neededHelp'))
+  const feedback = noteSchema.safeParse(form.get('feedback') ?? '')
+  if (!childId.success || !level.success || !decision.success || !neededHelp.success || !feedback.success) {
+    return fail()
+  }
+  return result(await saveDecision(childId.data, level.data, decision.data, neededHelp.data, feedback.data))
+}
+
+export async function recordFeedback(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireTeacher()
+  const childId = idSchema.safeParse(form.get('childId'))
+  if (!childId.success) return fail()
+  const answers = parseFeedback((question) => form.get(question))
+  if (!answers) return fail('answerEveryQuestion')
+  return result(await saveFeedback(childId.data, answers))
 }

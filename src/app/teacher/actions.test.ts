@@ -12,6 +12,8 @@ vi.mock('@/server/data/facilitation', () => ({
   setAttendance: dal,
   saveAssessment: dal,
   saveActivity: dal,
+  saveDecision: dal,
+  saveFeedback: dal,
 }))
 const actions = await import('./actions')
 
@@ -25,6 +27,11 @@ for (const [key, value] of Object.entries({
   score_1: '2',
   activity: 'hearing',
   completed: 'on',
+  level: 'basic',
+  decision: 'proficient',
+  feedbackEnjoy: '3',
+  feedbackGames: '2',
+  feedbackLearnMore: '1',
 }))
   form.set(key, value)
 
