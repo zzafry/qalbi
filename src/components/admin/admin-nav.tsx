@@ -10,6 +10,9 @@ export function AdminNav({ t }: { t: Strings }) {
       <Link className="button secondary pill" href="/admin/groups">
         {t.groups}
       </Link>
+      <Link className="button secondary pill" href="/admin/staff">
+        {t.staff}
+      </Link>
     </nav>
   )
 }

@@ -7,8 +7,28 @@ export async function listGroups() {
   await requireAdmin()
   return db.group.findMany({
     orderBy: { name: 'asc' },
-    select: { id: true, name: true, _count: { select: { children: true } } },
+    select: {
+      id: true,
+      name: true,
+      facilitators: { select: { id: true } },
+      _count: { select: { children: true } },
+    },
   })
+}
+
+// Replaces the group's facilitators with exactly these staff accounts.
+export async function setGroupFacilitators(id: number, userIds: string[]) {
+  await requireAdmin()
+  try {
+    await db.group.update({
+      where: { id },
+      data: { facilitators: { set: userIds.map((userId) => ({ id: userId })) } },
+    })
+    return true
+  } catch (error) {
+    if (isConflict(error)) return false
+    throw error
+  }
 }
 
 // Returns false when the name is already used by another group.

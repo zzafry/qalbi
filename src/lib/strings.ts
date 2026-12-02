@@ -39,6 +39,20 @@ const ms = {
   deleteGroupConfirm: 'Padam kumpulan ini? Kanak-kanaknya kekal berdaftar tanpa kumpulan.',
   invalidInput: 'Sila semak maklumat dan cuba lagi.',
   nameTaken: 'Nama itu sudah digunakan.',
+  staff: 'Staf',
+  addStaff: 'Tambah akaun staf',
+  staffName: 'Nama',
+  role: 'Peranan',
+  roleTeacher: 'Fasilitator',
+  roleAdmin: 'Jawatankuasa (admin)',
+  newPassword: 'Kata laluan (sekurang-kurangnya 12 aksara)',
+  passwordHint: 'Beri kata laluan secara peribadi. Mereka boleh log masuk serta-merta.',
+  resetPassword: 'Tukar kata laluan',
+  deleteStaffConfirm: 'Padam akaun ini? Rekod yang mereka simpan kekal.',
+  you: 'anda',
+  emailTaken: 'E-mel itu sudah digunakan.',
+  facilitators: 'Fasilitator',
+  noStaff: 'Tambah akaun staf dahulu.',
 }
 
 const en: Record<keyof typeof ms, string> = {
@@ -81,6 +95,20 @@ const en: Record<keyof typeof ms, string> = {
   deleteGroupConfirm: 'Delete this group? Its children stay registered, without a group.',
   invalidInput: 'Please check the details and try again.',
   nameTaken: 'That name is already used.',
+  staff: 'Staff',
+  addStaff: 'Add a staff account',
+  staffName: 'Name',
+  role: 'Role',
+  roleTeacher: 'Facilitator',
+  roleAdmin: 'Committee (admin)',
+  newPassword: 'Password (at least 12 characters)',
+  passwordHint: 'Hand the password over privately. They can log in straight away.',
+  resetPassword: 'Change password',
+  deleteStaffConfirm: 'Delete this account? The records they saved stay.',
+  you: 'you',
+  emailTaken: 'That email is already used.',
+  facilitators: 'Facilitators',
+  noStaff: 'Add staff accounts first.',
 }
 
 export type Lang = 'ms' | 'en'
