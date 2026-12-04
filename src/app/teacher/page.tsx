@@ -1,10 +1,10 @@
 import { Users } from 'lucide-react'
 import Link from 'next/link'
+import { AccountCard } from '@/components/staff/account-card'
 import { StaffNav } from '@/components/staff/staff-nav'
 import { getStrings } from '@/lib/i18n'
 import { requireTeacher } from '@/server/auth-guard'
 import { listGroupsForTeacher } from '@/server/data/facilitation'
-import { logOut } from '../login/actions'
 
 type GroupLink = { id: number; name: string; _count: { children: number } }
 
@@ -56,12 +56,7 @@ export default async function TeacherHome() {
         </Link>
       )}
 
-      <p className="muted small">
-        {t.signedInAs} <strong>{user.name}</strong>
-      </p>
-      <form action={logOut}>
-        <button className="secondary">{t.logOut}</button>
-      </form>
+      <AccountCard user={user} t={t} />
     </main>
   )
 }
