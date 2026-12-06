@@ -1,4 +1,4 @@
-import { BookOpenText, Headphones } from 'lucide-react'
+import { BookOpenText, Headphones, LogIn } from 'lucide-react'
 import Link from 'next/link'
 import { AppBar } from '@/components/public/app-bar'
 import { getStrings } from '@/lib/i18n'
@@ -34,6 +34,12 @@ export default async function Home() {
             </span>
           </Link>
         </div>
+        {/* Quiet on purpose: this page is projected to the children. Facilitators only need to find it. */}
+        <footer className="no-print center">
+          <Link className="staff-login-link" href="/login">
+            <LogIn size={18} aria-hidden /> {t.staffLogin}
+          </Link>
+        </footer>
       </main>
     </>
   )
