@@ -1,14 +1,13 @@
-import { BookOpenText, Gamepad2, Headphones, LogIn, type LucideIcon } from 'lucide-react'
+import { BookOpenText, Gamepad2, LogIn, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 import { AppBar } from '@/components/public/app-bar'
 import { getStrings } from '@/lib/i18n'
 import type { Strings } from '@/lib/strings'
 
-// How to use Qalbi, in the day's rhythm: learn, play, then listen and recite together.
+// How to use Qalbi, in the day's rhythm: learn, then play.
 const STEPS: { href: string; icon: LucideIcon; tone: string; title: keyof Strings; text: keyof Strings }[] = [
   { href: '/learn', icon: BookOpenText, tone: 'level-basic', title: 'stepLearn', text: 'stepLearnText' },
   { href: '/play', icon: Gamepad2, tone: 'level-intermediate', title: 'stepPlay', text: 'stepPlayText' },
-  { href: '/listen', icon: Headphones, tone: 'level-advanced', title: 'stepListen', text: 'stepListenText' },
 ]
 
 // SPEC U1: projected to the children, so few words, big pictures and two big ways in.
