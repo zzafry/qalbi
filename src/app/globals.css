@@ -2225,11 +2225,11 @@ button.icon-only {
   justify-content: flex-end;
 }
 
-/* Home: "how to use" as three picture steps (learn → play → listen), each a link. */
+/* Home: "how to use" as two picture steps (learn → play), each a link. */
 .how-steps {
   display: grid;
   gap: var(--space-3);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: 0;
   list-style: none;
 }
