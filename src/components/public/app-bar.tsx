@@ -1,7 +1,6 @@
-import { Languages } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { switchLanguage } from '@/app/actions'
+import { LanguageButton } from '@/components/ui/language-button'
 import { PrintButton } from '@/components/ui/print-button'
 import { getStrings } from '@/lib/i18n'
 
@@ -23,11 +22,7 @@ export async function AppBar() {
         />
       </Link>
       <div className="app-bar-actions">
-        <form action={switchLanguage}>
-          <button className="secondary pill">
-            <Languages size={20} aria-hidden /> {t.switchLanguage}
-          </button>
-        </form>
+        <LanguageButton label={t.switchLanguage} />
         <PrintButton label={t.print} />
       </div>
     </header>

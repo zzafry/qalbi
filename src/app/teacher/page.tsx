@@ -2,6 +2,7 @@ import { Users } from 'lucide-react'
 import Link from 'next/link'
 import { AccountCard } from '@/components/staff/account-card'
 import { StaffNav } from '@/components/staff/staff-nav'
+import { LanguageButton } from '@/components/ui/language-button'
 import { getStrings } from '@/lib/i18n'
 import { requireTeacher } from '@/server/auth-guard'
 import { listGroupsForTeacher } from '@/server/data/facilitation'
@@ -34,7 +35,10 @@ export default async function TeacherHome() {
   return (
     <main className="page stack">
       <StaffNav t={t} isAdmin={user.role === 'admin'} />
-      <h1>{t.myGroups}</h1>
+      <div className="row between">
+        <h1>{t.myGroups}</h1>
+        <LanguageButton label={t.switchLanguage} />
+      </div>
       {mine.length === 0 && <p className="muted">{t.noMyGroups}</p>}
       <GroupList groups={mine} label={t.childCount} />
 
