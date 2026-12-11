@@ -1,7 +1,6 @@
 import 'server-only'
 import { cacheTag } from 'next/cache'
-import { canApprove } from '@/lib/content'
-import { cleanNotes, notesAreEmpty } from '@/lib/notes'
+import { arabicHeading, cleanNotes } from '@/lib/notes'
 import type { Level } from '@/lib/progress'
 import { alafasyUrl, refLabel } from '@/lib/quran'
 import { requireAdmin, requireTeacher } from '@/server/auth-guard'
@@ -12,23 +11,24 @@ export const CONTENT_TAG = 'content'
 
 const topicOrder = [{ level: 'asc' as const }, { position: 'asc' as const }]
 
-// ── Public: approved content only, cached ───────────────────────────────────
+// ── Public: every topic and audio (no approval step), cached ───────────────────────────────────
 
 export async function getPublicTopics() {
   'use cache'
   cacheTag(CONTENT_TAG)
-  return db.topic.findMany({
-    where: { approvedAt: { not: null } },
+  const topics = await db.topic.findMany({
     orderBy: topicOrder,
-    select: { id: true, level: true, titleMs: true, titleEn: true, surahRange: true },
+    select: { id: true, level: true, titleMs: true, titleEn: true, surahRange: true, notesMs: true },
   })
+  // The list shows each hukum's Arabic name (its notes' Arabic heading), not the whole notes.
+  return topics.map(({ notesMs, ...topic }) => ({ ...topic, titleAr: arabicHeading(notesMs) }))
 }
 
 export async function getPublicTopic(id: number) {
   'use cache'
   cacheTag(CONTENT_TAG)
   return db.topic.findFirst({
-    where: { id, approvedAt: { not: null } },
+    where: { id },
     select: {
       id: true,
       level: true,
@@ -38,9 +38,8 @@ export async function getPublicTopic(id: number) {
       notesMs: true,
       notesEn: true,
       audio: {
-        where: { approvedAt: { not: null } },
         orderBy: { id: 'asc' },
-        select: { id: true, title: true, url: true },
+        select: { id: true, title: true, url: true, surah: true, ayah: true },
       },
     },
   })
@@ -50,7 +49,7 @@ export async function getPublicAudio() {
   'use cache'
   cacheTag(CONTENT_TAG)
   return db.topic.findMany({
-    where: { audio: { some: { approvedAt: { not: null } } } },
+    where: { audio: { some: {} } },
     orderBy: topicOrder,
     select: {
       id: true,
@@ -58,7 +57,6 @@ export async function getPublicAudio() {
       titleMs: true,
       titleEn: true,
       audio: {
-        where: { approvedAt: { not: null } },
         orderBy: { id: 'asc' },
         select: { id: true, title: true, url: true },
       },
@@ -66,7 +64,7 @@ export async function getPublicAudio() {
   })
 }
 
-// ── Staff: editing and approving ────────────────────────────────────────────
+// ── Staff: editing (changes go public at once) ────────────────────────────────────────────
 
 export async function listTopicsForEditing() {
   await requireTeacher()
@@ -78,8 +76,7 @@ export async function listTopicsForEditing() {
       titleMs: true,
       titleEn: true,
       notesMs: true,
-      approvedAt: true,
-      audio: { select: { approvedAt: true } },
+      _count: { select: { audio: true } },
     },
   })
 }
@@ -90,7 +87,6 @@ export async function getTopicForEditing(id: number) {
     where: { id },
     include: {
       lastEditedBy: { select: { name: true } },
-      approvedBy: { select: { name: true } },
       audio: { orderBy: { id: 'asc' }, include: { lastEditedBy: { select: { name: true } } } },
     },
   })
@@ -104,7 +100,7 @@ export type TopicInput = {
   notesEn: string
 }
 
-// Any edit needs approving again, by someone else.
+// An edit shows publicly at once.
 export async function updateTopic(id: number, input: TopicInput) {
   const user = await requireTeacher()
   await db.topic.updateMany({
@@ -114,46 +110,16 @@ export async function updateTopic(id: number, input: TopicInput) {
       notesMs: cleanNotes(input.notesMs),
       notesEn: cleanNotes(input.notesEn),
       lastEditedById: user.id,
-      approvedAt: null,
-      approvedById: null,
     },
   })
 }
 
-export async function approveTopic(id: number): Promise<'ok' | 'ownEdit' | 'empty'> {
-  const user = await requireTeacher()
-  const topic = await db.topic.findUnique({
-    where: { id },
-    select: { approvedAt: true, lastEditedById: true, notesMs: true },
-  })
-  if (!topic || notesAreEmpty(topic.notesMs)) return 'empty'
-  if (topic.approvedAt) return 'ok' // a second tap
-  if (!canApprove(topic, user.id)) return 'ownEdit'
-  await db.topic.updateMany({
-    where: { id, approvedAt: null },
-    data: { approvedAt: new Date(), approvedById: user.id },
-  })
-  return 'ok'
-}
-
-// Audio is linked from Alafasy's recitation, never uploaded (CLAUDE.md rule 9). New audio waits for approval.
+// Audio is linked from Alafasy's recitation, never uploaded (CLAUDE.md rule 9). It shows publicly at once.
 export async function addAudio(topicId: number, surah: number, ayah: number | null) {
   const user = await requireTeacher()
   await db.modelAudio.create({
     data: { topicId, surah, ayah, title: refLabel(surah, ayah), url: alafasyUrl(surah, ayah), lastEditedById: user.id },
   })
-}
-
-export async function approveAudio(id: number): Promise<'ok' | 'ownEdit'> {
-  const user = await requireTeacher()
-  const audio = await db.modelAudio.findUnique({ where: { id }, select: { approvedAt: true, lastEditedById: true } })
-  if (!audio || audio.approvedAt) return 'ok' // deleted meanwhile, or a second tap
-  if (!canApprove(audio, user.id)) return 'ownEdit'
-  await db.modelAudio.updateMany({
-    where: { id, approvedAt: null },
-    data: { approvedAt: new Date(), approvedById: user.id },
-  })
-  return 'ok'
 }
 
 export async function deleteAudio(id: number) {

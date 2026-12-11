@@ -1504,6 +1504,28 @@ td .choice {
 .editor-surface button[data-ayah] {
   cursor: default;
 }
+/* Public notes: the ▶ button sits centred on its own line, above its centred ayah text. The editor keeps it inline. */
+.rich:not(.editor-surface) button[data-ayah] {
+  display: flex;
+  width: fit-content;
+  margin: var(--space-2) auto 0;
+}
+/* An example line with a ▶ button: the tajweed word, its reason, the button and the ayah, all centred. */
+.rich:not(.editor-surface) li:has(> button[data-ayah]) {
+  margin: var(--space-4) 0;
+  text-align: center;
+  list-style: none;
+}
+.rich:not(.editor-surface) li:has(> button[data-ayah]) > strong {
+  display: block;
+  font-size: 1.5em;
+}
+/* Only the letters of the hukum are underlined, in gold. */
+.rich:not(.editor-surface) li:has(> button[data-ayah]) > strong u {
+  text-decoration-color: var(--gold-500);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
+}
 @media (hover: hover) {
   .rich button[data-ayah]:hover {
     background: var(--green-50);
@@ -1694,6 +1716,143 @@ td .choice {
   text-decoration: none;
 }
 
+/* ─── Learn: topic list ───────────────────────────────────────────────── */
+.learn-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-5);
+  background: linear-gradient(135deg, var(--green-50), var(--gold-100));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.learn-hero > :not(.learn-hero-ar) {
+  position: relative;
+  margin: 0;
+}
+/* A large faded تَجْوِيد behind the title, so the header doesn't feel bare. */
+.learn-hero-ar {
+  position: absolute;
+  right: var(--space-5);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(3.5rem, 12vw, 7rem);
+  line-height: 1;
+  color: var(--gold-500);
+  opacity: 0.22;
+  pointer-events: none;
+  user-select: none;
+}
+.learn-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.learn-level-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.learn-level-head h2 {
+  margin: 0;
+  color: var(--level);
+}
+.learn-level-head .grow {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.learn-level-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--level);
+  color: var(--white);
+  font-weight: 700;
+}
+.learn-grid {
+  display: grid;
+  gap: var(--space-3);
+}
+@media (min-width: 720px) {
+  .learn-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.card.topic-card {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  text-align: start;
+}
+.topic-card .grow {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.topic-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--level-soft);
+  color: var(--level);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.topic-ar {
+  flex: none;
+  max-width: 40%;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--level);
+  text-align: end;
+}
+/* Phones: the Arabic name drops under the title so the title keeps the width. */
+@media (max-width: 599px) {
+  .card.topic-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--space-3);
+    row-gap: 2px;
+  }
+  .topic-num {
+    grid-row: 1 / span 2;
+  }
+  .topic-card .grow,
+  .topic-ar {
+    grid-column: 2;
+  }
+  .topic-ar {
+    grid-row: 2;
+    max-width: none;
+    font-size: 1.1rem;
+    text-align: left;
+  }
+  .topic-card .chev {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+}
+@media (hover: hover) {
+  a.card.topic-card:hover {
+    border-color: var(--level);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.08);
+  }
+}
+
 /* ─── Levels and projector (public pages) ──────────────────────────────── */
 .level-basic {
   --level: var(--color-basic);
@@ -1803,4 +1962,71 @@ td .choice {
   padding: 0 var(--space-3);
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+/* ─── Ayah text (Learn): Uthmani Arabic under each recitation and ▶ button ─ */
+.ayah-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.ayah-text {
+  display: block;
+  margin: var(--space-2) 0;
+  font-size: 1.6em;
+  line-height: 2.3;
+  color: var(--ink);
+  text-align: center;
+  direction: rtl;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+}
+.ayah-end {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7em;
+  height: 1.7em;
+  padding: 0 0.2em;
+  margin-inline-start: 0.1em;
+  font-size: 0.6em;
+  line-height: 1;
+  color: var(--green-900);
+  vertical-align: middle;
+  border: 2px solid var(--gold-500);
+  border-radius: 999px;
+  unicode-bidi: isolate;
+}
+.ayah-block .ayah-text {
+  margin: 0;
+}
+.ayah-more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font-weight: 700;
+  color: var(--green-900);
+  cursor: pointer;
+  background: var(--green-100);
+  border: 1px solid var(--green-700);
+  border-radius: 999px;
+}
+.ayah-more[open] summary {
+  margin-bottom: var(--space-2);
+}
+.ayah-skeleton {
+  display: block;
+  width: 85%;
+  height: 2.6em;
+  margin: var(--space-2) auto;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--green-50) 25%, var(--green-100) 50%, var(--green-50) 75%);
+  background-size: 200% 100%;
+  animation: ayah-shimmer 1.4s linear infinite;
+}
+@keyframes ayah-shimmer {
+  to {
+    background-position: -200% 0;
+  }
 }

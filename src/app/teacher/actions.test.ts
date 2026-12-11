@@ -18,9 +18,7 @@ vi.mock('@/server/data/facilitation', () => ({
 vi.mock('@/server/data/content', () => ({
   CONTENT_TAG: 'content',
   updateTopic: dal,
-  approveTopic: dal,
   addAudio: dal,
-  approveAudio: dal,
   deleteAudio: dal,
 }))
 vi.mock('@/server/data/logbook', () => ({ createLogbookEntry: dal, deleteLogbookEntry: dal }))

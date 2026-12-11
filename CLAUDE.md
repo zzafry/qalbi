@@ -196,8 +196,7 @@ error }`). Don't throw for expected errors.
   public page except the token-matched passport.
 - **No fake content.** No lorem ipsum or invented tajweed examples. Every Qur'an example must
   be a real ayah reference. If content isn't ready, hide it or leave a `TODO(content)`.
-  Content shows publicly only after a teacher approves it, and a teacher can't approve their
-  own edit.
+  There is no approval step: a teacher's saved edit shows publicly at once (decided 11 Dec 2026).
 - **Activity cards are data in code**, copied from the committee's activity files (`QALBI_DEV`
   on Drive), not edited in the app. Copy Arabic from the `.docx` files or quran.com by
   reference, never from a PDF, and give every Qur'an card a `surah:ayah` checked by a test. A

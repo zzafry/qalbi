@@ -21,27 +21,49 @@ const CHECKLIST = [
 ] as const
 
 async function main() {
-  // Loads the module's topics (SPEC Open Question 1: the module's phases replace the proposal's 9 topics).
-  // Only while every existing topic is untouched, so nothing a teacher wrote, approved or logged is ever replaced.
+  // Loads the module's topics (SPEC Open Question 1), matched by titleMs. A topic nobody has touched (no teacher edit,
+  // no audio, no logbook entry) is brought up to date; a missing one is added. A touched topic is
+  // skipped, so this is safe on production and nothing a teacher wrote is ever replaced. Running it again changes nothing.
   const topics = await db.topic.findMany({
-    select: { notesMs: true, notesEn: true, lastEditedById: true, approvedAt: true, _count: true },
+    select: {
+      id: true,
+      titleMs: true,
+      titleEn: true,
+      notesMs: true,
+      notesEn: true,
+      surahRange: true,
+      lastEditedById: true,
+      _count: { select: { audio: true, logbookEntries: true } },
+    },
   })
-  const untouched = topics.every(
-    (t) =>
-      !t.notesMs && !t.notesEn && !t.lastEditedById && !t.approvedAt && !t._count.audio && !t._count.logbookEntries,
-  )
-  if (untouched) {
-    const position = { basic: 0, intermediate: 0, advanced: 0 }
-    await db.$transaction([
-      db.topic.deleteMany(),
-      db.topic.createMany({
-        data: MODULE_TOPICS.map((topic) => ({ ...topic, position: ++position[topic.level] })),
-      }),
-    ])
-    console.log(`Loaded ${MODULE_TOPICS.length} topics from the module (replaced ${topics.length} empty ones)`)
-  } else {
-    console.log('Topics already have content, so they were left as they are')
+  const position = { basic: 0, intermediate: 0, advanced: 0 }
+  const counts = { added: 0, updated: 0, unchanged: 0 }
+  const skipped: string[] = []
+  for (const topic of MODULE_TOPICS) {
+    const pos = ++position[topic.level]
+    const found = topics.find((t) => t.titleMs === topic.titleMs)
+    if (!found) {
+      await db.topic.create({ data: { ...topic, position: pos } })
+      counts.added++
+    } else if (found.lastEditedById || found._count.audio || found._count.logbookEntries) {
+      skipped.push(topic.titleMs)
+    } else if (
+      found.titleEn === topic.titleEn &&
+      found.notesMs === topic.notesMs &&
+      found.notesEn === topic.notesEn &&
+      found.surahRange === topic.surahRange
+    ) {
+      counts.unchanged++
+    } else {
+      const { titleEn, notesMs, notesEn, surahRange } = topic
+      await db.topic.update({ where: { id: found.id }, data: { titleEn, notesMs, notesEn, surahRange } })
+      counts.updated++
+    }
   }
+  console.log(
+    `Module topics: ${counts.added} added, ${counts.updated} updated, ${counts.unchanged} unchanged, ${skipped.length} skipped`,
+  )
+  if (skipped.length) console.log(`Skipped (a teacher edited or used them): ${skipped.join(', ')}`)
 
   if ((await db.checklistCriterion.count()) === 0) {
     await db.checklistCriterion.createMany({

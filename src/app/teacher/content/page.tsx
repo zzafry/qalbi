@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { type ContentStatus, ApprovalBadge } from '@/components/content/approval-badge'
+import { PenLine } from 'lucide-react'
 import { StaffNav } from '@/components/staff/staff-nav'
 import { ActionForm } from '@/components/ui/action-form'
 import { ConfirmButton } from '@/components/ui/confirm-button'
@@ -12,13 +12,11 @@ import { requireTeacher } from '@/server/auth-guard'
 import { listTopicsForEditing } from '@/server/data/content'
 import { addTopic, removeTopic } from '../../admin/actions'
 
-// SPEC T7 + T8: every topic with its approval status. Open one to edit notes, add audio or approve.
+// SPEC T7: every topic. Open one to edit notes or add audio; changes show publicly at once.
 export default async function ContentPage() {
   const [user, topics] = await Promise.all([requireTeacher(), listTopicsForEditing()])
   const { t, lang } = await getStrings()
   const isAdmin = hasRole(user.role, 'admin')
-  const status = (topic: (typeof topics)[number]): ContentStatus =>
-    topic.approvedAt ? 'approved' : notesAreEmpty(topic.notesMs) ? 'empty' : 'pending'
   return (
     <main className="page stack">
       <StaffNav t={t} isAdmin={isAdmin} />
@@ -30,19 +28,15 @@ export default async function ContentPage() {
           {topics
             .filter((topic) => topic.level === level)
             .map((topic) => {
-              const pendingAudio = topic.audio.filter((a) => !a.approvedAt).length
               return (
                 <div key={topic.id} className="stack-sm">
                   <Link className="card stack-sm" href={`/teacher/content/${topic.id}`}>
                     <strong>{lang === 'en' ? topic.titleEn : topic.titleMs}</strong>
-                    <span className="row">
-                      <ApprovalBadge status={status(topic)} t={t} />
-                      {pendingAudio > 0 && (
-                        <span className="badge gold">
-                          {pendingAudio} {t.audioPending}
-                        </span>
-                      )}
-                    </span>
+                    {notesAreEmpty(topic.notesMs) && (
+                      <span className="badge grey">
+                        <PenLine size={14} aria-hidden /> {t.statusEmpty}
+                      </span>
+                    )}
                   </Link>
                   {isAdmin && (
                     <ActionForm action={removeTopic}>
