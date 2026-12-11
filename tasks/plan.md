@@ -54,13 +54,13 @@ Between 1.4 and 1.3 the live site has no login. Nobody uses it before 12 Dec, so
 - [x] 0.6 Neon project `qalbi` (Singapore) with branches `production` and `preview`.
 - [x] 0.7 Vercel env vars:
 
-  | Variable                | Production                       | Preview                                                                                                              |
-  | ----------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-  | `DATABASE_URL`          | Neon `production` pooled URL     | Neon `preview` pooled URL                                                                                            |
-  | `DATABASE_URL_UNPOOLED` | Neon `production` direct URL     | Neon `preview` direct URL                                                                                            |
-  | `BETTER_AUTH_SECRET`    | `openssl rand -base64 32`        | a different value                                                                                                    |
-  | `BETTER_AUTH_URL`       | `https://qalbi-eight.vercel.app` | unset; task 1.3 builds it from Vercel's `VERCEL_URL`                                                                 |
-  | `NEXT_PUBLIC_SITE_URL`  | `https://qalbi-eight.vercel.app` | unset; the code falls back to `NEXT_PUBLIC_VERCEL_URL`, because a preview's passports live in the `preview` database |
+  | Variable                | Production                   | Preview                                                                                                              |
+  | ----------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+  | `DATABASE_URL`          | Neon `production` pooled URL | Neon `preview` pooled URL                                                                                            |
+  | `DATABASE_URL_UNPOOLED` | Neon `production` direct URL | Neon `preview` direct URL                                                                                            |
+  | `BETTER_AUTH_SECRET`    | `openssl rand -base64 32`    | a different value                                                                                                    |
+  | `BETTER_AUTH_URL`       | `https://qqalbi.vercel.app`  | unset; task 1.3 builds it from Vercel's `VERCEL_URL`                                                                 |
+  | `NEXT_PUBLIC_SITE_URL`  | `https://qqalbi.vercel.app`  | unset; the code falls back to `NEXT_PUBLIC_VERCEL_URL`, because a preview's passports live in the `preview` database |
 
   Keep the old Supabase variables until task 1.4 is live, then delete them.
 
