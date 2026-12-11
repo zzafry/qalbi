@@ -2,6 +2,7 @@ import { Baby, ChartColumn, ChevronRight, IdCard, ListChecks, Printer, ShieldChe
 import Link from 'next/link'
 import { AccountCard } from '@/components/staff/account-card'
 import { StaffNav } from '@/components/staff/staff-nav'
+import { LanguageButton } from '@/components/ui/language-button'
 import { getStrings } from '@/lib/i18n'
 import { requireAdmin } from '@/server/auth-guard'
 
@@ -21,7 +22,10 @@ export default async function AdminHome() {
   return (
     <main className="page stack">
       <StaffNav t={t} isAdmin />
-      <h1>{t.committee}</h1>
+      <div className="row between">
+        <h1>{t.committee}</h1>
+        <LanguageButton label={t.switchLanguage} />
+      </div>
       <ul className="menu-list">
         {links.map(({ href, label, icon: Icon }) => (
           <li key={href}>
