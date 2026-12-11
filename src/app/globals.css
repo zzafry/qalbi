@@ -1519,16 +1519,21 @@ button.danger-outline:hover,
   color: var(--white);
   background: var(--green-700);
 }
+/* Every diagram gets the same big box (full text width, 16:10); the picture fits inside without cropping. */
 .rich figure.diagram {
-  margin: 0.75rem auto 1.25rem;
-  max-width: 40rem;
+  margin: 1rem 0 1.5rem;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #fff;
+  border-radius: var(--radius-lg, 12px);
+  overflow: hidden;
 }
 
 .rich figure.diagram img {
   display: block;
   width: 100%;
-  height: auto;
-  border-radius: var(--radius-lg, 12px);
+  height: 100%;
+  object-fit: contain;
 }
 
 /* In the editor a diagram is a placeholder line; the image shows on the public page. */
