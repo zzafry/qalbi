@@ -14,7 +14,8 @@ blocks you or seems wrong, ask in the PR or ping a maintainer (@zzafry or @mitbo
 **QALBI: Beyond the Pages** supports a one-day tajweed programme for about **30 primary
 school children** at Pusat Akar Budi IIUM, Batu 11, on **Saturday 12 Dec 2026** (IIUM, Usrah in
 Action Section 90). Children **never log in and have no devices**. The committee projects the
-public **Learn** and **Listen** pages during teaching sessions. **Facilitators** (role
+public **Learn** and **Listen** pages during teaching sessions, and one **activity page** per
+sensory activity (`/play/*`) during the games. **Facilitators** (role
 `teacher`) log in on their phones to record each child's attendance, pre/post assessment,
 activity completion (Hearing, Sight, Touch, Smell, group recitation) and checkpoint decision
 per level. **Admins** (the committee) register children with guardian consent, print each
@@ -135,7 +136,7 @@ pnpm db:studio      # browse the database
 **Folders** (`@/*` → `src/*`):
 
 ```
-src/app/(public)/      home, learn, listen, play/blind-mouse, p/[token] (no login)
+src/app/(public)/      home, learn, listen, play (activity pages), p/[token] (no login)
 src/app/login/         staff login
 src/app/teacher/       facilitator screens (teacher or admin)
 src/app/admin/         committee screens (admin only)
@@ -144,6 +145,7 @@ src/components/ui/     generic UI primitives (no data access)
 src/components/<area>/ components for one area: public, teacher, admin, passport
 src/config/            env loaders + site constants
 src/lib/               pure, framework-free logic, unit tested (reports, tokens, quran links, …)
+src/lib/activities/    the activity cards as typed data (one file per activity)
 src/lib/validation/    zod schemas shared by forms and Server Actions
 src/server/            server-only code: db, auth, auth-guard
 src/server/data/       the data access layer (DAL), the ONLY code that queries Prisma
@@ -196,6 +198,10 @@ error }`). Don't throw for expected errors.
   be a real ayah reference. If content isn't ready, hide it or leave a `TODO(content)`.
   Content shows publicly only after a teacher approves it, and a teacher can't approve their
   own edit.
+- **Activity cards are data in code**, copied from the committee's activity files (`QALBI_DEV`
+  on Drive), not edited in the app. Copy Arabic from the `.docx` files or quran.com by
+  reference, never from a PDF, and give every Qur'an card a `surah:ayah` checked by a test. A
+  card the ustaz hasn't confirmed keeps a `TODO(content)` next to it.
 - **Teachers decide.** Software never sets a child's level or decision on its own.
 - **Time zone is `Asia/Kuala_Lumpur`.** Store instants in UTC.
 

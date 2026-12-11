@@ -140,7 +140,7 @@ question and answer key.
 - Strings in `src/lib/strings.ts` (MS + EN). Projector sizes from `globals.css` (`.projector`). Arabic in Amiri
   Quran, `dir="rtl"`.
 
-**Tasks** (6.1 and 6.2 can run in parallel; 6.3–6.6 need 6.2)
+**Tasks** (one list, done in order; whoever is free takes the next unticked one)
 
 - [ ] 6.1 **Module content into the topics** (`prisma/module-content.ts`, `prisma/seed.ts`):
   - Replace every `EXAMPLE` placeholder with the module's examples. Each example gets a ▶ button
