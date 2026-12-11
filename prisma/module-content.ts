@@ -1,6 +1,6 @@
 // The topics from "Module Tajweed UIA Section 90" (QALBI_DEV on Drive, 11 Dec): 3 phases plus Makhraj al-Huruf, one
 // topic per rule, in Malay (MY module) and English (ENG module). Spelling was corrected, never meaning.
-// Every example is the module's own word with a ▶ button on its real ayah. Each reference was checked against the
+// Every example is the module's own word, with the letters of its hukum underlined, and a ▶ button on its real ayah. Each reference was checked against the
 // quran.com Uthmani text (the word appears in that ayah); prisma/module-content.test.ts checks the references parse.
 // Content changes from the module, for the ustaz to confirm:
 // - Ikhfa' Haqiqi: the module says 15 letters but lists 13; ط and ظ are added.
@@ -30,15 +30,22 @@ export const ayahButton = (ref: string) => {
   return `<button type="button" data-ayah="${ref}">▶ ${refLabel(s, a)}</button>`
 }
 
-/** One example: the module's word, its reason (MS, EN; may be empty) and the ayah it comes from. */
-type Example = [ref: string, word: string, ms?: string, en?: string]
+/** One example: the ayah, the module's word, the letters of the hukum in it (underlined), and its reason (MS, EN). */
+type Example = [ref: string, word: string, hukum: string, ms?: string, en?: string]
+
+/** The word with only the letters of the hukum underlined. Throws if they aren't in the word exactly once. */
+export function markHukum(word: string, hukum: string): string {
+  const at = word.indexOf(hukum)
+  if (at < 0 || word.indexOf(hukum, at + 1) >= 0) throw new Error(`Hukum "${hukum}" not found once in "${word}"`)
+  return `${word.slice(0, at)}<u>${hukum}</u>${word.slice(at + hukum.length)}`
+}
 
 function examples(list: Example[]): { ms: string; en: string } {
-  const item = (ref: string, word: string, why?: string) =>
-    `<li><strong>${word}</strong>${why ? ` – ${why}` : ''} ${ayahButton(ref)}</li>`
+  const item = (ref: string, word: string, hukum: string, why?: string) =>
+    `<li><strong>${markHukum(word, hukum)}</strong>${why ? ` – ${why}` : ''} ${ayahButton(ref)}</li>`
   return {
-    ms: `<p><strong>Contoh:</strong></p><ul>${list.map(([r, w, ms]) => item(r, w, ms)).join('')}</ul>`,
-    en: `<p><strong>Examples:</strong></p><ul>${list.map(([r, w, , en]) => item(r, w, en)).join('')}</ul>`,
+    ms: `<p><strong>Contoh:</strong></p><ul>${list.map(([r, w, h, ms]) => item(r, w, h, ms)).join('')}</ul>`,
+    en: `<p><strong>Examples:</strong></p><ul>${list.map(([r, w, h, , en]) => item(r, w, h, en)).join('')}</ul>`,
   }
 }
 
@@ -56,47 +63,47 @@ const MAKHRAJ_RANGE = "Surah al-Takwir – Surah 'Abasa"
 // ── Phase 1: Hukum Bacaan Nun Mati/Tanwin ──────────────────────────────────────────────────────────────────────────
 
 const izharHalqi = examples([
-  ['93:10', 'تَنْهَرْ', ...meets('nun', 'ه', 'ha’', 'Ha’')],
-  ['95:6', 'أَجْرٌ غَيْرُ', ...meets('tanwin', 'غ', 'ghain', 'Ghain')],
-  ['96:2', 'مِنْ عَلَقٍ', ...meets('nun', 'ع', '‘ain', '‘Ain')],
-  ['96:16', 'كَـٰذِبَةٍ خَاطِئَةٍ', ...meets('tanwin', 'خ', 'kha’', 'Kha’')],
-  ['101:11', 'نَارٌ حَامِيَةٌ', ...meets('tanwin', 'ح', 'ha', 'Ha')],
-  ['113:5', 'حَاسِدٍ إِذَا', ...meets('tanwin', 'ء', 'hamzah', 'Hamzah')],
+  ['93:10', 'تَنْهَرْ', 'نْهَ', ...meets('nun', 'ه', 'ha’', 'Ha’')],
+  ['95:6', 'أَجْرٌ غَيْرُ', 'رٌ غَ', ...meets('tanwin', 'غ', 'ghain', 'Ghain')],
+  ['96:2', 'مِنْ عَلَقٍ', 'نْ عَ', ...meets('nun', 'ع', '‘ain', '‘Ain')],
+  ['96:16', 'كَـٰذِبَةٍ خَاطِئَةٍ', 'ةٍ خَ', ...meets('tanwin', 'خ', 'kha’', 'Kha’')],
+  ['101:11', 'نَارٌ حَامِيَةٌ', 'رٌ حَ', ...meets('tanwin', 'ح', 'ha', 'Ha')],
+  ['113:5', 'حَاسِدٍ إِذَا', 'دٍ إِ', ...meets('tanwin', 'ء', 'hamzah', 'Hamzah')],
 ])
 
 const idghamBila = examples([
-  ['107:4', 'فَوَيْلٌ لِّلْمُصَلِّينَ', ...meets('tanwin', 'ل', 'lam', 'Lam')],
-  ['101:7', 'عِيشَةٍ رَّاضِيَةٍ', ...meets('tanwin', 'ر', 'ra’', 'Ra’')],
-  ['96:15', 'لَئِن لَّمْ', ...meets('nun', 'ل', 'lam', 'Lam')],
-  ['112:4', 'يَكُن لَّهُۥ', ...meets('nun', 'ل', 'lam', 'Lam')],
+  ['107:4', 'فَوَيْلٌ لِّلْمُصَلِّينَ', 'لٌ لِّ', ...meets('tanwin', 'ل', 'lam', 'Lam')],
+  ['101:7', 'عِيشَةٍ رَّاضِيَةٍ', 'ةٍ رَّ', ...meets('tanwin', 'ر', 'ra’', 'Ra’')],
+  ['96:15', 'لَئِن لَّمْ', 'ن لَّ', ...meets('nun', 'ل', 'lam', 'Lam')],
+  ['112:4', 'يَكُن لَّهُۥ', 'ن لَّ', ...meets('nun', 'ل', 'lam', 'Lam')],
 ])
 
 const idghamBi = examples([
-  ['111:1', 'لَهَبٍ وَتَبَّ', ...meets('tanwin', 'و', 'wau', 'Wau')],
-  ['99:7', 'فَمَن يَعْمَلْ', ...meets('nun', 'ي', 'ya’', 'Ya’')],
-  ['13:34', 'مِن وَاقٍ', ...meets('nun', 'و', 'wau', 'Wau')],
-  ['2:125', 'مِن مَّقَامِ', ...meets('nun', 'م', 'mim', 'Mim')],
+  ['111:1', 'لَهَبٍ وَتَبَّ', 'بٍ وَ', ...meets('tanwin', 'و', 'wau', 'Wau')],
+  ['99:7', 'فَمَن يَعْمَلْ', 'ن يَ', ...meets('nun', 'ي', 'ya’', 'Ya’')],
+  ['13:34', 'مِن وَاقٍ', 'ن وَ', ...meets('nun', 'و', 'wau', 'Wau')],
+  ['2:125', 'مِن مَّقَامِ', 'ن مَّ', ...meets('nun', 'م', 'mim', 'Mim')],
 ])
 
 const izharMutlaq = examples([
-  ['87:16', 'الدُّنْيَا'],
-  ['61:4', 'بُنْيَانٌ'],
-  ['13:4', 'صِنْوَانٌ'],
-  ['6:99', 'قِنْوَانٌ'],
+  ['87:16', 'الدُّنْيَا', 'نْيَ'],
+  ['61:4', 'بُنْيَانٌ', 'نْيَ'],
+  ['13:4', 'صِنْوَانٌ', 'نْوَ'],
+  ['6:99', 'قِنْوَانٌ', 'نْوَ'],
 ])
 
 const iqlab = examples([
-  ['104:4', 'لَيُنۢبَذَنَّ', ...meets('nun', 'ب', 'ba', 'Ba’')],
-  ['98:4', 'مِنْ بَعْدِ', ...meets('nun', 'ب', 'ba', 'Ba’')],
-  ['80:16', 'كِرَامٍ بَرَرَةٍ', ...meets('tanwin', 'ب', 'ba', 'Ba’')],
-  ['92:8', 'مَنْ بَخِلَ', ...meets('nun', 'ب', 'ba', 'Ba’')],
+  ['104:4', 'لَيُنۢبَذَنَّ', 'نۢبَ', ...meets('nun', 'ب', 'ba', 'Ba’')],
+  ['98:4', 'مِنْ بَعْدِ', 'نْ بَ', ...meets('nun', 'ب', 'ba', 'Ba’')],
+  ['80:16', 'كِرَامٍ بَرَرَةٍ', 'مٍ بَ', ...meets('tanwin', 'ب', 'ba', 'Ba’')],
+  ['92:8', 'مَنْ بَخِلَ', 'نْ بَ', ...meets('nun', 'ب', 'ba', 'Ba’')],
 ])
 
 const ikhfa = examples([
-  ['103:2', 'ٱلْإِنسَـٰنَ', ...meets('nun', 'س', 'sin', 'Sin')],
-  ['96:13', 'إِن كَذَّبَ', ...meets('nun', 'ك', 'kaf', 'Kaf')],
-  ['98:1', 'مُنفَكِّينَ', ...meets('nun', 'ف', 'fa', 'Fa’')],
-  ['98:8', 'عَدْنٍ تَجْرِى', ...meets('tanwin', 'ت', 'ta', 'Ta’')],
+  ['103:2', 'ٱلْإِنسَـٰنَ', 'نسَ', ...meets('nun', 'س', 'sin', 'Sin')],
+  ['96:13', 'إِن كَذَّبَ', 'ن كَ', ...meets('nun', 'ك', 'kaf', 'Kaf')],
+  ['98:1', 'مُنفَكِّينَ', 'نفَ', ...meets('nun', 'ف', 'fa', 'Fa’')],
+  ['98:8', 'عَدْنٍ تَجْرِى', 'نٍ تَ', ...meets('tanwin', 'ت', 'ta', 'Ta’')],
 ])
 
 const IKHFA_LETTERS = 'ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك'
@@ -104,50 +111,50 @@ const IKHFA_LETTERS = 'ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك'
 // ── Phase 2: Hukum Mad ─────────────────────────────────────────────────────────────────────────────────────────────
 
 const madAsliAlif = examples([
-  ['82:1', 'إِذَا'],
-  ['82:6', 'مَا'],
-  ['98:7', 'ٱلصَّـٰلِحَـٰتِ'],
-  ['98:8', 'تَحْتِهَا'],
+  ['82:1', 'إِذَا', 'ذَا'],
+  ['82:6', 'مَا', 'مَا'],
+  ['98:7', 'ٱلصَّـٰلِحَـٰتِ', 'صَّـٰ'],
+  ['98:8', 'تَحْتِهَا', 'هَا'],
 ])
 const madAsliYa = examples([
-  ['98:8', 'خَـٰلِدِينَ'],
-  ['100:4', 'بِهِۦ'],
-  ['101:7', 'عِيشَةٍ'],
-  ['106:1', 'لِإِيلَـٰفِ'],
+  ['98:8', 'خَـٰلِدِينَ', 'دِي'],
+  ['100:4', 'بِهِۦ', 'هِۦ'],
+  ['101:7', 'عِيشَةٍ', 'عِي'],
+  ['106:1', 'لِإِيلَـٰفِ', 'إِي'],
 ])
 const madAsliWau = examples([
-  ['106:4', 'جُوعٍ'],
-  ['107:7', 'وَيَمْنَعُونَ'],
-  ['109:3', 'عَـٰبِدُونَ'],
-  ['111:2', 'مَالُهُۥ'],
+  ['106:4', 'جُوعٍ', 'جُو'],
+  ['107:7', 'وَيَمْنَعُونَ', 'عُو'],
+  ['109:3', 'عَـٰبِدُونَ', 'دُو'],
+  ['111:2', 'مَالُهُۥ', 'هُۥ'],
 ])
 
 const muttasil = examples([
-  ['82:1', 'ٱلسَّمَآءُ'],
-  ['82:6', 'يَـٰٓأَيُّهَا'],
-  ['82:16', 'بِغَآئِبِينَ'],
-  ['83:4', 'أُو۟لَـٰٓئِكَ'],
+  ['82:1', 'ٱلسَّمَآءُ', 'مَآءُ'],
+  ['82:6', 'يَـٰٓأَيُّهَا', 'يَـٰٓأَ'],
+  ['82:16', 'بِغَآئِبِينَ', 'غَآئِ'],
+  ['83:4', 'أُو۟لَـٰٓئِكَ', 'لَـٰٓئِ'],
 ])
 
 const munfasil = examples([
-  ['83:7', 'كَلَّآ إِنَّ'],
-  ['83:8', 'وَمَآ أَدْرَىٰكَ'],
-  ['83:31', 'إِلَىٰٓ أَهْلِهِمُ'],
-  ['83:32', 'قَالُوٓا۟ إِنَّ'],
+  ['83:7', 'كَلَّآ إِنَّ', 'لَّآ إِ'],
+  ['83:8', 'وَمَآ أَدْرَىٰكَ', 'مَآ أَ'],
+  ['83:31', 'إِلَىٰٓ أَهْلِهِمُ', 'لَىٰٓ أَ'],
+  ['83:32', 'قَالُوٓا۟ إِنَّ', 'لُوٓا۟ إِ'],
 ])
 
 const aridh = examples([
-  ['82:6', 'ٱلْكَرِيمِ'],
-  ['82:10', 'لَحَـٰفِظِينَ'],
-  ['83:4', 'مَّبْعُوثُونَ'],
-  ['83:21', 'ٱلْمُقَرَّبُونَ'],
+  ['82:6', 'ٱلْكَرِيمِ', 'رِيمِ'],
+  ['82:10', 'لَحَـٰفِظِينَ', 'ظِينَ'],
+  ['83:4', 'مَّبْعُوثُونَ', 'ثُونَ'],
+  ['83:21', 'ٱلْمُقَرَّبُونَ', 'بُونَ'],
 ])
 
 const madLin = examples([
-  ['106:4', 'مِّنْ خَوْفٍۭ'],
-  ['106:3', 'ٱلْبَيْتِ'],
-  ['106:2', 'وَٱلصَّيْفِ'],
-  ['106:1', 'قُرَيْشٍ'],
+  ['106:4', 'مِّنْ خَوْفٍۭ', 'وْفٍۭ'],
+  ['106:3', 'ٱلْبَيْتِ', 'يْتِ'],
+  ['106:2', 'وَٱلصَّيْفِ', 'يْفِ'],
+  ['106:1', 'قُرَيْشٍ', 'يْشٍ'],
 ])
 
 /** Mad Asli's three cases, each with its own examples. */
@@ -175,20 +182,20 @@ const madAsliCases = (lang: 'ms' | 'en') => {
 // ── Phase 3: Qalqalah ──────────────────────────────────────────────────────────────────────────────────────────────
 
 const sughra = examples([
-  ['78:6', 'نَجْعَلِ'],
-  ['78:8', 'وَخَلَقْنَـٰكُمْ'],
-  ['78:12', 'سَبْعًا'],
-  ['78:22', 'لِّلطَّـٰغِينَ'],
+  ['78:6', 'نَجْعَلِ', 'جْ'],
+  ['78:8', 'وَخَلَقْنَـٰكُمْ', 'قْ'],
+  ['78:12', 'سَبْعًا', 'بْ'],
+  ['78:22', 'لِّلطَّـٰغِينَ', 'طَّ'],
 ])
 
 const kubra = examples([
-  ['84:16', 'بِٱلشَّفَقِ'],
-  ['85:1', 'ٱلْبُرُوجِ'],
-  ['85:4', 'ٱلْأُخْدُودِ'],
-  ['85:19', 'تَكْذِيبٍ'],
+  ['84:16', 'بِٱلشَّفَقِ', 'قِ'],
+  ['85:1', 'ٱلْبُرُوجِ', 'جِ'],
+  ['85:4', 'ٱلْأُخْدُودِ', 'دِ'],
+  ['85:19', 'تَكْذِيبٍ', 'بٍ'],
 ])
 
-const akbar = examples([['111:1', 'وَتَبَّ']])
+const akbar = examples([['111:1', 'وَتَبَّ', 'بَّ']])
 
 const ARIDH_SUKUN_MS =
   '<p>Sukun pada huruf qalqalah di sini merupakan sukun yang ‘aridh (mendatang) disebabkan waqaf padanya.</p>'

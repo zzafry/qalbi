@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { MODULE_TOPICS } from '../../prisma/module-content'
+import { MODULE_TOPICS, markHukum } from '../../prisma/module-content'
 import { ayahRefsIn } from '@/lib/ayah-text'
 import { cleanNotes } from '@/lib/notes'
 import { parseRef } from '@/lib/quran'
@@ -39,5 +39,16 @@ describe('module topics (prisma/module-content.ts)', () => {
         expect(ayahRefsIn(cleanNotes(notes)), t.titleMs).toEqual([...new Set(refs(notes))])
       }
     }
+  })
+
+  it('underlines only the letters of the hukum in every example word', () => {
+    for (const t of MODULE_TOPICS) {
+      for (const notes of [t.notesMs, t.notesEn]) {
+        const items = [...cleanNotes(notes).matchAll(/<li><strong>(.*?)<\/strong>.*?data-ayah/g)]
+        for (const [, word] of items) expect(word, t.titleMs).toMatch(/^[^<]*<u>[^<]+<\/u>[^<]*$/)
+      }
+    }
+    expect(markHukum('مِنْ عَلَقٍ', 'نْ عَ')).toBe('مِ<u>نْ عَ</u>لَقٍ')
+    expect(() => markHukum('مَا', 'لَ')).toThrow()
   })
 })

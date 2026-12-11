@@ -1504,6 +1504,28 @@ td .choice {
 .editor-surface button[data-ayah] {
   cursor: default;
 }
+/* Public notes: the ▶ button sits centred on its own line, above its centred ayah text. The editor keeps it inline. */
+.rich:not(.editor-surface) button[data-ayah] {
+  display: flex;
+  width: fit-content;
+  margin: var(--space-2) auto 0;
+}
+/* An example line with a ▶ button: the tajweed word, its reason, the button and the ayah, all centred. */
+.rich:not(.editor-surface) li:has(> button[data-ayah]) {
+  margin: var(--space-4) 0;
+  text-align: center;
+  list-style: none;
+}
+.rich:not(.editor-surface) li:has(> button[data-ayah]) > strong {
+  display: block;
+  font-size: 1.5em;
+}
+/* Only the letters of the hukum are underlined, in gold. */
+.rich:not(.editor-surface) li:has(> button[data-ayah]) > strong u {
+  text-decoration-color: var(--gold-500);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
+}
 @media (hover: hover) {
   .rich button[data-ayah]:hover {
     background: var(--green-50);
