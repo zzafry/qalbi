@@ -8,10 +8,11 @@ import { klDate } from '@/lib/dates'
 import { getStrings } from '@/lib/i18n'
 import type { Strings } from '@/lib/strings'
 import { listChildren } from '@/server/data/children'
+import { groupLabel } from '@/lib/groups'
 import { listGroups } from '@/server/data/groups'
 import { addChild, moveChild, newPassportLink, removeChild } from '../actions'
 
-type Group = { id: number; name: string }
+type Group = { id: number; name: string; facilitators: { name: string }[] }
 
 function GroupSelect({ groups, value, t }: { groups: Group[]; value?: number | null; t: Strings }) {
   return (
@@ -19,7 +20,7 @@ function GroupSelect({ groups, value, t }: { groups: Group[]; value?: number | n
       <option value="">{t.noGroup}</option>
       {groups.map((group) => (
         <option key={group.id} value={group.id}>
-          {group.name}
+          {groupLabel(group)}
         </option>
       ))}
     </select>
