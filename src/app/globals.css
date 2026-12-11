@@ -3219,3 +3219,7 @@ button.icon-only {
 .deck-random:active {
   transform: scale(0.94);
 }
+.deck-next {
+  width: 100%;
+  justify-content: center;
+}
