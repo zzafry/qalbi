@@ -11,4 +11,3 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Task owners
 
 - `/play/qalqalah` (Hidu: Scent to Sifat) is Iman's task. Before changing anything on that page, its data (`src/lib/activities/qalqalah.ts`) or its coloured answer boxes, ask Iman first and wait for a reply.
-  - Open request for Iman: make the three answer boxes (green, blue, red from left, under the ▶ play button) plain colour with no text, for the real-life activity. A draft is in PR #53; Iman decides whether to use it.
