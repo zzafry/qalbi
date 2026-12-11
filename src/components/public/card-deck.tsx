@@ -21,7 +21,30 @@ type SetLabels = { set: string; choose: string }
 
 // One projected card at a time: the question, then the answer on "Show answer". Nothing is saved. A presentation
 // clicker sends PageDown/PageUp (or arrows), so the committee can run it from the back of the room.
-export function CardDeck({ cards, labels, sets }: { cards: Card[]; labels: Labels; sets?: SetLabels }) {
+// `shuffle`: show the cards in a new random order on every visit (done after load so server and browser agree).
+export function CardDeck({
+  cards: inOrder,
+  labels,
+  sets,
+  shuffle = false,
+}: {
+  cards: Card[]
+  labels: Labels
+  sets?: SetLabels
+  shuffle?: boolean
+}) {
+  const [order, setOrder] = useState<number[] | null>(null)
+  useEffect(() => {
+    if (!shuffle) return
+    const o = inOrder.map((_, i) => i)
+    for (let i = o.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[o[i], o[j]] = [o[j], o[i]]
+    }
+    const frame = requestAnimationFrame(() => setOrder(o))
+    return () => cancelAnimationFrame(frame)
+  }, [shuffle, inOrder])
+  const cards = order ? order.map((i) => inOrder[i]) : inOrder
   const [index, setIndex] = useState(0)
   const [revealed, setRevealed] = useState(false)
   const [picked, setPicked] = useState<number | null>(null)
