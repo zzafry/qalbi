@@ -1793,3 +1793,14 @@ td .choice {
     width: 32mm;
   }
 }
+
+/* Home: the facilitators' way in, small and muted under Learn and Listen */
+.staff-login-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
