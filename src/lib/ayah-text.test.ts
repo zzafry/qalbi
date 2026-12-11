@@ -33,7 +33,7 @@ describe('ayah text', () => {
     const example = `<ul><li><strong>تَ<u>نْهَ</u>رْ</strong> – nun mati bertemu ha ${button('93:10')}</li></ul>`
     const out = withAyahText(example, new Map([['93:10', { ayah: 10, text: 'وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ' }]]))
     expect(out).toBe(
-      `<ul><li class="example"><span class="ayah-row">${button('93:10')}<span class="ayah-text" lang="ar" dir="rtl">وَأَمَّا ٱلسَّآئِلَ فَلَا <span class="ayah-hukum">تَنْهَرْ</span> <span class="ayah-end">١٠</span></span></span><strong>تَ<u>نْهَ</u>رْ</strong> – nun mati bertemu ha </li></ul>`,
+      `<ul><li class="example"><span class="ayah-row">${button('93:10')}<span class="ayah-text" lang="ar" dir="rtl">وَأَمَّا ٱلسَّآئِلَ فَلَا <span class="ayah-hukum">تَنْهَرْ</span> <span class="ayah-end">١٠</span></span></span><strong>تَ<u>نْهَ</u>رْ</strong><span class="example-why">– nun mati bertemu ha</span></li></ul>`,
     )
   })
 
