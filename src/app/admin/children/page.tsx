@@ -91,7 +91,12 @@ export default async function ChildrenPage() {
             </ActionForm>
             <ActionForm action={removeChild}>
               <input type="hidden" name="id" value={child.id} />
-              <ConfirmButton message={t.deleteChildConfirm} confirmLabel={t.delete} cancelLabel={t.cancel}>
+              <ConfirmButton
+                className="danger-outline pill"
+                message={t.deleteChildConfirm}
+                confirmLabel={t.delete}
+                cancelLabel={t.cancel}
+              >
                 {t.deleteChild}
               </ConfirmButton>
             </ActionForm>

@@ -68,7 +68,12 @@ export default async function StaffPage() {
           {user.id !== me.id && (
             <ActionForm action={removeStaff}>
               <input type="hidden" name="userId" value={user.id} />
-              <ConfirmButton message={t.deleteStaffConfirm} confirmLabel={t.delete} cancelLabel={t.cancel}>
+              <ConfirmButton
+                className="danger-outline pill"
+                message={t.deleteStaffConfirm}
+                confirmLabel={t.delete}
+                cancelLabel={t.cancel}
+              >
                 {t.delete}
               </ConfirmButton>
             </ActionForm>

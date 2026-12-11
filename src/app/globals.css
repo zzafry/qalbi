@@ -1199,20 +1199,42 @@ td .choice {
   }
 }
 
-/* In-page confirm for deletes and reprints */
-.confirm-box {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  border: 2px solid var(--danger);
-  border-radius: var(--radius-sm);
+/* Red outline for buttons that start a delete; the solid red .danger is the final "yes, delete". */
+button.danger-outline,
+.button.danger-outline {
+  color: var(--danger);
+  background: var(--white);
+  border-color: var(--danger);
+}
+button.danger-outline:hover,
+.button.danger-outline:hover {
   background: var(--danger-100);
 }
-.confirm-box p {
-  font-size: 0.9rem;
+
+/* Pop-up confirm for deletes and reprints */
+.confirm-dialog {
+  width: min(24rem, calc(100vw - 2 * var(--space-4)));
+  margin: auto;
+  padding: var(--space-4);
+  border: 2px solid var(--danger);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  text-align: center;
+}
+.confirm-dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+.confirm-dialog .confirm-icon {
+  color: var(--danger);
+  margin: 0 auto var(--space-2);
+}
+.confirm-dialog p {
+  margin-bottom: var(--space-3);
   font-weight: 600;
   color: var(--ink);
+}
+.confirm-dialog .row {
+  justify-content: center;
 }
 
 /* ─── QR login card ────────────────────────────────────────────────────── */

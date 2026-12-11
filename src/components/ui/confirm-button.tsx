@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { TriangleAlert } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { SubmitButton } from '@/components/ui/submit-button'
 
 type Props = {
@@ -13,8 +14,9 @@ type Props = {
   'aria-label'?: string
 }
 
-// In-page "are you sure?" step for destructive form actions. Replaces window.confirm(), which is easy to tap
-// through without reading and is blocked in some in-app browsers. Must sit inside the <form> it submits.
+// "Are you sure?" pop-up for destructive form actions. Replaces window.confirm(), which is easy to tap through
+// without reading and is blocked in some in-app browsers. Must sit inside the <form> it submits: the <dialog>
+// stays in the form's DOM, so its confirm button submits that form.
 export function ConfirmButton({
   children,
   message,
@@ -25,32 +27,42 @@ export function ConfirmButton({
   ...rest
 }: Props) {
   const [open, setOpen] = useState(false)
+  const messageId = useId()
+  const dialog = useRef<HTMLDialogElement>(null)
   const cancel = useRef<HTMLButtonElement>(null)
 
   // Cancel gets focus, so a stray Enter or tap does nothing harmful.
   useEffect(() => {
-    if (open) cancel.current?.focus()
+    if (!open) return
+    dialog.current?.showModal()
+    cancel.current?.focus()
   }, [open])
 
-  if (!open) {
-    return (
+  return (
+    <>
       <button type="button" className={className} aria-label={rest['aria-label']} onClick={() => setOpen(true)}>
         {children}
       </button>
-    )
-  }
-
-  return (
-    <div className="confirm-box" role="alert">
-      <p>{message}</p>
-      <div className="row">
-        <SubmitButton className="danger pill" pendingLabel={pendingLabel}>
-          {confirmLabel}
-        </SubmitButton>
-        <button ref={cancel} type="button" className="secondary pill" onClick={() => setOpen(false)}>
-          {cancelLabel}
-        </button>
-      </div>
-    </div>
+      {open && (
+        <dialog
+          ref={dialog}
+          className="confirm-dialog"
+          aria-labelledby={messageId}
+          onClose={() => setOpen(false)}
+          onClick={(e) => e.target === dialog.current && dialog.current.close()}
+        >
+          <TriangleAlert size={32} className="confirm-icon" aria-hidden />
+          <p id={messageId}>{message}</p>
+          <div className="row">
+            <button ref={cancel} type="button" className="secondary pill" onClick={() => dialog.current?.close()}>
+              {cancelLabel}
+            </button>
+            <SubmitButton className="danger pill" pendingLabel={pendingLabel}>
+              {confirmLabel}
+            </SubmitButton>
+          </div>
+        </dialog>
+      )}
+    </>
   )
 }

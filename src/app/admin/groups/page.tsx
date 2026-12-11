@@ -63,7 +63,12 @@ export default async function GroupsPage() {
             </span>
             <ActionForm action={removeGroup}>
               <input type="hidden" name="id" value={group.id} />
-              <ConfirmButton message={t.deleteGroupConfirm} confirmLabel={t.delete} cancelLabel={t.cancel}>
+              <ConfirmButton
+                className="danger-outline pill"
+                message={t.deleteGroupConfirm}
+                confirmLabel={t.delete}
+                cancelLabel={t.cancel}
+              >
                 {t.delete}
               </ConfirmButton>
             </ActionForm>

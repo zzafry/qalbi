@@ -41,7 +41,12 @@ export default async function ContentPage() {
                   {isAdmin && (
                     <ActionForm action={removeTopic}>
                       <input type="hidden" name="id" value={topic.id} />
-                      <ConfirmButton message={t.deleteTopicConfirm} confirmLabel={t.delete} cancelLabel={t.cancel}>
+                      <ConfirmButton
+                        className="danger-outline pill"
+                        message={t.deleteTopicConfirm}
+                        confirmLabel={t.delete}
+                        cancelLabel={t.cancel}
+                      >
                         {t.delete}
                       </ConfirmButton>
                     </ActionForm>
