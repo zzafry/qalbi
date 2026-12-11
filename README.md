@@ -20,6 +20,7 @@ cp .env.example .env.local   # fill in (see CONTRIBUTING.md)
 pnpm dev                     # http://localhost:3000
 ```
 
+
 | Command       | What it does                                         |
 | ------------- | ---------------------------------------------------- |
 | `pnpm dev`    | Local dev server                                     |
