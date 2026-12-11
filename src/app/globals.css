@@ -1817,7 +1817,7 @@ td .choice {
   font-size: 1.6em;
   line-height: 2.3;
   color: var(--ink);
-  text-align: right;
+  text-align: center;
   direction: rtl;
   unicode-bidi: isolate;
   overflow-wrap: anywhere;
@@ -1860,7 +1860,7 @@ td .choice {
   display: block;
   width: 85%;
   height: 2.6em;
-  margin: var(--space-2) 0 var(--space-2) auto;
+  margin: var(--space-2) auto;
   border-radius: var(--radius-sm);
   background: linear-gradient(90deg, var(--green-50) 25%, var(--green-100) 50%, var(--green-50) 75%);
   background-size: 200% 100%;
