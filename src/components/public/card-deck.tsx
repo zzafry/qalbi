@@ -1,8 +1,9 @@
 'use client'
 
-import { Check, ChevronLeft, ChevronRight, Eye, EyeOff, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Eye, EyeOff, Shuffle, X } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { AyahArea } from '@/components/public/ayah-area'
+import { newRound } from '@/lib/activities/rounds'
 
 // `choices`: tap-to-answer options under the question; picking one marks it right or wrong and shows the answer.
 type Choice = { label: string; correct: boolean; tone?: string }
@@ -15,6 +16,8 @@ type Labels = {
   chooseAnswer?: string
   answerRight?: string
   answerWrong?: string
+  random?: string
+  question?: string
 }
 // When given, the cards are numbered sets and the top-right corner lets you jump straight to any set.
 type SetLabels = { set: string; choose: string }
@@ -22,16 +25,20 @@ type SetLabels = { set: string; choose: string }
 // One projected card at a time: the question, then the answer on "Show answer". Nothing is saved. A presentation
 // clicker sends PageDown/PageUp (or arrows), so the committee can run it from the back of the room.
 // `shuffle`: show the cards in a new random order on every visit (done after load so server and browser agree).
+// `rounds`: a single Random button instead of Back/Next. Each round shows every card once in a random order, then a
+// new round starts; the counter shows how far into the round you are.
 export function CardDeck({
   cards: inOrder,
   labels,
   sets,
   shuffle = false,
+  rounds = false,
 }: {
   cards: Card[]
   labels: Labels
   sets?: SetLabels
   shuffle?: boolean
+  rounds?: boolean
 }) {
   const [order, setOrder] = useState<number[] | null>(null)
   useEffect(() => {
@@ -48,6 +55,22 @@ export function CardDeck({
   const [index, setIndex] = useState(0)
   const [revealed, setRevealed] = useState(false)
   const [picked, setPicked] = useState<number | null>(null)
+  const [round, setRound] = useState<{ order: number[]; at: number } | null>(null)
+  useEffect(() => {
+    if (!rounds) return
+    const frame = requestAnimationFrame(() => setRound({ order: newRound(inOrder.length), at: 0 }))
+    return () => cancelAnimationFrame(frame)
+  }, [rounds, inOrder.length])
+
+  const pickRandom = useCallback(() => {
+    setRound((r) => {
+      if (!r) return r
+      if (r.at < r.order.length - 1) return { ...r, at: r.at + 1 }
+      return { order: newRound(r.order.length, r.order[r.at]), at: 0 }
+    })
+    setRevealed(false)
+    setPicked(null)
+  }, [])
 
   const go = useCallback(
     (step: number) => {
@@ -67,17 +90,19 @@ export function CardDeck({
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.target instanceof HTMLElement && e.target.closest('button, a, input, select, textarea')) return
-      if (['ArrowRight', 'PageDown'].includes(e.key)) go(1)
-      else if (['ArrowLeft', 'PageUp'].includes(e.key)) go(-1)
+      if (['ArrowRight', 'PageDown'].includes(e.key)) {
+        if (rounds) pickRandom()
+        else go(1)
+      } else if (['ArrowLeft', 'PageUp'].includes(e.key) && !rounds) go(-1)
       else if (e.key === ' ' || e.key === 'Enter') setRevealed((r) => !r)
       else return
       e.preventDefault()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [go])
+  }, [go, rounds, pickRandom])
 
-  const card = cards[index]
+  const card = rounds && round ? inOrder[round.order[round.at]] : cards[index]
   return (
     <section className="deck stack" aria-roledescription="carousel">
       <AyahArea>
@@ -92,6 +117,10 @@ export function CardDeck({
                 ))}
               </select>
             </div>
+          ) : rounds ? (
+            <p className="deck-count">
+              {labels.question} {(round?.at ?? 0) + 1} / {inOrder.length}
+            </p>
           ) : (
             <p className="deck-count">
               {index + 1} / {cards.length}
@@ -136,17 +165,33 @@ export function CardDeck({
           {revealed && <div className="deck-answer stack-sm">{card.back}</div>}
         </div>
       </AyahArea>
-      <div className="deck-controls">
-        <button type="button" className="button secondary" onClick={() => go(-1)} disabled={index === 0}>
-          <ChevronLeft aria-hidden /> {labels.previous}
-        </button>
-        <button type="button" className="button" onClick={() => setRevealed((r) => !r)} aria-pressed={revealed}>
-          {revealed ? <EyeOff aria-hidden /> : <Eye aria-hidden />} {revealed ? labels.hideAnswer : labels.showAnswer}
-        </button>
-        <button type="button" className="button secondary" onClick={() => go(1)} disabled={index === cards.length - 1}>
-          {labels.next} <ChevronRight aria-hidden />
-        </button>
-      </div>
+      {rounds ? (
+        <div className="deck-controls rounds">
+          <button type="button" className="button secondary" onClick={pickRandom}>
+            <Shuffle aria-hidden /> {labels.random}
+          </button>
+          <button type="button" className="button" onClick={() => setRevealed((r) => !r)} aria-pressed={revealed}>
+            {revealed ? <EyeOff aria-hidden /> : <Eye aria-hidden />} {revealed ? labels.hideAnswer : labels.showAnswer}
+          </button>
+        </div>
+      ) : (
+        <div className="deck-controls">
+          <button type="button" className="button secondary" onClick={() => go(-1)} disabled={index === 0}>
+            <ChevronLeft aria-hidden /> {labels.previous}
+          </button>
+          <button type="button" className="button" onClick={() => setRevealed((r) => !r)} aria-pressed={revealed}>
+            {revealed ? <EyeOff aria-hidden /> : <Eye aria-hidden />} {revealed ? labels.hideAnswer : labels.showAnswer}
+          </button>
+          <button
+            type="button"
+            className="button secondary"
+            onClick={() => go(1)}
+            disabled={index === cards.length - 1}
+          >
+            {labels.next} <ChevronRight aria-hidden />
+          </button>
+        </div>
+      )}
     </section>
   )
 }

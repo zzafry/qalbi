@@ -3186,3 +3186,8 @@ button.icon-only {
     display: none;
   }
 }
+
+/* Random rounds: two buttons, Random and Show answer. */
+.deck-controls.rounds {
+  grid-template-columns: 1fr 1.4fr;
+}
