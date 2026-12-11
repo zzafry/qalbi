@@ -5,7 +5,7 @@ import { z } from 'zod'
 import type { ActionResult } from '@/lib/action-result'
 import { scoreCriteria } from '@/lib/assessment'
 import { getStrings } from '@/lib/i18n'
-import { idSchema } from '@/lib/validation/children'
+import { childSchema, idSchema } from '@/lib/validation/children'
 import { audioSchema, topicSchema } from '@/lib/validation/content'
 import { parseFeedback } from '@/lib/feedback'
 import {
@@ -26,6 +26,7 @@ import {
   saveFeedback,
   setAttendance,
 } from '@/server/data/facilitation'
+import { createChild } from '@/server/data/children'
 import { addAudio, CONTENT_TAG, deleteAudio, updateTopic } from '@/server/data/content'
 import { createLogbookEntry, deleteLogbookEntry } from '@/server/data/logbook'
 
@@ -159,4 +160,17 @@ export async function removeTopicAudio(_: unknown, form: FormData): Promise<Acti
   if (!id.success) return fail()
   await deleteAudio(id.data)
   return contentChanged()
+}
+
+// Facilitators register children straight into the group they are looking at (or no group).
+export async function registerChild(_: unknown, form: FormData): Promise<ActionResult> {
+  await requireTeacher()
+  const parsed = childSchema.safeParse({
+    name: form.get('name'),
+    guardianName: form.get('guardianName'),
+    consentDate: form.get('consentDate'),
+    groupId: form.get('groupId'),
+  })
+  if (!parsed.success) return fail()
+  return result(await createChild(parsed.data))
 }

@@ -2,7 +2,7 @@ import 'server-only'
 import { klDateToUtc } from '@/lib/dates'
 import { newPassportToken } from '@/lib/passport-token'
 import type { ChildInput } from '@/lib/validation/children'
-import { requireAdmin } from '@/server/auth-guard'
+import { requireAdmin, requireTeacher } from '@/server/auth-guard'
 import { db } from '@/server/db'
 import { isConflict } from './prisma-errors'
 
@@ -15,9 +15,10 @@ export async function listChildren() {
   })
 }
 
+// Admins and facilitators both register children; whoever does it is recorded as having seen the consent form.
 // Returns false when the chosen group was deleted meanwhile.
 export async function createChild({ name, guardianName, consentDate, groupId }: ChildInput) {
-  const admin = await requireAdmin()
+  const user = await requireTeacher()
   try {
     await db.child.create({
       data: {
@@ -25,7 +26,7 @@ export async function createChild({ name, guardianName, consentDate, groupId }: 
         guardianName,
         groupId,
         consentAt: klDateToUtc(consentDate),
-        consentRecordedById: admin.id,
+        consentRecordedById: user.id,
         passportToken: newPassportToken(),
       },
     })
