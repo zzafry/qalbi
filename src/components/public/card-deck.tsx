@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { AyahArea } from '@/components/public/ayah-area'
 
 // `choices`: tap-to-answer options under the question; picking one marks it right or wrong and shows the answer.
-type Choice = { label: string; correct: boolean }
+type Choice = { label: string; correct: boolean; tone?: string }
 type Card = { front: React.ReactNode; back: React.ReactNode; choices?: Choice[] }
 type Labels = {
   showAnswer: string
@@ -76,7 +76,11 @@ export function CardDeck({ cards, labels, sets }: { cards: Card[]; labels: Label
           )}
           {card.front}
           {card.choices && (
-            <div className="deck-choices" role="group" aria-label={labels.chooseAnswer}>
+            <div
+              className={card.choices.some((c) => c.tone) ? 'deck-choices toned' : 'deck-choices'}
+              role="group"
+              aria-label={labels.chooseAnswer}
+            >
               {card.choices.map((choice, i) => {
                 const state =
                   picked === null ? undefined : choice.correct ? 'right' : i === picked ? 'wrong' : undefined
@@ -85,6 +89,7 @@ export function CardDeck({ cards, labels, sets }: { cards: Card[]; labels: Label
                     key={choice.label}
                     type="button"
                     data-state={state}
+                    data-tone={choice.tone}
                     disabled={picked !== null}
                     onClick={() => {
                       setPicked(i)

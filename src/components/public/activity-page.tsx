@@ -62,8 +62,14 @@ export async function ActivityPage({
 /**
  * Cards for an ayah deck: the ayah (from quran.com) with the focus marked and a ▶ button; the answer on the back.
  * With `choicesFrom`, each card also gets three tap-to-answer options.
+ * With `tones`, the options keep the pool's order and get one colour each (left to right).
  */
-export async function ayahCards(cards: AyahCard[], lang: Lang, choicesFrom?: Text[]): Promise<Card[]> {
+export async function ayahCards(
+  cards: AyahCard[],
+  lang: Lang,
+  choicesFrom?: Text[],
+  tones?: string[],
+): Promise<Card[]> {
   return Promise.all(
     cards.map(async (card, i) => {
       const ref = parseRef(card.ref)!
@@ -71,7 +77,9 @@ export async function ayahCards(cards: AyahCard[], lang: Lang, choicesFrom?: Tex
       return {
         choices:
           choicesFrom &&
-          threeChoices(card.answer, choicesFrom, i).map((c) => ({ label: c.label[lang], correct: c.correct })),
+          (tones
+            ? choicesFrom.map((c, j) => ({ label: c[lang], correct: c.ms === card.answer.ms, tone: tones[j] }))
+            : threeChoices(card.answer, choicesFrom, i).map((c) => ({ label: c.label[lang], correct: c.correct }))),
         front: (
           <div className="stack">
             <p className="focus-word" dir="rtl" lang="ar">
