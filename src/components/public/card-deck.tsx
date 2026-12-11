@@ -177,6 +177,12 @@ export function CardDeck({
           {revealed && <div className="deck-answer stack-sm">{card.back}</div>}
         </div>
       </AyahArea>
+      {/* Random rounds: once an answer is picked, a plain Next button (same as Random) moves on. */}
+      {rounds && picked !== null && (
+        <button type="button" className="button deck-next" onClick={pickRandom}>
+          {labels.next} <ChevronRight aria-hidden />
+        </button>
+      )}
       {!rounds && (
         <div className="deck-controls">
           <button type="button" className="button secondary" onClick={() => go(-1)} disabled={index === 0}>
