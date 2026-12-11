@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { HUKUM_MAD_CARDS } from './hukum-mad'
 import { MAKHRAJ_PLACES, MAKHRAJ_SETS } from './makhraj'
 import { QALQALAH_CARDS } from './qalqalah'
-import { RECITER_CARDS } from './reciter'
+import { RECITER_CARDS, RECITER_TYPES } from './reciter'
 import { parseRef } from '@/lib/quran'
 import { highlightFocus } from '@/lib/activities/highlight'
 
@@ -24,6 +24,14 @@ describe('activity cards', () => {
         expect(text.en, card.ref).not.toBe('')
       }
     }
+  })
+
+  it('has every Dengar answer among its six choices', () => {
+    for (const card of RECITER_CARDS)
+      expect(
+        RECITER_TYPES.map((t) => t.ms),
+        card.ref,
+      ).toContain(card.answer.ms)
   })
 
   it('gives every makhraj set 6 letters, each placed at least once', () => {

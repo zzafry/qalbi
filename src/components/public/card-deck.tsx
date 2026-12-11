@@ -25,8 +25,9 @@ type SetLabels = { set: string; choose: string }
 // One projected card at a time: the question, then the answer on "Show answer". Nothing is saved. A presentation
 // clicker sends PageDown/PageUp (or arrows), so the committee can run it from the back of the room.
 // `shuffle`: show the cards in a new random order on every visit (done after load so server and browser agree).
-// `rounds`: a single Random button instead of Back/Next. Each round shows every card once in a random order, then a
-// new round starts; the counter shows how far into the round you are.
+// `rounds`: a round Random button in the card's top-right corner instead of Back/Next/Show answer (the answer shows
+// once a choice is tapped). Each round shows every card once in a random order, then a new round starts; the counter
+// shows how far into the round you are.
 export function CardDeck({
   cards: inOrder,
   labels,
@@ -94,7 +95,7 @@ export function CardDeck({
         if (rounds) pickRandom()
         else go(1)
       } else if (['ArrowLeft', 'PageUp'].includes(e.key) && !rounds) go(-1)
-      else if (e.key === ' ' || e.key === 'Enter') setRevealed((r) => !r)
+      else if ((e.key === ' ' || e.key === 'Enter') && !rounds) setRevealed((r) => !r)
       else return
       e.preventDefault()
     }
@@ -118,9 +119,20 @@ export function CardDeck({
               </select>
             </div>
           ) : rounds ? (
-            <p className="deck-count">
-              {labels.question} {(round?.at ?? 0) + 1} / {inOrder.length}
-            </p>
+            <div className="deck-head">
+              <p className="deck-count">
+                {labels.question} {(round?.at ?? 0) + 1} / {inOrder.length}
+              </p>
+              <button
+                type="button"
+                className="deck-random"
+                onClick={pickRandom}
+                aria-label={labels.random}
+                title={labels.random}
+              >
+                <Shuffle aria-hidden />
+              </button>
+            </div>
           ) : (
             <p className="deck-count">
               {index + 1} / {cards.length}
@@ -165,16 +177,7 @@ export function CardDeck({
           {revealed && <div className="deck-answer stack-sm">{card.back}</div>}
         </div>
       </AyahArea>
-      {rounds ? (
-        <div className="deck-controls rounds">
-          <button type="button" className="button secondary" onClick={pickRandom}>
-            <Shuffle aria-hidden /> {labels.random}
-          </button>
-          <button type="button" className="button" onClick={() => setRevealed((r) => !r)} aria-pressed={revealed}>
-            {revealed ? <EyeOff aria-hidden /> : <Eye aria-hidden />} {revealed ? labels.hideAnswer : labels.showAnswer}
-          </button>
-        </div>
-      ) : (
+      {!rounds && (
         <div className="deck-controls">
           <button type="button" className="button secondary" onClick={() => go(-1)} disabled={index === 0}>
             <ChevronLeft aria-hidden /> {labels.previous}
