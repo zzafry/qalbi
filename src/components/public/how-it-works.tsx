@@ -1,18 +1,7 @@
-import {
-  ArrowRight,
-  BookOpenText,
-  Ear,
-  Eye,
-  Flower2,
-  Gamepad2,
-  Hand,
-  Headphones,
-  Repeat,
-  ScrollText,
-} from 'lucide-react'
+import { ArrowRight, BookOpenText, Ear, Eye, Flower2, Gamepad2, Hand, Headphones, ScrollText } from 'lucide-react'
 import type { Strings } from '@/lib/strings'
 
-// A picture of how the day works, not a menu: learn → play → passport, repeated for each level. The two big buttons
+// A picture of how the day works, not a menu: learn → play → passport. The two big buttons
 // under it are the way in, so nothing here is a link.
 export function HowItWorks({ t }: { t: Strings }) {
   const senses = [
@@ -76,9 +65,6 @@ export function HowItWorks({ t }: { t: Strings }) {
           </ul>
         </li>
       </ol>
-      <p className="flow-repeat">
-        <Repeat size={20} aria-hidden /> {t.flowRepeat}: <strong>{t.flowLevels}</strong>
-      </p>
     </section>
   )
 }
