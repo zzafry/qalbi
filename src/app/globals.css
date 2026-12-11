@@ -3255,3 +3255,9 @@ button.icon-only {
   border: 0;
   outline: none;
 }
+
+/* Dengar: the full ayah is the whole question, so it's large. */
+.deck-ayah.big {
+  font-size: clamp(2.1rem, 6vw, 3.2rem);
+  line-height: 2.2;
+}
