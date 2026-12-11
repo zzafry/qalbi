@@ -2225,68 +2225,105 @@ button.icon-only {
   justify-content: flex-end;
 }
 
-/* Home: "how to use" as two picture steps (learn → play), each a link. */
-.how-steps {
+/* Home: "how Qalbi works" as a picture (not links): learn → play → passport, repeated per level. */
+.how-it-works {
+  padding: var(--space-4);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.how-it-works h2 {
+  margin: 0;
+  text-align: center;
+}
+.flow {
   display: grid;
-  gap: var(--space-3);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: stretch;
+  gap: var(--space-2);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.step {
+.flow-node {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-2);
-  height: 100%;
-  padding: var(--space-4) var(--space-2);
+  padding: var(--space-4) var(--space-3);
   text-align: center;
   color: var(--green-900);
-  text-decoration: none;
-  background: var(--white);
-  border: 1px solid var(--line);
+  background: var(--level-soft);
   border-top: 6px solid var(--level);
   border-radius: var(--radius);
 }
-.step strong {
+.flow-node strong {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
 }
-.step-art {
-  position: relative;
+.flow-art {
   display: grid;
   place-items: center;
-  width: 88px;
-  height: 88px;
+  width: 76px;
+  height: 76px;
   color: var(--level);
-  background: var(--level-soft);
+  background: var(--white);
   border-radius: 50%;
 }
-.step-number {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  display: grid;
+.flow-number {
+  display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  font-weight: 800;
+  width: 28px;
+  height: 28px;
+  font-size: 0.95rem;
   color: var(--white);
   background: var(--level);
-  border: 3px solid var(--white);
   border-radius: 50%;
 }
-@media (max-width: 419px) {
-  .step-art {
-    width: 64px;
-    height: 64px;
+.flow-arrow {
+  display: grid;
+  place-items: center;
+  color: var(--gold-500);
+}
+.flow-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flow-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--level);
+  background: var(--white);
+  border-radius: 999px;
+}
+.flow-repeat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--gold-700);
+}
+/* Phones: the three boxes stack and the arrows point down. */
+@media (max-width: 719px) {
+  .flow {
+    grid-template-columns: 1fr;
   }
-  .step-art svg {
-    width: 34px;
-    height: 34px;
-  }
-  .step .small {
-    display: none;
+  .flow-arrow svg {
+    transform: rotate(90deg);
   }
 }
 
