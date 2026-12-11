@@ -10,7 +10,7 @@ export async function listGroups() {
     select: {
       id: true,
       name: true,
-      facilitators: { select: { id: true } },
+      facilitators: { select: { id: true, name: true }, orderBy: { name: 'asc' } },
       _count: { select: { children: true } },
     },
   })

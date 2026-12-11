@@ -4,6 +4,7 @@ import { StaffNav } from '@/components/staff/staff-nav'
 import { PrintButton } from '@/components/ui/print-button'
 import { getStrings } from '@/lib/i18n'
 import { idSchema } from '@/lib/validation/children'
+import { groupLabel } from '@/lib/groups'
 import { listGroups } from '@/server/data/groups'
 import { listPassportsForPrint } from '@/server/data/passports'
 import { siteUrl } from '@/server/site-url'
@@ -34,7 +35,7 @@ export default async function PassportsPage({ searchParams }: PageProps<'/admin/
               <option value="">{t.allGroups}</option>
               {groups.map((group) => (
                 <option key={group.id} value={group.id}>
-                  {group.name}
+                  {groupLabel(group)}
                 </option>
               ))}
             </select>

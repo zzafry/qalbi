@@ -3,6 +3,7 @@ import { ActionForm } from '@/components/ui/action-form'
 import { ConfirmButton } from '@/components/ui/confirm-button'
 import { SubmitButton } from '@/components/ui/submit-button'
 import { getStrings } from '@/lib/i18n'
+import { facilitatorNames } from '@/lib/groups'
 import { listGroups } from '@/server/data/groups'
 import { listStaff } from '@/server/data/staff'
 import { addGroup, assignFacilitators, editGroup, removeGroup } from '../actions'
@@ -32,6 +33,9 @@ export default async function GroupsPage() {
               <span className="visually-hidden">{t.groupName}</span>
               <input name="name" defaultValue={group.name} maxLength={40} required />
             </label>
+            {group.facilitators.length > 0 && (
+              <span className="muted small">{facilitatorNames(group.facilitators)}</span>
+            )}
             <SubmitButton className="secondary pill" pendingLabel={t.saving}>
               {t.save}
             </SubmitButton>
