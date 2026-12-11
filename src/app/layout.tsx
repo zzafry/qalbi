@@ -3,6 +3,7 @@ import { Suspense } from 'react'
 import { Lexend, Source_Sans_3 } from 'next/font/google'
 import localFont from 'next/font/local'
 import { getStrings } from '@/lib/i18n'
+import { Splash } from '@/components/ui/splash'
 import './globals.css'
 
 // Lexend for headings, Source Sans 3 for body: both designed for readability.
@@ -38,8 +39,9 @@ export const viewport: Viewport = { themeColor: '#0b6b45', viewportFit: 'cover' 
 // shortcut: one root boundary with no fallback; give pages their own boundaries and skeletons in Steps 2 and 3.
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="ms" className={`${lexend.variable} ${sourceSans.variable} ${arabic.variable}`}>
+    <html lang="ms" suppressHydrationWarning className={`${lexend.variable} ${sourceSans.variable} ${arabic.variable}`}>
       <body>
+        <Splash />
         <Suspense>
           <LangScope>{children}</LangScope>
         </Suspense>

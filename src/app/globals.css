@@ -2463,3 +2463,62 @@ button.icon-only {
     opacity: 0;
   }
 }
+
+/* ─── First-open splash (see components/ui/splash.tsx) ─────────────────── */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  transition: opacity 0.3s var(--ease);
+  /* if scripts never run, get out of the way anyway */
+  animation: splash-fallback 0s 5s forwards;
+}
+.splash svg {
+  width: min(240px, 60vw);
+  height: auto;
+  overflow: visible;
+}
+.splash path {
+  stroke-width: 0;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: splash-draw 1.6s var(--ease) both;
+}
+.splash.splash-out {
+  opacity: 0;
+  pointer-events: none;
+}
+.splash.splash-gone,
+.no-splash .splash {
+  display: none;
+}
+@keyframes splash-draw {
+  0% {
+    stroke-width: 4;
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+  }
+  60% {
+    stroke-width: 4;
+    stroke-dashoffset: 0;
+    fill-opacity: 0;
+  }
+  100% {
+    stroke-width: 0;
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+}
+@keyframes splash-fallback {
+  to {
+    visibility: hidden;
+  }
+}
+@media print {
+  .splash {
+    display: none;
+  }
+}
