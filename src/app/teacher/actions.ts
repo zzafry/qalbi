@@ -14,6 +14,7 @@ import {
   checkboxSchema,
   decisionSchema,
   levelSchema,
+  masterySchema,
   noteSchema,
   teachingSessionSchema,
 } from '@/lib/validation/records'
@@ -82,9 +83,10 @@ export async function recordActivity(_: unknown, form: FormData): Promise<Action
   const childId = idSchema.safeParse(form.get('childId'))
   const activity = activitySchema.safeParse(form.get('activity'))
   const completed = checkboxSchema.safeParse(form.get('completed'))
+  const mastery = masterySchema.safeParse(form.get('mastery'))
   const note = noteSchema.safeParse(form.get('note') ?? '')
-  if (!childId.success || !activity.success || !completed.success || !note.success) return fail()
-  return result(await saveActivity(childId.data, activity.data, completed.data, note.data))
+  if (!childId.success || !activity.success || !completed.success || !mastery.success || !note.success) return fail()
+  return result(await saveActivity(childId.data, activity.data, completed.data, mastery.data, note.data))
 }
 
 export async function recordDecision(_: unknown, form: FormData): Promise<ActionResult> {

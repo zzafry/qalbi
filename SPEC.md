@@ -6,7 +6,7 @@ Source of truth: `references/latest_sources/QALBI @ Akar Budi.docx` (the proposa
 
 ## Decisions (confirmed 2 Dec 2026)
 
-1. **Audience:** up to **30 primary school children** at Pusat Akar Budi IIUM, Batu 11. A one-day programme on **Saturday 12 Dec 2026** (§6, §7).
+1. **Audience:** **34 primary school children** (the proposal planned up to 30) at Pusat Akar Budi IIUM, Batu 11. A one-day programme on **Saturday 12 Dec 2026** (§6, §7).
 2. **Children have no devices and never log in.** The committee **projects** QALBI on a screen during teaching sessions. **Facilitators log in on their own phones** and record attendance, assessments, activity completion and decisions for their group.
 3. **Each child gets a printed Learning Passport** at the end of the day (budget §9: RM5 × 30). It carries a **QR code** that opens a read-only online copy of that child's passport, so parents can see their child's progress and practise at home with no account. The QR holds an unguessable secret link. Reprinting a passport issues a new link and the old one stops working.
 4. **No recordings.** Children's recitation is assessed live by facilitators (§5.3). QALBI stores no audio files.
@@ -102,7 +102,7 @@ Support the one-day QALBI programme and let children keep learning afterwards:
 
 **Not needed** (and so not used): file storage (no recordings), email (no notifications), a custom domain (`qqalbi.vercel.app` is free).
 
-**Database size check:** 30 children × a few dozen rows each, plus notes, is far under 1 MB of the 0.5 GB.
+**Database size check:** 34 children × a few dozen rows each, plus notes, is far under 1 MB of the 0.5 GB.
 
 ## Data model (Prisma)
 

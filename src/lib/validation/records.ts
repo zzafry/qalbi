@@ -7,6 +7,12 @@ export const noteSchema = z
   .max(500)
   .transform((v) => v || null)
 
+// A 1-10 mastery rating from the slider. Empty (not rated yet) becomes null.
+export const masterySchema = z.preprocess(
+  (v) => (v === '' || v == null ? null : v),
+  z.coerce.number().int().min(1).max(10).nullable(),
+)
+
 export const activitySchema = z.enum(['qalbi_intro', 'hearing', 'sight', 'touch', 'smell', 'group_recitation'])
 
 export const levelSchema = z.enum(['basic', 'intermediate', 'advanced'])
