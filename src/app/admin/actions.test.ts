@@ -12,9 +12,8 @@ vi.mock('@/server/data/children', () => ({ createChild: dal, setChildGroup: dal 
 vi.mock('@/server/data/content', () => ({ CONTENT_TAG: 'content', createTopic: dal, deleteTopic: dal }))
 vi.mock('@/server/data/groups', () => ({
   createGroup: dal,
-  renameGroup: dal,
+  updateGroup: dal,
   deleteGroup: dal,
-  setGroupFacilitators: dal,
 }))
 vi.mock('@/server/data/passports', () => ({ rotatePassportToken: dal }))
 vi.mock('@/server/data/privacy', () => ({ deleteChild: dal, setRetentionDate: dal, deleteAllChildren: dal }))

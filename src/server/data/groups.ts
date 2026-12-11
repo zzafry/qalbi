@@ -16,13 +16,14 @@ export async function listGroups() {
   })
 }
 
-// Replaces the group's facilitators with exactly these staff accounts.
-export async function setGroupFacilitators(id: number, userIds: string[]) {
+// Renames the group and replaces its facilitators with exactly these staff accounts, in one save.
+// Returns false when the name is taken or the group was deleted meanwhile.
+export async function updateGroup(id: number, name: string, userIds: string[]) {
   await requireAdmin()
   try {
     await db.group.update({
       where: { id },
-      data: { facilitators: { set: userIds.map((userId) => ({ id: userId })) } },
+      data: { name, facilitators: { set: userIds.map((userId) => ({ id: userId })) } },
     })
     return true
   } catch (error) {
@@ -36,17 +37,6 @@ export async function createGroup(name: string) {
   await requireAdmin()
   try {
     await db.group.create({ data: { name } })
-    return true
-  } catch (error) {
-    if (isConflict(error)) return false
-    throw error
-  }
-}
-
-export async function renameGroup(id: number, name: string) {
-  await requireAdmin()
-  try {
-    await db.group.updateMany({ where: { id }, data: { name } })
     return true
   } catch (error) {
     if (isConflict(error)) return false
