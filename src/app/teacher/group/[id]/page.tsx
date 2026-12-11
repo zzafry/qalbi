@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { UserPlus } from 'lucide-react'
+import { ChevronRight, UserPlus } from 'lucide-react'
 import { AttendanceForm } from '@/components/staff/attendance-form'
 import { StaffNav } from '@/components/staff/staff-nav'
 import { StepChips } from '@/components/staff/step-chips'
@@ -48,17 +48,28 @@ export default async function GroupPage({ params }: PageProps<'/teacher/group/[i
         </ActionForm>
       </details>
       {group.children.length === 0 && <p className="muted">{t.noChildrenInGroup}</p>}
-      {group.children.map((child) => (
-        <div key={child.id} className="card stack-sm">
-          <div className="row between">
-            <Link href={`/teacher/child/${child.id}`}>
-              <strong>{child.name}</strong>
+      {group.children.map((child) => {
+        const present = child.progress.present
+        const status = present === null ? 'unmarked' : present ? 'present' : 'absent'
+        return (
+          <article key={child.id} className={`card child-card ${status}`}>
+            <Link className="child-card-head" href={`/teacher/child/${child.id}`}>
+              <span className="child-avatar" aria-hidden>
+                {child.name.trim().charAt(0).toUpperCase()}
+              </span>
+              <span className="child-card-name">
+                <strong>{child.name}</strong>
+                <span className={`attendance-status ${status}`}>
+                  {present === null ? t.notMarked : present ? t.present : t.absent}
+                </span>
+              </span>
+              <ChevronRight size={22} aria-hidden />
             </Link>
-            <AttendanceForm childId={child.id} present={child.progress.present} t={t} />
-          </div>
-          <StepChips childId={child.id} progress={child.progress} t={t} />
-        </div>
-      ))}
+            <StepChips childId={child.id} progress={child.progress} t={t} />
+            <AttendanceForm childId={child.id} present={present} t={t} />
+          </article>
+        )
+      })}
     </main>
   )
 }
