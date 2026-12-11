@@ -1654,6 +1654,36 @@ button.danger-outline:hover,
   outline-offset: 2px;
 }
 
+/* One boxed, numbered section per activity on the teacher's child page. */
+.activity-block {
+  padding: var(--space-4);
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-left: 6px solid var(--green-700);
+  border-radius: var(--radius);
+}
+.activity-block:has(.choice input:checked) {
+  background: var(--green-50);
+}
+.activity-block-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: 1.1rem;
+}
+.activity-block-num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.95rem;
+  color: var(--white);
+  background: var(--green-700);
+  border-radius: 999px;
+}
+
 /* Teacher's 1-10 mastery slider on each activity. Faded until first dragged. */
 .mastery {
   display: grid;
