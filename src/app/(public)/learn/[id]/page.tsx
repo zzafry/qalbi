@@ -1,8 +1,11 @@
 import Link from 'next/link'
+import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import { AppBar } from '@/components/public/app-bar'
 import { AudioPlayer } from '@/components/public/audio-player'
+import { AyahText, AyahTextSkeleton } from '@/components/public/ayah-text'
 import { Notes } from '@/components/public/notes'
+import { SURAH_PREVIEW } from '@/lib/ayah-text'
 import { getStrings } from '@/lib/i18n'
 import { LEVEL_LABELS } from '@/lib/progress'
 import { notesAreEmpty } from '@/lib/notes'
@@ -35,6 +38,11 @@ export default async function TopicPage({ params }: PageProps<'/learn/[id]'>) {
             {topic.audio.map((audio) => (
               <div key={audio.id} className="stack-sm">
                 <strong>{audio.title}</strong>
+                {audio.surah && (
+                  <Suspense fallback={<AyahTextSkeleton lines={audio.ayah ? 1 : SURAH_PREVIEW} />}>
+                    <AyahText surah={audio.surah} ayah={audio.ayah} showAll={t.showAllAyahs} />
+                  </Suspense>
+                )}
                 <AudioPlayer src={audio.url} label={audio.title} t={t} />
               </div>
             ))}

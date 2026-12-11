@@ -1804,3 +1804,70 @@ td .choice {
   font-size: 0.85rem;
   color: var(--muted);
 }
+
+/* ─── Ayah text (Learn): Uthmani Arabic under each recitation and ▶ button ─ */
+.ayah-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.ayah-text {
+  display: block;
+  margin: var(--space-2) 0;
+  font-size: 1.6em;
+  line-height: 2.3;
+  color: var(--ink);
+  text-align: right;
+  direction: rtl;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+}
+.ayah-end {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7em;
+  height: 1.7em;
+  padding: 0 0.2em;
+  margin-inline-start: 0.1em;
+  font-size: 0.6em;
+  line-height: 1;
+  color: var(--green-900);
+  vertical-align: middle;
+  border: 2px solid var(--gold-500);
+  border-radius: 999px;
+  unicode-bidi: isolate;
+}
+.ayah-block .ayah-text {
+  margin: 0;
+}
+.ayah-more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font-weight: 700;
+  color: var(--green-900);
+  cursor: pointer;
+  background: var(--green-100);
+  border: 1px solid var(--green-700);
+  border-radius: 999px;
+}
+.ayah-more[open] summary {
+  margin-bottom: var(--space-2);
+}
+.ayah-skeleton {
+  display: block;
+  width: 85%;
+  height: 2.6em;
+  margin: var(--space-2) 0 var(--space-2) auto;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--green-50) 25%, var(--green-100) 50%, var(--green-50) 75%);
+  background-size: 200% 100%;
+  animation: ayah-shimmer 1.4s linear infinite;
+}
+@keyframes ayah-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}

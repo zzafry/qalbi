@@ -40,7 +40,7 @@ export async function getPublicTopic(id: number) {
       audio: {
         where: { approvedAt: { not: null } },
         orderBy: { id: 'asc' },
-        select: { id: true, title: true, url: true },
+        select: { id: true, title: true, url: true, surah: true, ayah: true },
       },
     },
   })
