@@ -68,6 +68,21 @@
     font-size: 21px;
   }
 }
+/* Phones: 20px felt oversized on a small screen, so everything (rem-based) scales down a step. */
+@media (max-width: 480px) {
+  :root {
+    font-size: 17px;
+    --tap: 48px;
+    --space-5: 20px;
+  }
+  h1 {
+    font-size: 1.55rem;
+  }
+}
+/* Amiri Quran ships one weight; a faked bold smudges the harakat in bold headings and labels. */
+:root {
+  font-synthesis-weight: none;
+}
 
 *,
 *::before,
@@ -2094,4 +2109,118 @@ button.danger-outline:hover,
 }
 .add-child[open] summary {
   margin-bottom: var(--space-3);
+}
+
+/* ─── Committee: Groups page ───────────────────────────────────────────── */
+.add-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+}
+.group-grid {
+  display: grid;
+  gap: var(--space-3);
+}
+@media (min-width: 720px) {
+  .group-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.group-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.group-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.group-card-head h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.group-card-tools {
+  flex: none;
+  gap: var(--space-2);
+}
+.group-card-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+button.icon-only {
+  width: var(--tap);
+  min-width: var(--tap);
+  padding: 0;
+  justify-content: center;
+}
+.fasi-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fasi-chips li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--green-50);
+  color: var(--green-700);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+/* Facilitator picker: tap a chip to toggle it */
+.chip-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.chip-picker legend {
+  width: 100%;
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+.chip-option {
+  position: relative;
+  width: auto;
+  flex: none;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-3);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.chip-option:has(input:checked) {
+  border-color: var(--green-700);
+  background: var(--green-700);
+  color: var(--white);
+}
+.chip-option:has(input:checked)::before {
+  content: '✓';
+  margin-right: 6px;
+}
+.chip-option:has(input:focus-visible) {
+  outline: 3px solid var(--gold-500, #d4a017);
+  outline-offset: 2px;
+}
+.group-card-actions {
+  justify-content: flex-end;
 }

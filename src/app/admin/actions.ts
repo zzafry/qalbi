@@ -12,7 +12,7 @@ import { requireAdmin } from '@/server/auth-guard'
 import { createCriterion, updateCriterion } from '@/server/data/checklist'
 import { createChild, setChildGroup } from '@/server/data/children'
 import { CONTENT_TAG, createTopic, deleteTopic } from '@/server/data/content'
-import { createGroup, deleteGroup, renameGroup, setGroupFacilitators } from '@/server/data/groups'
+import { createGroup, deleteGroup, updateGroup } from '@/server/data/groups'
 import { rotatePassportToken } from '@/server/data/passports'
 import { deleteAllChildren, deleteChild, setRetentionDate } from '@/server/data/privacy'
 import { createStaff, deleteStaff, setStaffPassword } from '@/server/data/staff'
@@ -37,12 +37,14 @@ export async function addGroup(_: unknown, form: FormData): Promise<ActionResult
   return (await createGroup(parsed.data.name)) ? done() : fail('nameTaken')
 }
 
-export async function editGroup(_: unknown, form: FormData): Promise<ActionResult> {
+// One save for the group card: its name and its facilitators.
+export async function saveGroup(_: unknown, form: FormData): Promise<ActionResult> {
   await requireAdmin()
   const id = idSchema.safeParse(form.get('id'))
   const parsed = groupSchema.safeParse({ name: form.get('name') })
-  if (!id.success || !parsed.success) return fail('invalidInput')
-  return (await renameGroup(id.data, parsed.data.name)) ? done() : fail('nameTaken')
+  const userIds = userIdsSchema.safeParse(form.getAll('userId'))
+  if (!id.success || !parsed.success || !userIds.success) return fail('invalidInput')
+  return (await updateGroup(id.data, parsed.data.name, userIds.data)) ? done() : fail('nameTaken')
 }
 
 export async function removeGroup(_: unknown, form: FormData): Promise<ActionResult> {
@@ -70,14 +72,6 @@ export async function moveChild(_: unknown, form: FormData): Promise<ActionResul
   const parsed = childGroupSchema.safeParse({ id: form.get('id'), groupId: form.get('groupId') })
   if (!parsed.success) return fail('invalidInput')
   return (await setChildGroup(parsed.data.id, parsed.data.groupId)) ? done() : fail('invalidInput')
-}
-
-export async function assignFacilitators(_: unknown, form: FormData): Promise<ActionResult> {
-  await requireAdmin()
-  const id = idSchema.safeParse(form.get('id'))
-  const userIds = userIdsSchema.safeParse(form.getAll('userId'))
-  if (!id.success || !userIds.success) return fail('invalidInput')
-  return (await setGroupFacilitators(id.data, userIds.data)) ? done() : fail('invalidInput')
 }
 
 export async function addStaff(_: unknown, form: FormData): Promise<ActionResult> {
