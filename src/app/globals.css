@@ -2749,3 +2749,61 @@ button.icon-only {
   border-radius: 999px;
   cursor: pointer;
 }
+
+/* Tap-to-answer options under a deck card (Blind Mouse): three big buttons, right turns green, a wrong pick red. */
+.deck-choices {
+  display: grid;
+  gap: var(--space-2);
+}
+@media (min-width: 720px) {
+  .deck-choices {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.deck-choices button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  font-weight: 700;
+  color: var(--green-900);
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.deck-choices button:hover:not(:disabled) {
+  border-color: var(--green-700);
+  background: var(--green-50);
+}
+.deck-choices button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.deck-choices button[data-state] {
+  opacity: 1;
+}
+.deck-choices button[data-state='right'] {
+  color: var(--white);
+  background: var(--green-700);
+  border-color: var(--green-700);
+}
+.deck-choices button[data-state='wrong'] {
+  color: var(--danger);
+  background: var(--danger-100);
+  border-color: var(--danger);
+}
+.deck-verdict {
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+.deck-verdict.right {
+  color: var(--green-700);
+}
+.deck-verdict.wrong {
+  color: var(--danger);
+}

@@ -1,11 +1,21 @@
 'use client'
 
-import { ChevronLeft, ChevronRight, Eye, EyeOff } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Eye, EyeOff, X } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { AyahArea } from '@/components/public/ayah-area'
 
-type Card = { front: React.ReactNode; back: React.ReactNode }
-type Labels = { showAnswer: string; hideAnswer: string; next: string; previous: string }
+// `choices`: tap-to-answer options under the question; picking one marks it right or wrong and shows the answer.
+type Choice = { label: string; correct: boolean }
+type Card = { front: React.ReactNode; back: React.ReactNode; choices?: Choice[] }
+type Labels = {
+  showAnswer: string
+  hideAnswer: string
+  next: string
+  previous: string
+  chooseAnswer?: string
+  answerRight?: string
+  answerWrong?: string
+}
 // When given, the cards are numbered sets and the top-right corner lets you jump straight to any set.
 type SetLabels = { set: string; choose: string }
 
@@ -14,11 +24,13 @@ type SetLabels = { set: string; choose: string }
 export function CardDeck({ cards, labels, sets }: { cards: Card[]; labels: Labels; sets?: SetLabels }) {
   const [index, setIndex] = useState(0)
   const [revealed, setRevealed] = useState(false)
+  const [picked, setPicked] = useState<number | null>(null)
 
   const go = useCallback(
     (step: number) => {
       setIndex((i) => Math.min(cards.length - 1, Math.max(0, i + step)))
       setRevealed(false)
+      setPicked(null)
     },
     [cards.length],
   )
@@ -26,6 +38,7 @@ export function CardDeck({ cards, labels, sets }: { cards: Card[]; labels: Label
   function jump(to: number) {
     setIndex(to)
     setRevealed(false)
+    setPicked(null)
   }
 
   useEffect(() => {
@@ -62,6 +75,35 @@ export function CardDeck({ cards, labels, sets }: { cards: Card[]; labels: Label
             </p>
           )}
           {card.front}
+          {card.choices && (
+            <div className="deck-choices" role="group" aria-label={labels.chooseAnswer}>
+              {card.choices.map((choice, i) => {
+                const state =
+                  picked === null ? undefined : choice.correct ? 'right' : i === picked ? 'wrong' : undefined
+                return (
+                  <button
+                    key={choice.label}
+                    type="button"
+                    data-state={state}
+                    disabled={picked !== null}
+                    onClick={() => {
+                      setPicked(i)
+                      setRevealed(true)
+                    }}
+                  >
+                    {state === 'right' && <Check aria-hidden />}
+                    {state === 'wrong' && <X aria-hidden />}
+                    {choice.label}
+                  </button>
+                )
+              })}
+            </div>
+          )}
+          {picked !== null && card.choices && (
+            <p className={card.choices[picked].correct ? 'deck-verdict right' : 'deck-verdict wrong'} role="status">
+              {card.choices[picked].correct ? labels.answerRight : labels.answerWrong}
+            </p>
+          )}
           {revealed && <div className="deck-answer stack-sm">{card.back}</div>}
         </div>
       </AyahArea>
