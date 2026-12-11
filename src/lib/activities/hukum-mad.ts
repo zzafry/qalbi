@@ -38,6 +38,9 @@ const lin = (letter: string, before: string): Text =>
 const ALIF: Text = { ms: 'alif', en: 'alif' }
 const WAU: Text = { ms: 'wau', en: 'wau' }
 
+/** Every answer a card can have: the options the Blind Mouse choices are drawn from. */
+export const HUKUM_MAD_TYPES: Text[] = [ASLI, MUTTASIL, MUNFASIL, ARIDH, LIN]
+
 export const HUKUM_MAD_CARDS: AyahCard[] = [
   {
     ref: '82:3',

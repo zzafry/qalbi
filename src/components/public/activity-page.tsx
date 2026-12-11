@@ -2,7 +2,8 @@ import Link from 'next/link'
 import { AppBar } from '@/components/public/app-bar'
 import { CardDeck } from '@/components/public/card-deck'
 import { highlightFocus } from '@/lib/activities/highlight'
-import type { AyahCard } from '@/lib/activities/types'
+import { threeChoices } from '@/lib/activities/choices'
+import type { AyahCard, Text } from '@/lib/activities/types'
 import { getStrings } from '@/lib/i18n'
 import type { Level } from '@/lib/progress'
 import { LEVEL_LABELS } from '@/lib/progress'
@@ -10,7 +11,7 @@ import { parseRef, refLabel } from '@/lib/quran'
 import type { Lang, Strings } from '@/lib/strings'
 import { getAyahLines } from '@/server/quran-text'
 
-type Card = { front: React.ReactNode; back: React.ReactNode }
+type Card = { front: React.ReactNode; back: React.ReactNode; choices?: { label: string; correct: boolean }[] }
 
 /** The frame shared by the four activity pages: back link, level badge, title, prompt and the card deck. */
 export async function ActivityPage({
@@ -42,7 +43,15 @@ export async function ActivityPage({
         </div>
         <CardDeck
           cards={await cards(t, lang)}
-          labels={{ showAnswer: t.showAnswer, hideAnswer: t.hideAnswer, next: t.nextCard, previous: t.previousCard }}
+          labels={{
+            showAnswer: t.showAnswer,
+            hideAnswer: t.hideAnswer,
+            next: t.nextCard,
+            previous: t.previousCard,
+            chooseAnswer: t.chooseAnswer,
+            answerRight: t.answerRight,
+            answerWrong: t.answerWrong,
+          }}
           sets={sets ? { set: t.cardSet, choose: t.chooseSet } : undefined}
         />
       </main>
@@ -50,13 +59,19 @@ export async function ActivityPage({
   )
 }
 
-/** Cards for an ayah deck: the ayah (from quran.com) with the focus marked and a ▶ button; the answer on the back. */
-export async function ayahCards(cards: AyahCard[], lang: Lang): Promise<Card[]> {
+/**
+ * Cards for an ayah deck: the ayah (from quran.com) with the focus marked and a ▶ button; the answer on the back.
+ * With `choicesFrom`, each card also gets three tap-to-answer options.
+ */
+export async function ayahCards(cards: AyahCard[], lang: Lang, choicesFrom?: Text[]): Promise<Card[]> {
   return Promise.all(
-    cards.map(async (card) => {
+    cards.map(async (card, i) => {
       const ref = parseRef(card.ref)!
       const line = (await getAyahLines(ref.surah, ref.ayah))?.[0]
       return {
+        choices:
+          choicesFrom &&
+          threeChoices(card.answer, choicesFrom, i).map((c) => ({ label: c.label[lang], correct: c.correct })),
         front: (
           <div className="stack">
             <p className="focus-word" dir="rtl" lang="ar">
