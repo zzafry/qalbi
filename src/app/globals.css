@@ -233,15 +233,10 @@ strong {
   color: var(--green-900);
   text-decoration: none;
 }
-/* The قلبي logo; the word QALBI beside it hides on small phones so the bar's buttons fit. */
+/* The قلبي logo is the brand; the link's aria-label gives it its name. */
 .brand-logo {
   width: auto;
-  height: 36px;
-}
-@media (max-width: 420px) {
-  .brand-name {
-    display: none;
-  }
+  height: 40px;
 }
 .app-bar-actions {
   display: flex;

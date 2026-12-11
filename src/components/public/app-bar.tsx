@@ -21,7 +21,6 @@ export async function AppBar() {
           priority
           unoptimized
         />
-        <span className="brand-name">{t.appName}</span>
       </Link>
       <div className="app-bar-actions">
         <form action={switchLanguage}>
