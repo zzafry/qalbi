@@ -3157,6 +3157,10 @@ button.icon-only {
   .rich li.example .ayah-row > button[data-ayah] {
     order: 1;
   }
+  /* Room between ▶ and the big short word, whose marks above the letters reach up. */
+  .rich li.example > strong {
+    margin-top: var(--space-5);
+  }
   .rich li.example .example-why {
     font-size: min(1.05rem, 4.3vw);
     white-space: nowrap;
