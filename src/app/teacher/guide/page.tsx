@@ -7,5 +7,14 @@ export const metadata = { title: 'Panduan guru' }
 
 export default async function TeacherGuide() {
   const [user, { lang, t }] = await Promise.all([requireTeacher(), getStrings()])
-  return <GuidePage title={t.teacherGuide} steps={TEACHER_GUIDE} lang={lang} t={t} isAdmin={user.role === 'admin'} />
+  return (
+    <GuidePage
+      back={{ href: '/teacher', label: t.myGroups }}
+      title={t.teacherGuide}
+      steps={TEACHER_GUIDE}
+      lang={lang}
+      t={t}
+      isAdmin={user.role === 'admin'}
+    />
+  )
 }

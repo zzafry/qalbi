@@ -11,7 +11,9 @@ export function GuidePage({
   lang,
   t,
   isAdmin,
+  back,
 }: {
+  back: { href: string; label: string }
   title: string
   steps: GuideStep[]
   lang: Lang
@@ -21,6 +23,9 @@ export function GuidePage({
   return (
     <main className="page stack">
       <StaffNav t={t} isAdmin={isAdmin} />
+      <Link className="back" href={back.href}>
+        ← {back.label}
+      </Link>
       <div className="row between">
         <h1>{title}</h1>
         <LanguageButton label={t.switchLanguage} />
