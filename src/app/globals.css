@@ -2296,7 +2296,7 @@ button.icon-only {
   justify-content: flex-end;
 }
 
-/* Home: "how Qalbi works" as a picture (not links): learn → play → passport, repeated per level. */
+/* Home: "how Qalbi works" as a picture (not links): learn → play → passport. */
 .how-it-works {
   padding: var(--space-4);
   background: var(--white);
@@ -2378,15 +2378,6 @@ button.icon-only {
   color: var(--level);
   background: var(--white);
   border-radius: 999px;
-}
-.flow-repeat {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  margin: 0;
-  color: var(--gold-700);
 }
 /* Phones: the three boxes stack and the arrows point down. */
 @media (max-width: 719px) {
