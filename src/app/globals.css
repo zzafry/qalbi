@@ -2992,10 +2992,15 @@ button.icon-only {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-1);
-  margin: var(--space-5) 0;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-6) 0;
   text-align: center;
   list-style: none;
+}
+/* Space and a soft line between examples, so each one reads on its own. */
+.rich:not(.editor-surface) li.example + li.example {
+  border-top: 1px dashed var(--line);
 }
 .rich li.example .ayah-row {
   display: flex;
@@ -3007,9 +3012,15 @@ button.icon-only {
 .rich li.example .ayah-row .ayah-text {
   margin: 0;
 }
+/* The short word and its reason are the main thing to look at: bigger than the full ayah (1.6em). */
 .rich li.example > strong {
   display: block;
-  font-size: 1.5em;
+  font-size: 2.6em;
+  line-height: 1.7;
+}
+.rich li.example .example-why {
+  font-size: 1.35em;
+  font-weight: 600;
 }
 .rich li.example > strong u {
   text-decoration-color: var(--gold-500);

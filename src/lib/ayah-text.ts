@@ -91,7 +91,7 @@ export function withAyahText(html: string, texts: Map<string, AyahLine> | 'loadi
     new RegExp(`${EXAMPLE.source}|${AYAH_BUTTON.source}`, 'g'),
     (match: string, word?: string, reason?: string, button?: string, ref?: string, loneRef?: string) =>
       button && ref
-        ? `<li class="example"><span class="ayah-row">${button}${ayahFor(ref, word)}</span><strong>${word}</strong>${reason}</li>`
+        ? `<li class="example"><span class="ayah-row">${button}${ayahFor(ref, word)}</span><strong>${word}</strong>${reason?.trim() ? `<span class="example-why">${reason.trim()}</span>` : ''}</li>`
         : `${match}${ayahFor(loneRef!)}`,
   )
 }
