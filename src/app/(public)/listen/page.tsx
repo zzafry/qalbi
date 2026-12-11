@@ -3,7 +3,7 @@ import { AudioPlayer } from '@/components/public/audio-player'
 import { getStrings } from '@/lib/i18n'
 import { getPublicAudio } from '@/server/data/content'
 
-// SPEC U3: approved model audio grouped by topic.
+// SPEC U3: model audio grouped by topic.
 export default async function ListenPage() {
   const [topics, { t, lang }] = await Promise.all([getPublicAudio(), getStrings()])
   return (

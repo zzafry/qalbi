@@ -26,7 +26,7 @@ import {
   saveFeedback,
   setAttendance,
 } from '@/server/data/facilitation'
-import { addAudio, approveAudio, approveTopic, CONTENT_TAG, deleteAudio, updateTopic } from '@/server/data/content'
+import { addAudio, CONTENT_TAG, deleteAudio, updateTopic } from '@/server/data/content'
 import { createLogbookEntry, deleteLogbookEntry } from '@/server/data/logbook'
 
 const booleanSchema = z.enum(['true', 'false']).transform((v) => v === 'true')
@@ -141,16 +141,6 @@ export async function saveTopic(_: unknown, form: FormData): Promise<ActionResul
   return contentChanged()
 }
 
-export async function approveTopicContent(_: unknown, form: FormData): Promise<ActionResult> {
-  await requireTeacher()
-  const id = idSchema.safeParse(form.get('id'))
-  if (!id.success) return fail()
-  const outcome = await approveTopic(id.data)
-  if (outcome === 'ownEdit') return fail('ownEdit')
-  if (outcome === 'empty') return fail('emptyNotes')
-  return contentChanged()
-}
-
 export async function addTopicAudio(_: unknown, form: FormData): Promise<ActionResult> {
   await requireTeacher()
   const parsed = audioSchema.safeParse({
@@ -160,14 +150,6 @@ export async function addTopicAudio(_: unknown, form: FormData): Promise<ActionR
   })
   if (!parsed.success) return fail()
   await addAudio(parsed.data.topicId, parsed.data.surah, parsed.data.ayah)
-  return contentChanged()
-}
-
-export async function approveTopicAudio(_: unknown, form: FormData): Promise<ActionResult> {
-  await requireTeacher()
-  const id = idSchema.safeParse(form.get('id'))
-  if (!id.success) return fail()
-  if ((await approveAudio(id.data)) === 'ownEdit') return fail('ownEdit')
   return contentChanged()
 }
 

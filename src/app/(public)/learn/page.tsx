@@ -4,7 +4,7 @@ import { getStrings } from '@/lib/i18n'
 import { LEVEL_LABELS, LEVELS } from '@/lib/progress'
 import { getPublicTopics } from '@/server/data/content'
 
-// SPEC U2: approved topics by level. Nothing is locked.
+// SPEC U2: topics by level. Nothing is locked.
 export default async function LearnPage() {
   const [topics, { t, lang }] = await Promise.all([getPublicTopics(), getStrings()])
   return (

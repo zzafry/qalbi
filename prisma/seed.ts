@@ -22,7 +22,7 @@ const CHECKLIST = [
 
 async function main() {
   // Loads the module's topics (SPEC Open Question 1), matched by titleMs. A topic nobody has touched (no teacher edit,
-  // not approved, no audio, no logbook entry) is brought up to date; a missing one is added. A touched topic is
+  // no audio, no logbook entry) is brought up to date; a missing one is added. A touched topic is
   // skipped, so this is safe on production and nothing a teacher wrote is ever replaced. Running it again changes nothing.
   const topics = await db.topic.findMany({
     select: {
@@ -33,7 +33,6 @@ async function main() {
       notesEn: true,
       surahRange: true,
       lastEditedById: true,
-      approvedAt: true,
       _count: { select: { audio: true, logbookEntries: true } },
     },
   })
@@ -46,7 +45,7 @@ async function main() {
     if (!found) {
       await db.topic.create({ data: { ...topic, position: pos } })
       counts.added++
-    } else if (found.lastEditedById || found.approvedAt || found._count.audio || found._count.logbookEntries) {
+    } else if (found.lastEditedById || found._count.audio || found._count.logbookEntries) {
       skipped.push(topic.titleMs)
     } else if (
       found.titleEn === topic.titleEn &&
@@ -64,7 +63,7 @@ async function main() {
   console.log(
     `Module topics: ${counts.added} added, ${counts.updated} updated, ${counts.unchanged} unchanged, ${skipped.length} skipped`,
   )
-  if (skipped.length) console.log(`Skipped (a teacher edited, approved or used them): ${skipped.join(', ')}`)
+  if (skipped.length) console.log(`Skipped (a teacher edited or used them): ${skipped.join(', ')}`)
 
   if ((await db.checklistCriterion.count()) === 0) {
     await db.checklistCriterion.createMany({

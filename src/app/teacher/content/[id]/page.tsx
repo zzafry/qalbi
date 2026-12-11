@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ApprovalBadge } from '@/components/content/approval-badge'
 import { AudioAdder } from '@/components/content/audio-adder'
 import { RichTextEditor } from '@/components/content/rich-text-editor'
 import { AudioPlayer } from '@/components/public/audio-player'
@@ -8,15 +7,13 @@ import { StaffNav } from '@/components/staff/staff-nav'
 import { ActionForm } from '@/components/ui/action-form'
 import { ConfirmButton } from '@/components/ui/confirm-button'
 import { SubmitButton } from '@/components/ui/submit-button'
-import { canApprove } from '@/lib/content'
 import { getStrings } from '@/lib/i18n'
-import { notesAreEmpty } from '@/lib/notes'
 import { firstSurahIn } from '@/lib/quran'
 import { hasRole } from '@/lib/roles'
 import { idSchema } from '@/lib/validation/children'
 import { requireTeacher } from '@/server/auth-guard'
 import { getTopicForEditing } from '@/server/data/content'
-import { approveTopicAudio, approveTopicContent, removeTopicAudio, saveTopic } from '../../actions'
+import { removeTopicAudio, saveTopic } from '../../actions'
 
 export default async function TopicEditPage({ params }: PageProps<'/teacher/content/[id]'>) {
   const id = idSchema.safeParse((await params).id)
@@ -25,7 +22,6 @@ export default async function TopicEditPage({ params }: PageProps<'/teacher/cont
   if (!topic) notFound()
   const { t, lang } = await getStrings()
   const isAdmin = hasRole(user.role, 'admin')
-  const status = topic.approvedAt ? 'approved' : notesAreEmpty(topic.notesMs) ? 'empty' : 'pending'
   const startSurah = firstSurahIn(topic.surahRange) ?? 1
   return (
     <main className="page stack">
@@ -35,28 +31,11 @@ export default async function TopicEditPage({ params }: PageProps<'/teacher/cont
       </Link>
       <h1>{lang === 'en' ? topic.titleEn : topic.titleMs}</h1>
 
-      <section className="card stack-sm">
-        <ApprovalBadge status={status} t={t} />
-        {topic.lastEditedBy && (
-          <span className="muted small">
-            {t.lastEditedBy}: {topic.lastEditedBy.name}
-          </span>
-        )}
-        {topic.approvedBy && (
-          <span className="muted small">
-            {t.approvedBy}: {topic.approvedBy.name}
-          </span>
-        )}
-        {status === 'pending' &&
-          (canApprove(topic, user.id) ? (
-            <ActionForm action={approveTopicContent}>
-              <input type="hidden" name="id" value={topic.id} />
-              <SubmitButton pendingLabel={t.approving}>{t.approve}</SubmitButton>
-            </ActionForm>
-          ) : (
-            <p className="hint">{t.ownEdit}</p>
-          ))}
-      </section>
+      {topic.lastEditedBy && (
+        <p className="muted small">
+          {t.lastEditedBy}: {topic.lastEditedBy.name}
+        </p>
+      )}
 
       <ActionForm action={saveTopic} className="card stack-sm">
         <input type="hidden" name="id" value={topic.id} />
@@ -96,7 +75,6 @@ export default async function TopicEditPage({ params }: PageProps<'/teacher/cont
           <div key={audio.id} className="stack-sm">
             <AudioPlayer src={audio.url} label={audio.title} t={t} />
             <span className="row">
-              <ApprovalBadge status={audio.approvedAt ? 'approved' : 'pending'} t={t} />
               {audio.lastEditedBy && (
                 <span className="muted small">
                   {t.lastEditedBy}: {audio.lastEditedBy.name}
@@ -104,14 +82,6 @@ export default async function TopicEditPage({ params }: PageProps<'/teacher/cont
               )}
             </span>
             <div className="row">
-              {canApprove(audio, user.id) && (
-                <ActionForm action={approveTopicAudio}>
-                  <input type="hidden" name="id" value={audio.id} />
-                  <SubmitButton className="pill" pendingLabel={t.approving}>
-                    {t.approve}
-                  </SubmitButton>
-                </ActionForm>
-              )}
               <ActionForm action={removeTopicAudio}>
                 <input type="hidden" name="id" value={audio.id} />
                 <ConfirmButton message={t.deleteAudioConfirm} confirmLabel={t.delete} cancelLabel={t.cancel}>
