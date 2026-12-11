@@ -4,3 +4,8 @@ allowBuilds:
   '@prisma/engines': false
   esbuild: false
   prisma: false
+
+# Security pin: effect <= 3.22.0 has a ReDoS (Dependabot alert 4). It only comes in through @prisma/config;
+# drop this once Prisma ships with a fixed version.
+overrides:
+  effect: ^3.22.1
