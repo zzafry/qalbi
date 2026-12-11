@@ -2732,27 +2732,20 @@ button.icon-only {
   border-color: #a12a2a;
 }
 
-/* Set picker in the deck's top-right corner (e.g. Mystery Makhraj): small pills, the current set filled. */
+/* Set picker in the deck's top-right corner (e.g. Mystery Makhraj): a compact dropdown. */
 .deck-sets {
   display: flex;
-  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--space-2);
 }
-.deck-sets button {
+.deck-sets select {
   width: auto;
-  min-height: 40px;
-  padding: 0 var(--space-4);
-  font-size: 0.85rem;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-5) var(--space-2) var(--space-4);
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--green-900);
-  background: var(--white);
-  border: 2px solid var(--line);
+  background-color: var(--green-50);
+  border: 2px solid var(--green-700);
   border-radius: 999px;
-  box-shadow: none;
-}
-.deck-sets button[aria-pressed='true'] {
-  color: var(--white);
-  background: var(--green-700);
-  border-color: var(--green-700);
+  cursor: pointer;
 }

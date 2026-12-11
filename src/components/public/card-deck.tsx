@@ -47,12 +47,14 @@ export function CardDeck({ cards, labels, sets }: { cards: Card[]; labels: Label
       <AyahArea>
         <div className="deck-card stack" aria-live="polite">
           {sets ? (
-            <div className="deck-sets" role="group" aria-label={sets.choose}>
-              {cards.map((_, i) => (
-                <button key={i} type="button" aria-pressed={i === index} onClick={() => jump(i)}>
-                  {sets.set} {i + 1}
-                </button>
-              ))}
+            <div className="deck-sets">
+              <select aria-label={sets.choose} value={index} onChange={(e) => jump(Number(e.target.value))}>
+                {cards.map((_, i) => (
+                  <option key={i} value={i}>
+                    {sets.set} {i + 1} / {cards.length}
+                  </option>
+                ))}
+              </select>
             </div>
           ) : (
             <p className="deck-count">
