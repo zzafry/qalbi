@@ -2462,6 +2462,8 @@ button.icon-only {
   display: grid;
   place-items: center;
   min-height: 70dvh;
+  /* hidden for the first 0.4s (SHOW_AFTER in brand-loader.tsx), so a fast load never flashes it */
+  animation: loader-appear 0s 0.4s both;
 }
 .brand-loader svg {
   width: min(220px, 55vw);
@@ -2565,4 +2567,12 @@ button.icon-only {
   z-index: 100;
   min-height: 0;
   background: var(--cream);
+}
+@keyframes loader-appear {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
 }
