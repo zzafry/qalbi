@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'QALBI',
-    short_name: 'QALBI',
+    name: 'Qalbi',
+    short_name: 'Qalbi',
     description: "Teman Al-Qur'an Digital",
     start_url: '/',
     display: 'standalone',
