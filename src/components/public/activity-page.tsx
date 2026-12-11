@@ -20,6 +20,7 @@ export async function ActivityPage({
   hint,
   cards,
   sets = false,
+  shuffle = false,
 }: {
   level: Level
   title: keyof Strings
@@ -27,6 +28,8 @@ export async function ActivityPage({
   cards: (t: Strings, lang: Lang) => Promise<Card[]> | Card[]
   /** Number the cards as sets with a set picker in the corner. */
   sets?: boolean
+  /** Show the cards in a random order on each visit. */
+  shuffle?: boolean
 }) {
   const { t, lang } = await getStrings()
   return (
@@ -53,6 +56,7 @@ export async function ActivityPage({
             answerWrong: t.answerWrong,
           }}
           sets={sets ? { set: t.cardSet, choose: t.chooseSet } : undefined}
+          shuffle={shuffle}
         />
       </main>
     </>
