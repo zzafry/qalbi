@@ -1,4 +1,4 @@
-import { Users } from 'lucide-react'
+import { BookOpen, Users } from 'lucide-react'
 import Link from 'next/link'
 import { AccountCard } from '@/components/staff/account-card'
 import { StaffNav } from '@/components/staff/staff-nav'
@@ -39,6 +39,10 @@ export default async function TeacherHome() {
         <h1>{t.myGroups}</h1>
         <LanguageButton label={t.switchLanguage} />
       </div>
+      <Link className="card list-item" href="/teacher/guide">
+        <BookOpen aria-hidden />
+        <strong className="grow">{t.teacherGuide}</strong>
+      </Link>
       {mine.length === 0 && <p className="muted">{t.noMyGroups}</p>}
       <GroupList groups={mine} label={t.childCount} />
 

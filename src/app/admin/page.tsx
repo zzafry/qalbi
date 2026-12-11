@@ -1,4 +1,14 @@
-import { Baby, ChartColumn, ChevronRight, IdCard, ListChecks, Printer, ShieldCheck, UsersRound } from 'lucide-react'
+import {
+  Baby,
+  BookOpen,
+  ChartColumn,
+  ChevronRight,
+  IdCard,
+  ListChecks,
+  Printer,
+  ShieldCheck,
+  UsersRound,
+} from 'lucide-react'
 import Link from 'next/link'
 import { AccountCard } from '@/components/staff/account-card'
 import { StaffNav } from '@/components/staff/staff-nav'
@@ -11,6 +21,7 @@ export default async function AdminHome() {
   const user = await requireAdmin()
   const { t } = await getStrings()
   const links = [
+    { href: '/admin/guide', label: t.adminGuide, icon: BookOpen },
     { href: '/admin/children', label: t.children, icon: Baby },
     { href: '/admin/groups', label: t.groups, icon: UsersRound },
     { href: '/admin/staff', label: t.staff, icon: IdCard },
