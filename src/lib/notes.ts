@@ -44,7 +44,7 @@ export const notesAreEmpty = (html: string) => !html.replace(/<[^>]*>/g, '').tri
 /** The text of the first heading written in Arabic (a hukum's Arabic name), or null when there is none. */
 export function arabicHeading(html: string): string | null {
   for (const [, inner] of html.matchAll(/<h[23][^>]*>(.*?)<\/h[23]>/g)) {
-    const text = inner.replace(/<[^>]*>/g, '').trim()
+    const text = sanitizeHtml(inner, { allowedTags: [], allowedAttributes: {} }).trim()
     if (/[؀-ۿ]/.test(text) && !/[A-Za-z]/.test(text)) return text
   }
   return null
