@@ -142,7 +142,7 @@ question and answer key.
 
 **Tasks** (one list, done in order; whoever is free takes the next unticked one)
 
-- [ ] 6.1 **Module content into the topics** (`prisma/module-content.ts`, `prisma/seed.ts`):
+- [x] 6.1 **Module content into the topics** (`prisma/module-content.ts`, `prisma/seed.ts`):
   - Replace every `EXAMPLE` placeholder with the module's examples. Each example gets a ▶ button
     (`<button type="button" data-ayah="93:10">`), so look up its `surah:ayah` in the phase's surahs.
   - Fill `notesEn` from the ENG module (today English falls back to Malay).
