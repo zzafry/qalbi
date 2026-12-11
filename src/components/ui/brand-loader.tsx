@@ -1,5 +1,8 @@
 import { LOGO_PATHS, LOGO_VIEWBOX } from './logo-paths'
 
+// Seconds before the loader appears: a fast load finishes first and never flashes it.
+const SHOW_AFTER = 0.4
+
 type Props = { label?: string; overlay?: boolean }
 
 // Loading screen: the logo's outline draws itself, then fills with its colours, and loops while the page loads.
@@ -23,7 +26,7 @@ export function BrandLoader({ label = 'Memuatkan…', overlay = false }: Props) 
             stroke={path.fill}
             fillRule="evenodd"
             pathLength={1}
-            style={{ animationDelay: `${i * 0.12}s` }}
+            style={{ animationDelay: `${SHOW_AFTER + i * 0.12}s` }}
           />
         ))}
       </svg>
