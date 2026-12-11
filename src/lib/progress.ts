@@ -42,10 +42,13 @@ export type ChildProgress = {
 
 type StringKey = keyof Strings
 
-// The day's steps in order (SPEC T1). `section` is the anchor on the child page.
-const STEPS: { label: StringKey; section: string; done: (p: ChildProgress) => boolean }[] = [
-  { label: 'stepPresent', section: 'attendance', done: (p) => p.present === true },
-  { label: 'stepPre', section: 'pre', done: (p) => p.assessments.includes('pre') },
+export type Stage = 'start' | 'activities' | 'end'
+
+// The day's steps in order (SPEC T1), grouped into the start, the activities and the end of the day. `section` is the
+// anchor on the child page.
+const STEPS: { label: StringKey; section: string; stage: Stage; done: (p: ChildProgress) => boolean }[] = [
+  { label: 'stepPresent', section: 'attendance', stage: 'start', done: (p) => p.present === true },
+  { label: 'stepPre', section: 'pre', stage: 'start', done: (p) => p.assessments.includes('pre') },
   ...(
     [
       ['stepIntro', 'qalbi_intro'],
@@ -58,13 +61,19 @@ const STEPS: { label: StringKey; section: string; done: (p: ChildProgress) => bo
   ).map(([label, activity]) => ({
     label,
     section: 'activities',
+    stage: (activity === 'qalbi_intro' ? 'start' : 'activities') as Stage,
     done: (p: ChildProgress) => p.completedActivities.includes(activity),
   })),
-  { label: 'stepPost', section: 'post', done: (p) => p.assessments.includes('post') },
-  { label: 'stepDecisions', section: 'decisions', done: (p) => LEVELS.every((l) => p.decisionLevels.includes(l)) },
-  { label: 'stepFeedback', section: 'feedback', done: (p) => p.hasFeedback },
+  { label: 'stepPost', section: 'post', stage: 'end', done: (p) => p.assessments.includes('post') },
+  {
+    label: 'stepDecisions',
+    section: 'decisions',
+    stage: 'end',
+    done: (p) => LEVELS.every((l) => p.decisionLevels.includes(l)),
+  },
+  { label: 'stepFeedback', section: 'feedback', stage: 'end', done: (p) => p.hasFeedback },
 ]
 
 export function childSteps(progress: ChildProgress) {
-  return STEPS.map(({ label, section, done }) => ({ label, section, done: done(progress) }))
+  return STEPS.map(({ label, section, stage, done }) => ({ label, section, stage, done: done(progress) }))
 }
