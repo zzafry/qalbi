@@ -2971,3 +2971,54 @@ button.icon-only {
 .topic-nav strong {
   overflow-wrap: anywhere;
 }
+
+/* Topic title with the hukum's Arabic name beside it. */
+.topic-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+}
+.topic-title-ar {
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--green-700);
+}
+
+/* An example: the full ayah with ▶ beside it (at the ayah's end), the example word underlined in it; then the short
+   word with its hukum letters underlined, and the reason. */
+.rich:not(.editor-surface) li.example {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-5) 0;
+  text-align: center;
+  list-style: none;
+}
+.rich li.example .ayah-row {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-3);
+}
+.rich li.example .ayah-row .ayah-text {
+  margin: 0;
+}
+.rich li.example > strong {
+  display: block;
+  font-size: 1.5em;
+}
+.rich li.example > strong u {
+  text-decoration-color: var(--gold-500);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
+}
+.ayah-hukum {
+  text-decoration: underline;
+  text-decoration-color: var(--gold-500);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.45em;
+}
