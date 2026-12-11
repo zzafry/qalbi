@@ -1,6 +1,6 @@
 import 'server-only'
 import { cacheTag } from 'next/cache'
-import { cleanNotes } from '@/lib/notes'
+import { arabicHeading, cleanNotes } from '@/lib/notes'
 import type { Level } from '@/lib/progress'
 import { alafasyUrl, refLabel } from '@/lib/quran'
 import { requireAdmin, requireTeacher } from '@/server/auth-guard'
@@ -16,10 +16,12 @@ const topicOrder = [{ level: 'asc' as const }, { position: 'asc' as const }]
 export async function getPublicTopics() {
   'use cache'
   cacheTag(CONTENT_TAG)
-  return db.topic.findMany({
+  const topics = await db.topic.findMany({
     orderBy: topicOrder,
-    select: { id: true, level: true, titleMs: true, titleEn: true, surahRange: true },
+    select: { id: true, level: true, titleMs: true, titleEn: true, surahRange: true, notesMs: true },
   })
+  // The list shows each hukum's Arabic name (its notes' Arabic heading), not the whole notes.
+  return topics.map(({ notesMs, ...topic }) => ({ ...topic, titleAr: arabicHeading(notesMs) }))
 }
 
 export async function getPublicTopic(id: number) {

@@ -1716,6 +1716,117 @@ td .choice {
   text-decoration: none;
 }
 
+/* ─── Learn: topic list ───────────────────────────────────────────────── */
+.learn-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-5);
+  background: linear-gradient(135deg, var(--green-50), var(--gold-100));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.learn-hero > :not(.learn-hero-ar) {
+  position: relative;
+  margin: 0;
+}
+/* A large faded تَجْوِيد behind the title, so the header doesn't feel bare. */
+.learn-hero-ar {
+  position: absolute;
+  right: var(--space-5);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(3.5rem, 12vw, 7rem);
+  line-height: 1;
+  color: var(--gold-500);
+  opacity: 0.22;
+  pointer-events: none;
+  user-select: none;
+}
+.learn-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.learn-level-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.learn-level-head h2 {
+  margin: 0;
+  color: var(--level);
+}
+.learn-level-head .grow {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.learn-level-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--level);
+  color: var(--white);
+  font-weight: 700;
+}
+.learn-grid {
+  display: grid;
+  gap: var(--space-3);
+}
+@media (min-width: 720px) {
+  .learn-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.card.topic-card {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  text-align: start;
+}
+.topic-card .grow {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.topic-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--level-soft);
+  color: var(--level);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.topic-ar {
+  flex: none;
+  max-width: 40%;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--level);
+  text-align: end;
+}
+@media (hover: hover) {
+  a.card.topic-card:hover {
+    border-color: var(--level);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.08);
+  }
+}
+
 /* ─── Levels and projector (public pages) ──────────────────────────────── */
 .level-basic {
   --level: var(--color-basic);

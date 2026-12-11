@@ -340,6 +340,7 @@ export const MODULE_TOPICS: ModuleTopic[] = [
     titleEn: 'Introduction to Mad, and Mad Asli',
     surahRange: PHASE_2,
     notesMs:
+      '<h2>مَدّ أَصْلِيّ</h2>' +
       p('Maksud mad', 'bacaan panjang atau memanjangkan suara pada sesuatu bacaan.') +
       p('3 huruf mad', 'ي و ا') +
       '<p>Mad terbahagi kepada 2: Mad Asli dan Mad Far’i.</p>' +
@@ -349,6 +350,7 @@ export const MODULE_TOPICS: ModuleTopic[] = [
       '<p><strong>Berlaku apabila:</strong></p>' +
       madAsliCases('ms'),
     notesEn:
+      '<h2>مَدّ أَصْلِيّ</h2>' +
       p('Meaning of mad', 'to lengthen or stretch the sound when reciting.') +
       p('The 3 mad letters', 'Alif (ا), Wau (و), Ya’ (ي)') +
       '<p>Mad has two main kinds: Mad Asli (natural) and Mad Far’i (secondary).</p>' +
@@ -364,11 +366,13 @@ export const MODULE_TOPICS: ModuleTopic[] = [
     titleEn: 'Mad Wajib Muttasil (connected)',
     surahRange: PHASE_2,
     notesMs:
+      '<h2>مَدّ وَاجِب مُتَّصِل</h2>' +
       p('Maksud', 'muttasil bermaksud bersambung atau berantai.') +
       p('Berlaku apabila', 'salah satu huruf mad bertemu dengan huruf hamzah (ء) dalam satu perkataan.') +
       p('Cara bacaan', 'dibaca panjang 4, 5 atau 6 harakat.') +
       muttasil.ms,
     notesEn:
+      '<h2>مَدّ وَاجِب مُتَّصِل</h2>' +
       p('Meaning', 'muttasil means connected or joined together.') +
       p('When', 'a mad letter is followed by a Hamzah (ء) within the same word.') +
       p('How to read', 'stretch the sound for 4, 5 or 6 counts (harakat).') +
@@ -380,11 +384,13 @@ export const MODULE_TOPICS: ModuleTopic[] = [
     titleEn: 'Mad Jaiz Munfasil (separated)',
     surahRange: PHASE_2,
     notesMs:
+      '<h2>مَدّ جَائِز مُنْفَصِل</h2>' +
       p('Maksud', 'munfasil bermaksud berpisah.') +
       p('Berlaku apabila', 'salah satu huruf mad bertemu dengan huruf hamzah (ء) dalam 2 perkataan berlainan.') +
       p('Cara bacaan', 'dibaca panjang 4 atau 5 harakat.') +
       munfasil.ms,
     notesEn:
+      '<h2>مَدّ جَائِز مُنْفَصِل</h2>' +
       p('Meaning', 'munfasil means separate or disconnected.') +
       p('When', 'a mad letter at the end of a word is followed by a Hamzah (ء) at the start of the next word.') +
       p('How to read', 'stretch the sound for 4 or 5 counts (harakat).') +
@@ -396,6 +402,7 @@ export const MODULE_TOPICS: ModuleTopic[] = [
     titleEn: 'Mad ‘Aridh Lissukun (stopping on a sukun)',
     surahRange: PHASE_2,
     notesMs:
+      '<h2>مَدّ عَارِض لِلسُّكُون</h2>' +
       p('Maksud', 'mad yang mendatang kerana sukun.') +
       p(
         'Berlaku apabila',
@@ -404,6 +411,7 @@ export const MODULE_TOPICS: ModuleTopic[] = [
       p('Cara bacaan', 'dibaca panjang 2, 4 atau 6 harakat.') +
       aridh.ms,
     notesEn:
+      '<h2>مَدّ عَارِض لِلسُّكُون</h2>' +
       p('Meaning', 'a temporary mad caused by a sukun.') +
       p(
         'When',
@@ -418,6 +426,7 @@ export const MODULE_TOPICS: ModuleTopic[] = [
     titleEn: 'Mad Lin (soft)',
     surahRange: PHASE_2,
     notesMs:
+      '<h2>مَدّ لِين</h2>' +
       p('Maksud', 'lembut.') +
       p(
         'Berlaku apabila',
@@ -426,6 +435,7 @@ export const MODULE_TOPICS: ModuleTopic[] = [
       p('Cara bacaan', 'dibaca panjang 2, 4 atau 6 harakat ketika waqaf.') +
       madLin.ms,
     notesEn:
+      '<h2>مَدّ لِين</h2>' +
       p('Meaning', 'soft or gentle.') +
       p(
         'When',
@@ -442,15 +452,19 @@ export const MODULE_TOPICS: ModuleTopic[] = [
     titleEn: 'Introduction to Qalqalah',
     surahRange: PHASE_3,
     notesMs:
+      '<h2>قَلْقَلَة</h2>' +
       p(
         'Maksud',
         'lantunan atau detakan bunyi yang dipantulkan apabila huruf qalqalah bertanda sukun atau berbaris ketika diwaqafkan bacaan padanya',
-      ) + p('5 huruf qalqalah', 'ق، ط، ب، ج، د'),
+      ) +
+      p('5 huruf qalqalah', 'ق، ط، ب، ج، د'),
     notesEn:
+      '<h2>قَلْقَلَة</h2>' +
       p(
         'Meaning',
         'a bouncing or echoing sound, when a qalqalah letter has a sukun or becomes sukun because we stop (waqaf) on it.',
-      ) + p('The 5 qalqalah letters', 'ق، ط، ب، ج، د'),
+      ) +
+      p('The 5 qalqalah letters', 'ق، ط، ب، ج، د'),
   },
   {
     level: 'advanced',
@@ -458,10 +472,12 @@ export const MODULE_TOPICS: ModuleTopic[] = [
     titleEn: 'Qalqalah Sughra (small bounce)',
     surahRange: PHASE_3,
     notesMs:
+      '<h2>قَلْقَلَة صُغْرَى</h2>' +
       p('Maksud', 'sughra bermaksud kecil, merujuk kepada lantunan yang paling rendah atau kecil.') +
       p('Berlaku apabila', 'huruf qalqalah bertanda sukun berada di pertengahan kalimah atau bacaan.') +
       sughra.ms,
     notesEn:
+      '<h2>قَلْقَلَة صُغْرَى</h2>' +
       p('Meaning', 'sughra means small: the softest, lightest bounce.') +
       p('When', 'a qalqalah letter has a sukun in the middle of a word or during continuous recitation.') +
       sughra.en,
@@ -472,6 +488,7 @@ export const MODULE_TOPICS: ModuleTopic[] = [
     titleEn: 'Qalqalah Kubra (medium bounce)',
     surahRange: PHASE_3,
     notesMs:
+      '<h2>قَلْقَلَة كُبْرَى</h2>' +
       p('Maksud', 'kubra bermaksud besar, merujuk kepada lantunan yang sederhana kuat.') +
       p(
         'Berlaku apabila',
@@ -480,6 +497,7 @@ export const MODULE_TOPICS: ModuleTopic[] = [
       ARIDH_SUKUN_MS +
       kubra.ms,
     notesEn:
+      '<h2>قَلْقَلَة كُبْرَى</h2>' +
       p('Meaning', 'kubra means big: a stronger bounce.') +
       p('When', 'we stop (waqaf) on a qalqalah letter at the end of a word, and the letter has no shaddah (ّ).') +
       ARIDH_SUKUN_EN +
@@ -491,6 +509,7 @@ export const MODULE_TOPICS: ModuleTopic[] = [
     titleEn: 'Qalqalah Akbar (biggest bounce)',
     surahRange: PHASE_3,
     notesMs:
+      '<h2>قَلْقَلَة أَكْبَر</h2>' +
       p('Maksud', 'akbar bermaksud paling besar, merujuk kepada lantunan yang paling kuat.') +
       p(
         'Berlaku apabila',
@@ -499,6 +518,7 @@ export const MODULE_TOPICS: ModuleTopic[] = [
       ARIDH_SUKUN_MS +
       akbar.ms,
     notesEn:
+      '<h2>قَلْقَلَة أَكْبَر</h2>' +
       p('Meaning', 'akbar means greatest: the strongest bounce.') +
       p('When', 'we stop (waqaf) on a qalqalah letter at the end of a word, and the letter has a shaddah (ّ).') +
       ARIDH_SUKUN_EN +

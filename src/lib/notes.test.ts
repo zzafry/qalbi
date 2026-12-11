@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('server-only', () => ({}))
-const { cleanNotes, notesAreEmpty } = await import('@/lib/notes')
+const { arabicHeading, cleanNotes, notesAreEmpty } = await import('@/lib/notes')
 const { plainToHtml } = await import('@/lib/notes-format')
 
 describe('topic notes', () => {
@@ -31,5 +31,11 @@ describe('topic notes', () => {
   it('treats an editor with no text as empty', () => {
     expect(notesAreEmpty('<p></p>')).toBe(true)
     expect(notesAreEmpty('<p>ا</p>')).toBe(false)
+  })
+
+  it('finds the Arabic name heading for the topic list', () => {
+    expect(arabicHeading('<h2>Mad Asli</h2><h3>إِظْهَارٌ</h3><h2>قَلْقَلَة</h2>')).toBe('إِظْهَارٌ')
+    expect(arabicHeading('<h2>Intro</h2><p>نْ</p>')).toBeNull()
+    expect(arabicHeading('<h3>Huruf alif (ا) sukun</h3>')).toBeNull()
   })
 })
