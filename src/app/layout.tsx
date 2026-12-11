@@ -26,9 +26,9 @@ const arabic = localFont({
 })
 
 export const metadata: Metadata = {
-  title: 'QALBI',
+  title: 'Qalbi',
   description: "Teman Al-Qur'an Digital",
-  appleWebApp: { capable: true, title: 'QALBI', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'Qalbi', statusBarStyle: 'default' },
 }
 
 // viewportFit lets the tab bar sit above the iPhone home indicator; zoom stays allowed.
