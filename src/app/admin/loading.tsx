@@ -1,10 +1,6 @@
-import { LoaderCircle } from 'lucide-react'
+import { BrandLoader } from '@/components/ui/brand-loader'
 
-// Shows at once while the session and data load, so moving between staff pages feels instant.
+// Shows at once while the page loads: the logo draws itself, then fills with colour.
 export default function Loading() {
-  return (
-    <main className="page center" aria-busy>
-      <LoaderCircle size={40} className="spin" aria-hidden />
-    </main>
-  )
+  return <BrandLoader />
 }
