@@ -1,12 +1,13 @@
 import { recordActivity } from '@/app/teacher/actions'
 import { ActionForm } from '@/components/ui/action-form'
+import { MasterySlider } from '@/components/staff/mastery-slider'
 import { SubmitButton } from '@/components/ui/submit-button'
 import { ACTIVITIES, ACTIVITY_LABELS, type Activity } from '@/lib/progress'
 import type { Strings } from '@/lib/strings'
 
-type Saved = { activity: Activity; completed: boolean; note: string | null }
+type Saved = { activity: Activity; completed: boolean; mastery: number | null; note: string | null }
 
-// One small form per activity (SPEC T4): a tick and an optional observation.
+// One small form per activity (SPEC T4): a tick, a 1-10 mastery slider and an optional observation.
 export function ActivityForms({ childId, saved, t }: { childId: number; saved: Saved[]; t: Strings }) {
   return (
     <section id="activities" className="card stack">
@@ -21,6 +22,7 @@ export function ActivityForms({ childId, saved, t }: { childId: number; saved: S
               <input type="checkbox" name="completed" defaultChecked={record?.completed} />
               {t[ACTIVITY_LABELS[activity]]}
             </label>
+            <MasterySlider saved={record?.mastery ?? null} label={t.mastery} notRated={t.notRated} />
             <div className="row">
               <label className="grow">
                 <span className="visually-hidden">{t.observation}</span>

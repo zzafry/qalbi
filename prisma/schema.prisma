@@ -233,6 +233,8 @@ model ActivityRecord {
   child     Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
   activity  Activity
   completed Boolean
+  // The teacher's mastery rating, 1 (just starting) to 10 (fully mastered). Null until rated.
+  mastery   Int?
   note      String?
   teacherId String?
   teacher   User?    @relation(fields: [teacherId], references: [id], onDelete: SetNull)

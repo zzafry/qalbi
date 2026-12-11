@@ -1654,6 +1654,37 @@ button.danger-outline:hover,
   outline-offset: 2px;
 }
 
+/* Teacher's 1-10 mastery slider on each activity. Faded until first dragged. */
+.mastery {
+  display: grid;
+  gap: var(--space-1);
+}
+.mastery-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+.mastery-head output {
+  color: var(--green-700);
+}
+.mastery input[type='range'] {
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--green-700);
+  cursor: pointer;
+}
+.mastery input[data-unset] {
+  opacity: 0.45;
+}
+.mastery-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--muted, inherit);
+}
+
 /* Hover only where a real pointer hovers; on phones a tapped button would otherwise stay highlighted. */
 @media (hover: hover) {
   button:not(:disabled):hover,

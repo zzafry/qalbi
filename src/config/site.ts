@@ -1,2 +1,2 @@
-// Up to 30 children, subject to school and venue capacity (proposal, Targeted Participants). Shown, not enforced.
-export const TARGET_CHILDREN = 30
+// 34 children take part (the proposal planned up to 30). Shown, not enforced.
+export const TARGET_CHILDREN = 34

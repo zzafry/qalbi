@@ -12,7 +12,7 @@ import { isConflict } from './prisma-errors'
 const progressSelect = {
   attendance: { select: { present: true } },
   assessments: { select: { kind: true } },
-  activities: { select: { activity: true, completed: true, note: true } },
+  activities: { select: { activity: true, completed: true, mastery: true, note: true } },
   decisions: { select: { level: true } },
   feedback: { select: { submittedAt: true } },
 } satisfies Prisma.ChildSelect
@@ -134,12 +134,18 @@ export function saveAssessment(childId: number, kind: 'pre' | 'post', scores: Sc
   )
 }
 
-export function saveActivity(childId: number, activity: Activity, completed: boolean, note: string | null) {
+export function saveActivity(
+  childId: number,
+  activity: Activity,
+  completed: boolean,
+  mastery: number | null,
+  note: string | null,
+) {
   return save((teacherId) =>
     db.activityRecord.upsert({
       where: { childId_activity: { childId, activity } },
-      create: { childId, activity, completed, note, teacherId },
-      update: { completed, note, teacherId },
+      create: { childId, activity, completed, mastery, note, teacherId },
+      update: { completed, mastery, note, teacherId },
     }),
   )
 }
