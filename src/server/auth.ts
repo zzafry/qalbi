@@ -15,5 +15,8 @@ export const auth = betterAuth({
   user: {
     additionalFields: { role: { type: ['teacher', 'admin'], required: true, defaultValue: 'teacher', input: false } },
   },
+  // Keep the session in a signed cookie for 5 minutes, so staff pages skip a database lookup on every request.
+  // Trade-off: a removed account or changed role takes up to 5 minutes to apply on a device that was signed in.
+  session: { cookieCache: { enabled: true, maxAge: 5 * 60 } },
   plugins: [nextCookies()], // must stay last
 })

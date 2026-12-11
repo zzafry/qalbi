@@ -39,7 +39,7 @@ export async function createStaff({ name, email, role, password }: StaffInput) {
   }
 }
 
-// Also logs them out everywhere, so an old password stops working at once.
+// Also logs them out everywhere (within 5 minutes: the session cookie cache in auth.ts), so an old password stops working.
 export async function setStaffPassword(userId: string, password: string) {
   await requireAdmin()
   const hash = await hashPassword(password)
