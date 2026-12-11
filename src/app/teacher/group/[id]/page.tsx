@@ -12,6 +12,7 @@ import { idSchema } from '@/lib/validation/children'
 import { requireTeacher } from '@/server/auth-guard'
 import { getGroupChildren } from '@/server/data/facilitation'
 import { registerChild } from '../../actions'
+import { BackLink } from '@/components/ui/back-link'
 
 // /teacher/group/none lists the children who have no group yet.
 export default async function GroupPage({ params }: PageProps<'/teacher/group/[id]'>) {
@@ -24,6 +25,7 @@ export default async function GroupPage({ params }: PageProps<'/teacher/group/[i
   return (
     <main className="page stack">
       <StaffNav t={t} isAdmin={user.role === 'admin'} />
+      <BackLink href="/teacher" label={t.myGroups} />
       <h1>{group.name ?? t.childrenNoGroup}</h1>
       <details className="card add-child">
         <summary>

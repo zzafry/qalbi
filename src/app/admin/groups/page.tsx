@@ -6,6 +6,7 @@ import { getStrings } from '@/lib/i18n'
 import { listGroups } from '@/server/data/groups'
 import { listStaff } from '@/server/data/staff'
 import { addGroup } from '../actions'
+import { BackLink } from '@/components/ui/back-link'
 
 export default async function GroupsPage() {
   const [groups, staff] = await Promise.all([listGroups(), listStaff()])
@@ -15,6 +16,7 @@ export default async function GroupsPage() {
   return (
     <main className="page stack">
       <StaffNav t={t} isAdmin />
+      <BackLink href="/admin" label={t.committee} />
       <h1>{t.groups}</h1>
 
       <ActionForm action={addGroup} className="card add-group">

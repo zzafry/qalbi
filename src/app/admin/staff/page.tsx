@@ -6,6 +6,7 @@ import { getStrings } from '@/lib/i18n'
 import { requireAdmin } from '@/server/auth-guard'
 import { listStaff } from '@/server/data/staff'
 import { addStaff, changeStaffPassword, removeStaff } from '../actions'
+import { BackLink } from '@/components/ui/back-link'
 
 export default async function StaffPage() {
   const [me, staff] = await Promise.all([requireAdmin(), listStaff()])
@@ -13,6 +14,7 @@ export default async function StaffPage() {
   return (
     <main className="page stack">
       <StaffNav t={t} isAdmin />
+      <BackLink href="/admin" label={t.committee} />
       <h1>{t.staff}</h1>
 
       <ActionForm action={addStaff} className="card stack-sm">

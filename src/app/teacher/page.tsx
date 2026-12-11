@@ -6,6 +6,7 @@ import { LanguageButton } from '@/components/ui/language-button'
 import { getStrings } from '@/lib/i18n'
 import { requireTeacher } from '@/server/auth-guard'
 import { listGroupsForTeacher } from '@/server/data/facilitation'
+import { BackLink } from '@/components/ui/back-link'
 
 type GroupLink = { id: number; name: string; _count: { children: number } }
 
@@ -35,6 +36,7 @@ export default async function TeacherHome() {
   return (
     <main className="page stack">
       <StaffNav t={t} isAdmin={user.role === 'admin'} />
+      <BackLink href="/" label={t.home} />
       <div className="row between">
         <h1>{t.myGroups}</h1>
         <LanguageButton label={t.switchLanguage} />

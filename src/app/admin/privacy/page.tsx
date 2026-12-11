@@ -7,6 +7,7 @@ import { getStrings } from '@/lib/i18n'
 import { canBulkDelete } from '@/lib/retention'
 import { getPrivacyStatus } from '@/server/data/privacy'
 import { removeAllChildren, saveRetentionDate } from '../actions'
+import { BackLink } from '@/components/ui/back-link'
 
 // SPEC A6: the bulk delete on the retention date (Open Question 4). Deleting one child is on the Children page.
 export default async function PrivacyPage() {
@@ -15,6 +16,7 @@ export default async function PrivacyPage() {
   return (
     <main className="page stack">
       <StaffNav t={t} isAdmin />
+      <BackLink href="/admin" label={t.committee} />
       <h1>{t.privacy}</h1>
       <p className="lead">
         <strong>{children}</strong> {t.childrenStored}

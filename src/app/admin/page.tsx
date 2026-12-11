@@ -15,6 +15,7 @@ import { StaffNav } from '@/components/staff/staff-nav'
 import { LanguageButton } from '@/components/ui/language-button'
 import { getStrings } from '@/lib/i18n'
 import { requireAdmin } from '@/server/auth-guard'
+import { BackLink } from '@/components/ui/back-link'
 
 // The committee menu, opened from the Committee tab. Listed in the order the committee works: before the day, then after.
 export default async function AdminHome() {
@@ -33,6 +34,7 @@ export default async function AdminHome() {
   return (
     <main className="page stack">
       <StaffNav t={t} isAdmin />
+      <BackLink href="/teacher" label={t.myGroups} />
       <div className="row between">
         <h1>{t.committee}</h1>
         <LanguageButton label={t.switchLanguage} />

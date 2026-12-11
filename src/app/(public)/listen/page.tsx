@@ -2,6 +2,7 @@ import { AppBar } from '@/components/public/app-bar'
 import { AudioPlayer } from '@/components/public/audio-player'
 import { getStrings } from '@/lib/i18n'
 import { getPublicAudio } from '@/server/data/content'
+import { BackLink } from '@/components/ui/back-link'
 
 // SPEC U3: model audio grouped by topic.
 export default async function ListenPage() {
@@ -10,6 +11,7 @@ export default async function ListenPage() {
     <>
       <AppBar />
       <main className="page stack projector">
+        <BackLink href="/" label={t.home} />
         <h1>{t.listen}</h1>
         <p className="lead muted">{t.listenHint}</p>
         {topics.length === 0 && <p className="lead muted">{t.contentComingSoon}</p>}

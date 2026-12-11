@@ -11,6 +11,7 @@ import { hasRole } from '@/lib/roles'
 import { requireTeacher } from '@/server/auth-guard'
 import { listTopicsForEditing } from '@/server/data/content'
 import { addTopic, removeTopic } from '../../admin/actions'
+import { BackLink } from '@/components/ui/back-link'
 
 // SPEC T7: every topic. Open one to edit notes or add audio; changes show publicly at once.
 export default async function ContentPage() {
@@ -20,6 +21,7 @@ export default async function ContentPage() {
   return (
     <main className="page stack">
       <StaffNav t={t} isAdmin={isAdmin} />
+      <BackLink href="/teacher" label={t.myGroups} />
       <h1>{t.content}</h1>
       <p className="hint">{t.editHint}</p>
       {LEVELS.map((level) => (
