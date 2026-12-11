@@ -3111,11 +3111,66 @@ button.icon-only {
   width: 32px;
   background: var(--gold-500);
 }
+/* Phones: the example gets the full width; ‹ dots › sit in one row under it; ▶ goes under the ayah; the reason
+   fits on one line; the gold lines stay unbroken and sit below the marks under the letters (kasrah, tanwin). */
 @media (max-width: 599px) {
+  .example-slider {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'example example example'
+      'prev dots next';
+    row-gap: var(--space-3);
+    padding: var(--space-3);
+  }
+  .example-slider > ul {
+    grid-area: example;
+  }
+  .example-slider > .slider-arrow:first-of-type {
+    grid-area: prev;
+  }
+  .example-slider > .slider-arrow:last-of-type {
+    grid-area: next;
+  }
+  .example-slider > .slider-dots {
+    grid-area: dots;
+    grid-column: auto;
+  }
   .slider-arrow {
     width: 44px;
     height: 44px;
     font-size: 2rem;
+  }
+  .slider-dots button {
+    width: 32px;
+  }
+  .slider-dots button::before {
+    width: 10px;
+    height: 10px;
+  }
+  .slider-dots button[aria-current]::before {
+    width: 22px;
+  }
+  .rich li.example .ayah-row {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .rich li.example .ayah-row > button[data-ayah] {
+    order: 1;
+  }
+  .rich li.example .example-why {
+    font-size: min(1.05rem, 4.3vw);
+    white-space: nowrap;
+  }
+  .ayah-hukum,
+  .rich li.example > strong u {
+    text-decoration-skip-ink: none;
+  }
+  /* Below the kasrah and tanwin marks (the short word is bigger, so a smaller share of its size is enough). */
+  .ayah-hukum {
+    text-underline-offset: 0.75em;
+  }
+  .rich li.example > strong u {
+    text-underline-offset: 0.5em;
   }
 }
 @media print {
