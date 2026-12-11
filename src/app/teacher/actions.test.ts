@@ -21,6 +21,7 @@ vi.mock('@/server/data/content', () => ({
   addAudio: dal,
   deleteAudio: dal,
 }))
+vi.mock('@/server/data/children', () => ({ createChild: dal }))
 vi.mock('@/server/data/logbook', () => ({ createLogbookEntry: dal, deleteLogbookEntry: dal }))
 const actions = await import('./actions')
 
@@ -47,6 +48,10 @@ for (const [key, value] of Object.entries({
   feedbackEnjoy: '3',
   feedbackGames: '2',
   feedbackLearnMore: '1',
+  name: 'Aisyah',
+  guardianName: 'Ahmad',
+  consentDate: '2026-12-01',
+  groupId: '1',
 }))
   form.set(key, value)
 
