@@ -2897,6 +2897,30 @@ button.icon-only {
   background: #b91c1c;
   border-color: #b91c1c;
 }
+/* The revealed answer in the same colour as its box. */
+.deck-answer .answer-tone {
+  align-self: flex-start;
+  padding: var(--space-1) var(--space-4);
+  color: var(--white);
+  border-radius: 999px;
+}
+.deck-answer .answer-tone[data-tone='green'] {
+  background: #15803d;
+}
+.deck-answer .answer-tone[data-tone='blue'] {
+  background: #1d4ed8;
+}
+.deck-answer .answer-tone[data-tone='red'] {
+  background: #b91c1c;
+}
+.deck-answer:has(.answer-tone[data-tone='blue']) {
+  background: #eef2ff;
+  border-left-color: #1d4ed8;
+}
+.deck-answer:has(.answer-tone[data-tone='red']) {
+  background: #fef2f2;
+  border-left-color: #b91c1c;
+}
 .deck-choices.toned button:hover:not(:disabled) {
   filter: brightness(1.1);
 }

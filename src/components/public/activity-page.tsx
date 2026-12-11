@@ -77,6 +77,8 @@ export async function ayahCards(
   return Promise.all(
     cards.map(async (card, i) => {
       const ref = parseRef(card.ref)!
+      // With colours, the revealed answer wears its box's colour (e.g. Qalqalah Sughra is green).
+      const tone = tones?.[choicesFrom?.findIndex((c) => c.ms === card.answer.ms) ?? -1]
       const line = (await getAyahLines(ref.surah, ref.ayah))?.[0]
       return {
         choices:
@@ -105,7 +107,9 @@ export async function ayahCards(
         ),
         back: (
           <>
-            <h2>{card.answer[lang]}</h2>
+            <h2 className={tone ? 'answer-tone' : undefined} data-tone={tone}>
+              {card.answer[lang]}
+            </h2>
             <ul className="stack-sm">
               {card.details.map((d) => (
                 <li key={d.ms}>{d[lang]}</li>
