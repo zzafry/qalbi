@@ -14,7 +14,7 @@ Blocked:
 
 - [ ] One task from `tasks/plan.md` (ticked there), ideally under about 400 changed lines
 - [ ] `pnpm check` and `pnpm build` pass
-- [ ] Tested on the preview link (staff pages on a phone at 360px, Learn/Listen on a big screen)
+- [ ] Tested locally with `pnpm dev` (staff pages on a phone at 360px, Learn/Listen on a big screen). Merging deploys straight to the live site
 - [ ] New text is in `src/lib/strings.ts` in both `ms` and `en`
 - [ ] New pure logic in `src/lib/` has a unit test; a new Server Action is covered by the access tests
 - [ ] Schema change? The migration is in this PR

@@ -79,9 +79,17 @@ service, or a free tier that asks for a card, needs approval first.
 
 - The free compute scales to zero after a few idle minutes. The first request after that
   takes a moment longer. That's expected, so don't add a keep-alive.
-- Branches: `production` is the live database, and `preview` is shared by all Vercel preview
-  deploys. Each developer uses their own Neon project or branch locally. Never point local
-  dev at `production`.
+- Neon holds **only the live database** (`production`). There's no preview database: Vercel
+  builds only `main` (`vercel.json` skips every other branch). Never point local dev at
+  `production`.
+
+**Test locally first.** Merging to `main` deploys straight to the live site, and there are no
+preview links. Before you open or merge a PR:
+
+1. Run the app on your own Postgres (`localhost`, see `CONTRIBUTING.md`) with `pnpm dev`, and
+   click through every screen you changed, on a 360px phone view too.
+2. `pnpm check && pnpm build` pass.
+3. Say in the PR what you tested locally. Never merge something you haven't run.
 
 **TypeScript 6** — TS 7 is out, but `typescript-eslint` doesn't support it yet. Stay on 6.0.x.
 
