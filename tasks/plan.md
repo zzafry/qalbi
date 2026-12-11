@@ -110,9 +110,84 @@ Everything else depends on this. One PR per task.
 - [ ] 5.3 **Sat 12 Dec:** one person on standby for QALBI issues. Print all passports after the post-assessment (about 5:45 pm). Bring a backup laptop and printer.
 - [ ] 5.4 **After the day:** export reports and CSV for CCAP, post-mortem, and change all staff passwords or delete staff accounts that aren't needed.
 
+## Step 6: Module examples and the four activity pages (11 Dec, before the day)
+
+Source: the `QALBI_DEV` folder on Zafri's Google Drive (11 Dec): the module in MY and ENG, now with examples and a
+Makhraj section, and one file per activity. The activities slot into the programme flow (`QALBI @ Akar Budi.docx`
+§5.2) unchanged, so the existing activity ticks, labels, passport and reports stay as they are:
+
+| Slot (flow §5.2)                | Level        | Activity file                                          | Projector page             |
+| ------------------------------- | ------------ | ------------------------------------------------------ | -------------------------- |
+| Hearing: Listener and Reciter   | Basic        | `MODULE QALBI PHASE 1 Activity 1 (RECITER & LISTENER)` | `/play/reciter` (new)      |
+| Sight: Tajweed GO – Blind Mouse | Intermediate | `Phase2 Activity 2_Hukum_Mad.pdf`                      | `/play/blind-mouse` (fill) |
+| Touch: Mystery Makhraj          | Advanced     | `Activity 3 makhrajQALBI`                              | `/play/makhraj` (new)      |
+| Smell: Scent to Sifat           | Advanced     | `Activity_4_Qalqalah`                                  | `/play/qalqalah` (new)     |
+
+**How each activity page works:** the committee projects it. One card at a time, big Arabic, a ▶ button where the
+card is an ayah, and a large **Tunjuk jawapan / Show answer** button. Next and Back step through the cards; the
+card number shows as "3 / 10". Nothing is saved and nobody logs in: facilitators still tick completion on their
+phones. The physical games (blindfold mouse, textured letters, scents) happen in the room; the page is the shared
+question and answer key.
+
+**Rules for all of 6.x**
+
+- Content is data in `src/lib/activities/*.ts` (pure, typed, no DB, no migration). One test file checks every
+  `surah:ayah` with `isValidRef` and that every card has an answer.
+- **Arabic is copied from the Drive `.docx` files**, never from the Activity 2 PDF (its text extracts reversed and
+  broken). For Activity 2, copy each ayah from quran.com by its reference.
+- Every card that is Qur'an text carries a real `surah:ayah`. If a reference can't be confirmed, leave the card
+  out with a `TODO(content)`; don't guess.
+- Strings in `src/lib/strings.ts` (MS + EN). Projector sizes from `globals.css` (`.projector`). Arabic in Amiri
+  Quran, `dir="rtl"`.
+
+**Tasks** (one list, done in order; whoever is free takes the next unticked one)
+
+- [ ] 6.1 **Module content into the topics** (`prisma/module-content.ts`, `prisma/seed.ts`):
+  - Replace every `EXAMPLE` placeholder with the module's examples. Each example gets a ▶ button
+    (`<button type="button" data-ayah="93:10">`), so look up its `surah:ayah` in the phase's surahs.
+  - Fill `notesEn` from the ENG module (today English falls back to Malay).
+  - Mad Lin: add the huruf lin wording from the ENG module ("وْ or يْ, preceded by a Fathah").
+  - New topic **Makhraj al-Huruf** (advanced, `surahRange` "Surah al-Takwir – Surah 'Abasa", flow §5.1) with the
+    5 places: Al-Jauf, Al-Halq (3 rows), Al-Lisan (18 letters), Asy-Syafatain (2 kinds), Al-Khaisyum.
+  - Seed: today it only loads when **every** topic is untouched. Change it to update **each** untouched topic by
+    `titleMs` (no `lastEditedById`, not approved, no audio) and add missing topics, so it can run on production
+    without overwriting anything the ustaz edited. Log which topics it skipped.
+  - Done when: `pnpm db:seed` on a fresh local DB shows all 16 topics with examples in both languages, and running
+    it again changes nothing.
+- [ ] 6.2 **Card deck component** `src/components/public/card-deck.tsx` (client): cards in, one shown, Next / Back,
+      "n / total", Show answer (hidden again on Next), keyboard ← → and Space for the projector clicker, 44px+ buttons.
+      Plus the `/play` index page (4 big buttons, one per activity, with the slot name and level badge) and a third
+      button **Aktiviti / Activities** on Home.
+- [ ] 6.3 **Hearing: `/play/reciter`** (`src/lib/activities/reciter.ts`). 10 cards. Card: surah name + ayah, the
+      ayah in Arabic with ▶. Answer: the hukum, the reason (_sebab_) and how to read it (_cara bacaan_).
+      References: 114:4, 113:5, 112:4, 111:1, 107:4, 104:4, 103:2, 99:7, 93:4, 61:4.
+- [ ] 6.4 **Sight: `/play/blind-mouse`** (`src/lib/activities/hukum-mad.ts`). Replace "coming soon" with 15 cards.
+      Card: the ayah with the part to look at highlighted (`<mark>`), and ▶. Answer: the mad, the harakat count and
+      the reason. References (the PDF's columns slip from row 10; these are checked): 82:3, 83:11, 82:4, 82:1, 82:16,
+      83:23, 83:7, 83:8, 83:32, 82:6, 82:10, 83:21, 106:1, 106:3, 106:4. The game's own rules are still with the games
+      team; this deck is the question set either way.
+- [ ] 6.5 **Touch: `/play/makhraj`** (`src/lib/activities/makhraj.ts`). 5 cards, one per SET: 6 big letters.
+      Answer: a 5-column table (Al-Jauf, Al-Halq, Al-Lisan, Asy-Syafatan, Al-Khaisyum) exactly as in the file. On a
+      phone-narrow screen the table stacks into rows.
+- [ ] 6.6 **Smell: `/play/qalqalah`** (`src/lib/activities/qalqalah.ts`). 15 word cards. Answer: Sughra, Kubra or
+      Akbar with a one-line reason. References to confirm while building: 78:6, 78:8, 78:12, 78:14, 78:19, 79:9, 79:17,
+      84:16, 84:17, 84:18, 84:19, 85:1, 78:39, 111:1, 2:189.
+- [ ] 6.7 **SPEC + seed on production** (after 6.1–6.6 are merged): SPEC U4 and the schedule table point at the
+      four pages; then run the seed against production once
+      (`DATABASE_URL='<prod pooled>' DATABASE_URL_UNPOOLED='<prod direct>' pnpm db:seed`, from a network that allows
+      port 5432) and approve the topics under **Content**.
+
+**Content to confirm with the ustaz** (build as written; these stay `TODO(content)` comments next to the data)
+
+1. Activity 4 lists ٱلْمُعْصِرَٰتِ (78:14) as Sughra, but it has no qalqalah letter with sukun.
+2. Activity 4 lists ٱذْهَبْ (79:17) as Kubra; read on without stopping it's Sughra.
+3. Activity 3 puts some letters in two places (ن in Lisan and Khaisyum, و in Jauf and Syafatan, ي in Jauf and
+   Lisan). The page shows the table as given.
+4. Ikhfa' says 15 letters but lists 13 (ط and ظ missing), in both MY and ENG.
+
 ## After 12 Dec
 
-- [ ] Blind Mouse game logic, once the rules are confirmed (Open Question 3).
+- [ ] Blind Mouse game logic (board, mouse, scoring), once the rules are confirmed (Open Question 3). Step 6.4 gives it the question cards.
 - [ ] Final module content (Open Questions 1 and 8).
 - [ ] Retention delete on the agreed date (Open Question 4).
 - [ ] Monthly: merge Dependabot PRs and check the free-tier usage on Neon and Vercel.
