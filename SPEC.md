@@ -100,7 +100,7 @@ Support the one-day QALBI programme and let children keep learning afterwards:
 | Model audio     | Links to EveryAyah and mp3quran                                          | Free, not stored by us                                                                                                                    |
 | CI and security | GitHub Actions, Dependabot, secret scanning with push protection, CodeQL | Free and unlimited on public repos                                                                                                        |
 
-**Not needed** (and so not used): file storage (no recordings), email (no notifications), a custom domain (`qalbi-eight.vercel.app` is free).
+**Not needed** (and so not used): file storage (no recordings), email (no notifications), a custom domain (`qqalbi.vercel.app` is free).
 
 **Database size check:** 30 children × a few dozen rows each, plus notes, is far under 1 MB of the 0.5 GB.
 
