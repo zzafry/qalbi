@@ -1,4 +1,4 @@
-// Touch: Mystery Makhraj (Advanced). "Activity 3 makhrajQALBI": 5 sets of 6 letters and where each comes from,
+// Touch: Mystery Makhraj (Advanced). "Activity 3 makhrajQALBI": 4 sets of 6 letters (the fifth dropped at the committee's request) and where each comes from,
 // exactly as in the file. These are single letters, not Qur'an text.
 
 export const MAKHRAJ_PLACES = ['jauf', 'halq', 'lisan', 'syafatain', 'khaisyum'] as const
@@ -24,10 +24,6 @@ export const MAKHRAJ_SETS: MakhrajSet[] = [
   {
     letters: ['ن', 'م', 'ج', 'غ', 'ا', 'ت'],
     answer: { jauf: ['ا'], halq: ['غ'], lisan: ['ج', 'ت', 'ن'], syafatain: ['م'], khaisyum: ['م', 'ن'] },
-  },
-  {
-    letters: ['م', 'د', 'ص', 'ء', 'و', 'ف'],
-    answer: { jauf: ['و'], halq: ['ء'], lisan: ['ص', 'د'], syafatain: ['ف', 'و', 'م'], khaisyum: ['م'] },
   },
 ]
 

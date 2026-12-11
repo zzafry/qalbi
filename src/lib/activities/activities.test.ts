@@ -11,7 +11,7 @@ const DECKS = { reciter: RECITER_CARDS, hukumMad: HUKUM_MAD_CARDS, qalqalah: QAL
 describe('activity cards', () => {
   it('has every card of the committee files', () => {
     expect([RECITER_CARDS.length, HUKUM_MAD_CARDS.length, QALQALAH_CARDS.length, MAKHRAJ_SETS.length]).toEqual([
-      10, 15, 15, 5,
+      10, 15, 15, 4,
     ])
   })
 

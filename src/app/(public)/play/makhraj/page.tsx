@@ -12,6 +12,7 @@ export default function MakhrajPage() {
       level="advanced"
       title="activityTouch"
       hint="makhrajHint"
+      sets
       cards={(_, lang) =>
         MAKHRAJ_SETS.map((set) => ({
           front: (

@@ -18,11 +18,14 @@ export async function ActivityPage({
   title,
   hint,
   cards,
+  sets = false,
 }: {
   level: Level
   title: keyof Strings
   hint: keyof Strings
   cards: (t: Strings, lang: Lang) => Promise<Card[]> | Card[]
+  /** Number the cards as sets with a set picker in the corner. */
+  sets?: boolean
 }) {
   const { t, lang } = await getStrings()
   return (
@@ -40,6 +43,7 @@ export async function ActivityPage({
         <CardDeck
           cards={await cards(t, lang)}
           labels={{ showAnswer: t.showAnswer, hideAnswer: t.hideAnswer, next: t.nextCard, previous: t.previousCard }}
+          sets={sets ? { set: t.cardSet, choose: t.chooseSet } : undefined}
         />
       </main>
     </>

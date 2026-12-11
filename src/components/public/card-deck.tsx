@@ -6,10 +6,12 @@ import { AyahArea } from '@/components/public/ayah-area'
 
 type Card = { front: React.ReactNode; back: React.ReactNode }
 type Labels = { showAnswer: string; hideAnswer: string; next: string; previous: string }
+// When given, the cards are numbered sets and the top-right corner lets you jump straight to any set.
+type SetLabels = { set: string; choose: string }
 
 // One projected card at a time: the question, then the answer on "Show answer". Nothing is saved. A presentation
 // clicker sends PageDown/PageUp (or arrows), so the committee can run it from the back of the room.
-export function CardDeck({ cards, labels }: { cards: Card[]; labels: Labels }) {
+export function CardDeck({ cards, labels, sets }: { cards: Card[]; labels: Labels; sets?: SetLabels }) {
   const [index, setIndex] = useState(0)
   const [revealed, setRevealed] = useState(false)
 
@@ -20,6 +22,11 @@ export function CardDeck({ cards, labels }: { cards: Card[]; labels: Labels }) {
     },
     [cards.length],
   )
+
+  function jump(to: number) {
+    setIndex(to)
+    setRevealed(false)
+  }
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -39,9 +46,19 @@ export function CardDeck({ cards, labels }: { cards: Card[]; labels: Labels }) {
     <section className="deck stack" aria-roledescription="carousel">
       <AyahArea>
         <div className="deck-card stack" aria-live="polite">
-          <p className="deck-count">
-            {index + 1} / {cards.length}
-          </p>
+          {sets ? (
+            <div className="deck-sets" role="group" aria-label={sets.choose}>
+              {cards.map((_, i) => (
+                <button key={i} type="button" aria-pressed={i === index} onClick={() => jump(i)}>
+                  {sets.set} {i + 1}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="deck-count">
+              {index + 1} / {cards.length}
+            </p>
+          )}
           {card.front}
           {revealed && <div className="deck-answer stack-sm">{card.back}</div>}
         </div>
