@@ -1,22 +1,16 @@
-import { Mouse } from 'lucide-react'
-import { AppBar } from '@/components/public/app-bar'
-import { getStrings } from '@/lib/i18n'
+import { ActivityPage, ayahCards } from '@/components/public/activity-page'
+import { HUKUM_MAD_CARDS } from '@/lib/activities/hukum-mad'
 
-// SPEC U4 / Decision 7: the page only. The game is built once the games team confirms the rules (Open Question 3).
-export default async function BlindMousePage() {
-  const { t } = await getStrings()
+export const metadata = { title: 'Tajweed GO – Blind Mouse' }
+
+// Sight (Intermediate): the Hukum Mad cards the teams look for. The mouse game itself is played in the room.
+export default function BlindMousePage() {
   return (
-    <>
-      <AppBar />
-      <main className="page center stack projector">
-        <span className="badge level-intermediate">{t.blindMouseActivity}</span>
-        <div className="welcome-art" aria-hidden>
-          <Mouse size={64} />
-        </div>
-        <h1>{t.blindMouseTitle}</h1>
-        <p className="lead">{t.comingSoon}</p>
-        <p className="muted">{t.blindMouseHint}</p>
-      </main>
-    </>
+    <ActivityPage
+      level="intermediate"
+      title="activitySight"
+      hint="hukumMadHint"
+      cards={(_, lang) => ayahCards(HUKUM_MAD_CARDS, lang)}
+    />
   )
 }

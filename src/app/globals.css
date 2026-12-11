@@ -2224,3 +2224,198 @@ button.icon-only {
 .group-card-actions {
   justify-content: flex-end;
 }
+
+/* Home: "how to use" as three picture steps (learn → play → listen), each a link. */
+.how-steps {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  list-style: none;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-4) var(--space-2);
+  text-align: center;
+  color: var(--green-900);
+  text-decoration: none;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--level);
+  border-radius: var(--radius);
+}
+.step strong {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+}
+.step-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  color: var(--level);
+  background: var(--level-soft);
+  border-radius: 50%;
+}
+.step-number {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-weight: 800;
+  color: var(--white);
+  background: var(--level);
+  border: 3px solid var(--white);
+  border-radius: 50%;
+}
+@media (max-width: 419px) {
+  .step-art {
+    width: 64px;
+    height: 64px;
+  }
+  .step-art svg {
+    width: 34px;
+    height: 34px;
+  }
+  .step .small {
+    display: none;
+  }
+}
+
+/* Activities index: one row per activity, in the day's order. */
+.activity-list {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+.tile.wide-row {
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: start;
+}
+
+/* Activity card deck: one big projected card, the answer under it, controls below. */
+.deck-card {
+  padding: var(--space-5);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.deck-count {
+  margin: 0;
+  font-weight: 700;
+  color: var(--gold-700);
+  text-align: center;
+}
+.focus-word {
+  margin: 0;
+  font-size: clamp(2.5rem, 9vw, 5.5rem);
+  line-height: 1.8;
+  text-align: center;
+  color: var(--green-900);
+}
+.deck-ayah mark {
+  padding: 0 0.15em;
+  color: inherit;
+  background: var(--gold-100);
+  border-bottom: 3px solid var(--gold-500);
+  border-radius: 6px;
+}
+.ayah-play {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  font-weight: 700;
+  color: var(--green-900);
+  background: var(--green-100);
+  border: 1px solid var(--green-700);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ayah-play[data-playing] {
+  color: var(--white);
+  background: var(--green-700);
+}
+.deck-answer {
+  padding: var(--space-4);
+  background: var(--green-50);
+  border-left: 8px solid var(--green-700);
+  border-radius: var(--radius);
+}
+.deck-answer h2 {
+  margin: 0;
+  color: var(--green-700);
+}
+.deck-answer ul {
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+.deck-controls {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: var(--space-2);
+}
+.deck-controls .button {
+  justify-content: center;
+}
+
+/* Makhraj: six big letters, then the five places with their diagram. */
+.letter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .letter-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.letter-grid li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  color: var(--green-900);
+  background: var(--gold-100);
+  border: 2px solid var(--gold-500);
+  border-radius: var(--radius);
+}
+.makhraj-answer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+.makhraj-answer li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  text-align: center;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+}
+.makhraj-answer img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+}
+.makhraj-letters {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--green-700);
+}
