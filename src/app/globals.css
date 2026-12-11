@@ -3223,3 +3223,35 @@ button.icon-only {
   width: 100%;
   justify-content: center;
 }
+
+/* Facilitator group page: search the children by name. */
+.child-search {
+  position: sticky;
+  top: var(--space-2);
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  color: var(--green-700);
+  background: var(--white);
+  border: 2px solid var(--green-700);
+  border-radius: 999px;
+  box-shadow: var(--shadow-lg);
+}
+.child-search svg {
+  flex: none;
+}
+.child-search input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0;
+  box-shadow: none;
+  font-size: 1rem;
+  background: transparent;
+  border: 0;
+  outline: none;
+}

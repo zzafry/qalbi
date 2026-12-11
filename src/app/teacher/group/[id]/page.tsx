@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { ChevronRight, UserPlus } from 'lucide-react'
 import { AttendanceForm } from '@/components/staff/attendance-form'
 import { StaffNav } from '@/components/staff/staff-nav'
+import { ChildSearch } from '@/components/staff/child-search'
 import { StepChips } from '@/components/staff/step-chips'
 import { ActionForm } from '@/components/ui/action-form'
 import { SubmitButton } from '@/components/ui/submit-button'
@@ -50,28 +51,38 @@ export default async function GroupPage({ params }: PageProps<'/teacher/group/[i
         </ActionForm>
       </details>
       {group.children.length === 0 && <p className="muted">{t.noChildrenInGroup}</p>}
-      {group.children.map((child) => {
-        const present = child.progress.present
-        const status = present === null ? 'unmarked' : present ? 'present' : 'absent'
-        return (
-          <article key={child.id} className={`card child-card ${status}`}>
-            <Link className="child-card-head" href={`/teacher/child/${child.id}`}>
-              <span className="child-avatar" aria-hidden>
-                {child.name.trim().charAt(0).toUpperCase()}
-              </span>
-              <span className="child-card-name">
-                <strong>{child.name}</strong>
-                <span className={`attendance-status ${status}`}>
-                  {present === null ? t.notMarked : present ? t.present : t.absent}
-                </span>
-              </span>
-              <ChevronRight size={22} aria-hidden />
-            </Link>
-            <StepChips childId={child.id} progress={child.progress} t={t} />
-            <AttendanceForm childId={child.id} present={present} t={t} />
-          </article>
-        )
-      })}
+      {group.children.length > 0 && (
+        <ChildSearch
+          label={t.searchChild}
+          noMatch={t.noChildMatch}
+          items={group.children.map((child) => {
+            const present = child.progress.present
+            const status = present === null ? 'unmarked' : present ? 'present' : 'absent'
+            return {
+              id: child.id,
+              name: child.name,
+              card: (
+                <article className={`card child-card ${status}`}>
+                  <Link className="child-card-head" href={`/teacher/child/${child.id}`}>
+                    <span className="child-avatar" aria-hidden>
+                      {child.name.trim().charAt(0).toUpperCase()}
+                    </span>
+                    <span className="child-card-name">
+                      <strong>{child.name}</strong>
+                      <span className={`attendance-status ${status}`}>
+                        {present === null ? t.notMarked : present ? t.present : t.absent}
+                      </span>
+                    </span>
+                    <ChevronRight size={22} aria-hidden />
+                  </Link>
+                  <StepChips childId={child.id} progress={child.progress} t={t} />
+                  <AttendanceForm childId={child.id} present={present} t={t} />
+                </article>
+              ),
+            }
+          })}
+        />
+      )}
     </main>
   )
 }
