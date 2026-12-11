@@ -68,7 +68,12 @@ export default async function LogbookPage() {
           {(isAdmin || entry.teacherId === user.id) && (
             <ActionForm action={removeLogbookEntry}>
               <input type="hidden" name="id" value={entry.id} />
-              <ConfirmButton message={t.deleteEntryConfirm} confirmLabel={t.delete} cancelLabel={t.cancel}>
+              <ConfirmButton
+                className="danger-outline pill"
+                message={t.deleteEntryConfirm}
+                confirmLabel={t.delete}
+                cancelLabel={t.cancel}
+              >
                 {t.delete}
               </ConfirmButton>
             </ActionForm>

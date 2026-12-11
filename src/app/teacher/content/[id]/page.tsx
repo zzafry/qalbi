@@ -84,7 +84,12 @@ export default async function TopicEditPage({ params }: PageProps<'/teacher/cont
             <div className="row">
               <ActionForm action={removeTopicAudio}>
                 <input type="hidden" name="id" value={audio.id} />
-                <ConfirmButton message={t.deleteAudioConfirm} confirmLabel={t.delete} cancelLabel={t.cancel}>
+                <ConfirmButton
+                  className="danger-outline pill"
+                  message={t.deleteAudioConfirm}
+                  confirmLabel={t.delete}
+                  cancelLabel={t.cancel}
+                >
                   {t.delete}
                 </ConfirmButton>
               </ActionForm>
