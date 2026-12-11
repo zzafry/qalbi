@@ -1684,6 +1684,21 @@ button.danger-outline:hover,
   border-radius: 999px;
 }
 
+/* Teacher and admin guides: numbered step boxes. */
+.guide-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.guide-steps p {
+  margin: 0;
+}
+.guide-link {
+  justify-self: start;
+  font-weight: 700;
+  color: var(--green-700);
+}
+
 /* Teacher's 1-10 mastery slider on each activity. Faded until first dragged. */
 .mastery {
   display: grid;
