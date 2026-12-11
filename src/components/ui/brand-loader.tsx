@@ -1,10 +1,19 @@
 import { LOGO_PATHS, LOGO_VIEWBOX } from './logo-paths'
 
+type Props = { label?: string; overlay?: boolean }
+
 // Loading screen: the logo's outline draws itself, then fills with its colours, and loops while the page loads.
-// With reduced motion the logo just shows in full colour.
-export function BrandLoader({ label = 'Memuatkan…' }: { label?: string }) {
+// `overlay` covers the whole screen (e.g. while signing in) instead of filling the page. With reduced motion the logo
+// just shows in full colour.
+export function BrandLoader({ label = 'Memuatkan…', overlay = false }: Props) {
+  const Tag = overlay ? 'div' : 'main'
   return (
-    <main className="page brand-loader" aria-busy role="status" aria-label={label}>
+    <Tag
+      className={overlay ? 'brand-loader brand-loader-overlay' : 'page brand-loader'}
+      aria-busy
+      role="status"
+      aria-label={label}
+    >
       <svg viewBox={LOGO_VIEWBOX} aria-hidden>
         {LOGO_PATHS.map((path, i) => (
           <path
@@ -18,6 +27,6 @@ export function BrandLoader({ label = 'Memuatkan…' }: { label?: string }) {
           />
         ))}
       </svg>
-    </main>
+    </Tag>
   )
 }
