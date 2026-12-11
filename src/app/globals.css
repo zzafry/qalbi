@@ -2803,6 +2803,7 @@ button.icon-only {
 }
 .deck-choices.toned button {
   min-height: 6rem;
+  font-size: 1.8rem;
   padding: var(--space-3) var(--space-2);
   color: var(--white);
   text-align: center;

@@ -98,7 +98,8 @@ export function CardDeck({ cards, labels, sets }: { cards: Card[]; labels: Label
                   >
                     {state === 'right' && <Check aria-hidden />}
                     {state === 'wrong' && <X aria-hidden />}
-                    {choice.label}
+                    {/* Coloured boxes are plain colour (for real-life play); the name stays for screen readers. */}
+                    {choice.tone ? <span className="visually-hidden">{choice.label}</span> : choice.label}
                   </button>
                 )
               })}
