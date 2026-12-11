@@ -1820,6 +1820,32 @@ td .choice {
   color: var(--level);
   text-align: end;
 }
+/* Phones: the Arabic name drops under the title so the title keeps the width. */
+@media (max-width: 599px) {
+  .card.topic-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--space-3);
+    row-gap: 2px;
+  }
+  .topic-num {
+    grid-row: 1 / span 2;
+  }
+  .topic-card .grow,
+  .topic-ar {
+    grid-column: 2;
+  }
+  .topic-ar {
+    grid-row: 2;
+    max-width: none;
+    font-size: 1.1rem;
+    text-align: left;
+  }
+  .topic-card .chev {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+}
 @media (hover: hover) {
   a.card.topic-card:hover {
     border-color: var(--level);
