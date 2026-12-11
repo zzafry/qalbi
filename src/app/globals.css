@@ -3187,7 +3187,35 @@ button.icon-only {
   }
 }
 
-/* Random rounds: two buttons, Random and Show answer. */
-.deck-controls.rounds {
-  grid-template-columns: 1fr 1.4fr;
+/* Random rounds: the counter in the middle and a round Random button in the card's top-right corner. */
+.deck-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+}
+.deck-random {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  min-height: 0;
+  padding: 0;
+  color: var(--white);
+  background: var(--green-700);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+}
+.deck-random svg {
+  width: 26px;
+  height: 26px;
+}
+.deck-random:active {
+  transform: scale(0.94);
 }

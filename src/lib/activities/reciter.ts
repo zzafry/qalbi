@@ -1,11 +1,17 @@
 import type { AyahCard, Text } from './types'
 
-// Hearing: Listener and Reciter (Basic). "MODULE QALBI PHASE 1 Activity 1 (RECITER & LISTENER)": 10 ayat.
+// Hearing: Listener and Reciter (Basic). "MODULE QALBI PHASE 1 Activity 1 (RECITER & LISTENER)": 10 ayat. The reciter
+// reads the ayah from the laptop and taps the answer the listener (who can't see the screen) says.
 
 const IZHAR_HALQI: Text = { ms: 'Izhar Halqi', en: 'Izhar Halqi' }
 const IDGHAM_BILA: Text = { ms: 'Idgham Bila Ghunnah', en: 'Idgham Bila Ghunnah' }
 const IDGHAM_BI: Text = { ms: 'Idgham Bi Ghunnah', en: 'Idgham Bi Ghunnah' }
 const IKHFA: Text = { ms: 'Ikhfa’ Haqiqi', en: 'Ikhfa’ Haqiqi' }
+const IQLAB: Text = { ms: 'Iqlab', en: 'Iqlab' }
+const IZHAR_MUTLAQ: Text = { ms: 'Izhar Mutlaq', en: 'Izhar Mutlaq' }
+
+/** The six rules of nun sakinah and tanween: the pool the three answer choices come from. */
+export const RECITER_TYPES: Text[] = [IZHAR_HALQI, IDGHAM_BILA, IDGHAM_BI, IZHAR_MUTLAQ, IQLAB, IKHFA]
 
 const how = (ms: string, en: string): Text => ({ ms: `Cara bacaan: ${ms}`, en: `How to read: ${en}` })
 const why = (ms: string, en: string): Text => ({ ms: `Sebab: ${ms}`, en: `Why: ${en}` })
@@ -62,7 +68,7 @@ export const RECITER_CARDS: AyahCard[] = [
   {
     ref: '104:4',
     focus: 'لَيُنۢبَذَنَّ',
-    answer: { ms: 'Iqlab', en: 'Iqlab' },
+    answer: IQLAB,
     details: [
       why('nun sakinah (نْ) bertemu huruf ba (ب).', 'noon sakinah (نْ) meets ba (ب).'),
       how('bunyi nun ditukar kepada mim dengan dengung 2 harakat.', 'change the noon into a mim, ghunnah 2 counts.'),
@@ -101,7 +107,7 @@ export const RECITER_CARDS: AyahCard[] = [
   {
     ref: '61:4',
     focus: 'بُنْيَـٰنٌ',
-    answer: { ms: 'Izhar Mutlaq', en: 'Izhar Mutlaq' },
+    answer: IZHAR_MUTLAQ,
     details: [
       why('nun sakinah (نْ) bertemu huruf ya (ي) dalam satu perkataan.', 'noon sakinah (نْ) meets ya (ي) in one word.'),
       how('nun dibaca jelas tanpa dengung.', 'say the noon clearly, no ghunnah.'),
