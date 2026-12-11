@@ -21,6 +21,7 @@ export async function ActivityPage({
   cards,
   sets = false,
   shuffle = false,
+  rounds = false,
 }: {
   level: Level
   title: keyof Strings
@@ -30,6 +31,8 @@ export async function ActivityPage({
   sets?: boolean
   /** Show the cards in a random order on each visit. */
   shuffle?: boolean
+  /** One Random button: every card once per round, in a random order (see CardDeck). */
+  rounds?: boolean
 }) {
   const { t, lang } = await getStrings()
   return (
@@ -54,9 +57,12 @@ export async function ActivityPage({
             chooseAnswer: t.chooseAnswer,
             answerRight: t.answerRight,
             answerWrong: t.answerWrong,
+            random: t.randomCard,
+            question: t.questionWord,
           }}
           sets={sets ? { set: t.cardSet, choose: t.chooseSet } : undefined}
           shuffle={shuffle}
+          rounds={rounds}
         />
       </main>
     </>
