@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import { AyahArea } from '@/components/public/ayah-area'
 import { ayahRefsIn, withAyahText, type AyahLine } from '@/lib/ayah-text'
+import { withFigures } from '@/lib/figures'
 import { cleanNotes } from '@/lib/notes'
 import { parseRef } from '@/lib/quran'
 import { getAyahLines } from '@/server/quran-text'
@@ -9,7 +10,7 @@ import { getAyahLines } from '@/server/quran-text'
 // so only the editor's formatting survives. The notes show at once with a skeleton under each button, then the text
 // streams in. A button whose text can't be fetched just plays.
 export function Notes({ value }: { value: string }) {
-  const html = cleanNotes(value)
+  const html = withFigures(cleanNotes(value))
   const refs = ayahRefsIn(html)
   if (refs.length === 0) return <RichHtml html={html} />
   return (

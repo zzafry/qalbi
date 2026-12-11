@@ -3,7 +3,8 @@
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-export const looksLikeHtml = (s: string) => /<\/?(p|h2|h3|strong|em|mark|ul|ol|li|blockquote|br|button)\b/i.test(s)
+export const looksLikeHtml = (s: string) =>
+  /<\/?(p|h2|h3|strong|em|mark|ul|ol|li|blockquote|br|button|figure)\b/i.test(s)
 
 export function plainToHtml(text: string): string {
   if (!text.trim()) return ''

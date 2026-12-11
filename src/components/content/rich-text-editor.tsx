@@ -8,6 +8,7 @@ import { useState } from 'react'
 import { AyahPicker } from '@/components/content/ayah-picker'
 import { plainToHtml } from '@/lib/notes-format'
 import { Ayah } from '@/lib/tiptap-ayah'
+import { Figure } from '@/lib/tiptap-figure'
 
 type Props = { name: string; label: string; defaultValue: string; lang?: string; startSurah?: number }
 
@@ -23,6 +24,7 @@ export function RichTextEditor({ name, label, defaultValue, lang, startSurah = 1
       StarterKit.configure({ heading: { levels: [2, 3] }, code: false, codeBlock: false, link: false }),
       Highlight,
       Ayah,
+      Figure,
     ],
     content: html,
     editorProps: { attributes: { class: 'rich editor-surface', 'aria-label': label, ...(lang ? { lang } : {}) } },

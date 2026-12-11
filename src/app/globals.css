@@ -1497,6 +1497,31 @@ td .choice {
   color: var(--white);
   background: var(--green-700);
 }
+.rich figure.diagram {
+  margin: 0.75rem auto 1.25rem;
+  max-width: 40rem;
+}
+
+.rich figure.diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg, 12px);
+}
+
+/* In the editor a diagram is a placeholder line; the image shows on the public page. */
+.editor-surface figure[data-figure] {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed currentColor;
+  border-radius: 8px;
+  opacity: 0.7;
+}
+
+.editor-surface figure[data-figure]::before {
+  content: '🖼 Rajah: ' attr(data-figure);
+}
+
 .editor-surface button[data-ayah] {
   cursor: default;
 }
