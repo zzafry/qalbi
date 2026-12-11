@@ -8,6 +8,7 @@ import { groupLabel } from '@/lib/groups'
 import { listGroups } from '@/server/data/groups'
 import { listPassportsForPrint } from '@/server/data/passports'
 import { siteUrl } from '@/server/site-url'
+import { BackLink } from '@/components/ui/back-link'
 
 // SPEC A3: print every passport, one group's, or one child's (?group=<id> or ?child=<id>), one per A5 page.
 export default async function PassportsPage({ searchParams }: PageProps<'/admin/passports'>) {
@@ -27,6 +28,7 @@ export default async function PassportsPage({ searchParams }: PageProps<'/admin/
     <main className="page stack">
       <div className="no-print stack">
         <StaffNav t={t} isAdmin />
+        <BackLink href="/admin" label={t.committee} />
         <h1>{t.passports}</h1>
         <form className="row">
           <label className="grow">

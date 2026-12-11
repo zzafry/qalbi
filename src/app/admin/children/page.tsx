@@ -11,6 +11,7 @@ import { listChildren } from '@/server/data/children'
 import { groupLabel } from '@/lib/groups'
 import { listGroups } from '@/server/data/groups'
 import { addChild, moveChild, newPassportLink, removeChild } from '../actions'
+import { BackLink } from '@/components/ui/back-link'
 
 type Group = { id: number; name: string; facilitators: { name: string }[] }
 
@@ -34,6 +35,7 @@ export default async function ChildrenPage() {
   return (
     <main className="page stack">
       <StaffNav t={t} isAdmin />
+      <BackLink href="/admin" label={t.committee} />
       <div className="row between">
         <h1>{t.children}</h1>
         <span className="badge">

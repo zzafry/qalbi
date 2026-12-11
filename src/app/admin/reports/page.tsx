@@ -8,6 +8,7 @@ import type { Strings } from '@/lib/strings'
 import { listLogbook } from '@/server/data/logbook'
 import { getReportArchive } from '@/server/data/privacy'
 import { getReportChildren } from '@/server/data/reports'
+import { BackLink } from '@/components/ui/back-link'
 
 const pct = (share: number | null) => (share === null ? '–' : `${Math.round(share * 100)}%`)
 
@@ -36,6 +37,7 @@ export default async function ReportsPage() {
     <main className="page stack">
       <div className="no-print stack">
         <StaffNav t={t} isAdmin />
+        <BackLink href="/admin" label={t.committee} />
       </div>
       <h1>{t.reports}</h1>
       {archived && (

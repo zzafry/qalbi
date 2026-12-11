@@ -5,6 +5,7 @@ import { getStrings } from '@/lib/i18n'
 import type { Strings } from '@/lib/strings'
 import { listCriteria } from '@/server/data/checklist'
 import { addCriterion, editCriterion } from '../actions'
+import { BackLink } from '@/components/ui/back-link'
 
 type Values = { nameMs: string; nameEn: string; maxScore: number; position: number; active: boolean }
 
@@ -44,6 +45,7 @@ export default async function ChecklistPage() {
   return (
     <main className="page stack">
       <StaffNav t={t} isAdmin />
+      <BackLink href="/admin" label={t.committee} />
       <h1>{t.checklist}</h1>
       <p className="hint">{t.checklistHint}</p>
       {criteria.map((criterion) => (

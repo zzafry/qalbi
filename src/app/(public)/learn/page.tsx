@@ -4,6 +4,7 @@ import { AppBar } from '@/components/public/app-bar'
 import { getStrings } from '@/lib/i18n'
 import { LEVEL_LABELS, LEVELS } from '@/lib/progress'
 import { getPublicTopics } from '@/server/data/content'
+import { BackLink } from '@/components/ui/back-link'
 
 // SPEC U2: topics by level. Nothing is locked.
 export default async function LearnPage() {
@@ -15,6 +16,7 @@ export default async function LearnPage() {
     <>
       <AppBar />
       <main className="page stack">
+        <BackLink href="/" label={t.home} />
         <header className="learn-hero">
           <span className="learn-hero-ar" lang="ar" dir="rtl" aria-hidden="true">
             تَجْوِيد

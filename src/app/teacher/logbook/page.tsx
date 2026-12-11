@@ -8,6 +8,7 @@ import { hasRole } from '@/lib/roles'
 import { requireTeacher } from '@/server/auth-guard'
 import { listLogbook, listTopicTitles } from '@/server/data/logbook'
 import { addLogbookEntry, removeLogbookEntry } from '../actions'
+import { BackLink } from '@/components/ui/back-link'
 
 const SESSIONS = ['teaching1', 'teaching2', 'teaching3'] as const
 
@@ -20,6 +21,7 @@ export default async function LogbookPage() {
   return (
     <main className="page stack">
       <StaffNav t={t} isAdmin={isAdmin} />
+      <BackLink href="/teacher" label={t.myGroups} />
       <h1>{t.logbook}</h1>
       <p className="hint">{t.logbookHint}</p>
 
