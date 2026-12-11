@@ -1,4 +1,5 @@
-import { BookOpenText, Languages } from 'lucide-react'
+import { Languages } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { switchLanguage } from '@/app/actions'
 import { PrintButton } from '@/components/ui/print-button'
@@ -9,11 +10,18 @@ export async function AppBar() {
   const { t } = await getStrings()
   return (
     <header className="app-bar">
-      <Link href="/" className="brand">
-        <span className="brand-mark" aria-hidden>
-          <BookOpenText size={24} />
-        </span>
-        {t.appName}
+      <Link href="/" className="brand" aria-label={t.appName}>
+        <Image
+          className="brand-logo"
+          src="/brand-mark.svg"
+          alt=""
+          width={64}
+          height={36}
+          style={{ width: 'auto' }}
+          priority
+          unoptimized
+        />
+        <span className="brand-name">{t.appName}</span>
       </Link>
       <div className="app-bar-actions">
         <form action={switchLanguage}>
