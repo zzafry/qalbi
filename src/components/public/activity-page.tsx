@@ -1,0 +1,88 @@
+import Link from 'next/link'
+import { AppBar } from '@/components/public/app-bar'
+import { CardDeck } from '@/components/public/card-deck'
+import { highlightFocus } from '@/lib/activities/highlight'
+import type { AyahCard } from '@/lib/activities/types'
+import { getStrings } from '@/lib/i18n'
+import type { Level } from '@/lib/progress'
+import { LEVEL_LABELS } from '@/lib/progress'
+import { parseRef, refLabel } from '@/lib/quran'
+import type { Lang, Strings } from '@/lib/strings'
+import { getAyahLines } from '@/server/quran-text'
+
+type Card = { front: React.ReactNode; back: React.ReactNode }
+
+/** The frame shared by the four activity pages: back link, level badge, title, prompt and the card deck. */
+export async function ActivityPage({
+  level,
+  title,
+  hint,
+  cards,
+}: {
+  level: Level
+  title: keyof Strings
+  hint: keyof Strings
+  cards: (t: Strings, lang: Lang) => Promise<Card[]> | Card[]
+}) {
+  const { t, lang } = await getStrings()
+  return (
+    <>
+      <AppBar />
+      <main className="page stack projector">
+        <Link className="back no-print" href="/play">
+          ← {t.backToActivities}
+        </Link>
+        <div className="stack-sm">
+          <span className={`badge level-${level}`}>{t[LEVEL_LABELS[level]]}</span>
+          <h1>{t[title]}</h1>
+          <p className="lead">{t[hint]}</p>
+        </div>
+        <CardDeck
+          cards={await cards(t, lang)}
+          labels={{ showAnswer: t.showAnswer, hideAnswer: t.hideAnswer, next: t.nextCard, previous: t.previousCard }}
+        />
+      </main>
+    </>
+  )
+}
+
+/** Cards for an ayah deck: the ayah (from quran.com) with the focus marked and a ▶ button; the answer on the back. */
+export async function ayahCards(cards: AyahCard[], lang: Lang): Promise<Card[]> {
+  return Promise.all(
+    cards.map(async (card) => {
+      const ref = parseRef(card.ref)!
+      const line = (await getAyahLines(ref.surah, ref.ayah))?.[0]
+      return {
+        front: (
+          <div className="stack">
+            <p className="focus-word" dir="rtl" lang="ar">
+              {card.focus}
+            </p>
+            {line && (
+              <p
+                className="ayah-text deck-ayah"
+                lang="ar"
+                dangerouslySetInnerHTML={{ __html: highlightFocus(line.text, card.focus) }}
+              />
+            )}
+            <p className="center">
+              <button type="button" className="ayah-play" data-ayah={card.ref}>
+                ▶ {refLabel(ref.surah, ref.ayah)}
+              </button>
+            </p>
+          </div>
+        ),
+        back: (
+          <>
+            <h2>{card.answer[lang]}</h2>
+            <ul className="stack-sm">
+              {card.details.map((d) => (
+                <li key={d.ms}>{d[lang]}</li>
+              ))}
+            </ul>
+          </>
+        ),
+      }
+    }),
+  )
+}
