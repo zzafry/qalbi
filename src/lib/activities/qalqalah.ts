@@ -26,6 +26,9 @@ const akbar = (letter: string): Text[] => [
   },
 ]
 
+/** The three answers, in the order shown (green, blue, red). */
+export const QALQALAH_TYPES: Text[] = [SUGHRA, KUBRA, AKBAR]
+
 export const QALQALAH_CARDS: AyahCard[] = [
   { ref: '78:6', focus: 'نَجْعَلِ', answer: SUGHRA, details: sughra('ج') },
   { ref: '84:16', focus: 'بِٱلشَّفَقِ', answer: KUBRA, details: kubra('ق') },

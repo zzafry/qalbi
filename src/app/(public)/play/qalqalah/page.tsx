@@ -1,5 +1,5 @@
 import { ActivityPage, ayahCards } from '@/components/public/activity-page'
-import { QALQALAH_CARDS } from '@/lib/activities/qalqalah'
+import { QALQALAH_CARDS, QALQALAH_TYPES } from '@/lib/activities/qalqalah'
 
 export const metadata = { title: 'Scent to Sifat' }
 
@@ -10,7 +10,7 @@ export default function QalqalahPage() {
       level="advanced"
       title="activitySmell"
       hint="qalqalahHint"
-      cards={(_, lang) => ayahCards(QALQALAH_CARDS, lang)}
+      cards={(_, lang) => ayahCards(QALQALAH_CARDS, lang, QALQALAH_TYPES, ['green', 'blue', 'red'])}
     />
   )
 }

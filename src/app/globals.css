@@ -2765,9 +2765,10 @@ button.icon-only {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: var(--tap);
-  padding: var(--space-2) var(--space-4);
+  min-height: 4.5rem;
+  padding: var(--space-3) var(--space-4);
   font: inherit;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--green-900);
   background: var(--white);
@@ -2795,6 +2796,43 @@ button.icon-only {
   color: var(--danger);
   background: var(--danger-100);
   border-color: var(--danger);
+}
+/* Coloured answer boxes (qalqalah): always three across, one solid colour each. */
+.deck-choices.toned {
+  grid-template-columns: repeat(3, 1fr);
+}
+.deck-choices.toned button {
+  min-height: 6rem;
+  padding: var(--space-3) var(--space-2);
+  color: var(--white);
+  text-align: center;
+  flex-direction: column;
+}
+.deck-choices button[data-tone='green'] {
+  background: #15803d;
+  border-color: #15803d;
+}
+.deck-choices button[data-tone='blue'] {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+.deck-choices button[data-tone='red'] {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+.deck-choices.toned button:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.deck-choices.toned button:disabled {
+  opacity: 0.35;
+}
+.deck-choices.toned button[data-state] {
+  opacity: 1;
+  color: var(--white);
+}
+.deck-choices.toned button[data-state='right'] {
+  outline: 4px solid var(--gold-500);
+  outline-offset: 2px;
 }
 .deck-verdict {
   margin: 0;
