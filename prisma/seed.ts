@@ -3,14 +3,14 @@
 import { randomUUID } from 'node:crypto'
 import { hashPassword } from 'better-auth/crypto'
 import { config } from 'dotenv'
-import { PrismaPg } from '@prisma/adapter-pg'
+import { PrismaNeon } from '@prisma/adapter-neon'
 import { PrismaClient } from '../src/generated/prisma/client'
 import { MODULE_TOPICS } from './module-content'
 
 config({ path: '.env.local', quiet: true })
 const url = process.env.DATABASE_URL
 if (!url) throw new Error('DATABASE_URL is not set')
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) })
+const db = new PrismaClient({ adapter: new PrismaNeon({ connectionString: url }) })
 
 // Draft pre/post checklist until the Bureau of Teachers sends theirs (SPEC Open Question 5). Editable in the app.
 const CHECKLIST = [
