@@ -45,7 +45,7 @@ export default async function TopicPage({ params }: PageProps<'/learn/[id]'>) {
           </h1>
           {topic.surahRange && <p className="lead muted">{topic.surahRange}</p>}
         </div>
-        <Notes value={withoutArabicHeading(notes)} />
+        <Notes value={withoutArabicHeading(notes)} sliderLabels={{ previous: t.previousCard, next: t.nextCard }} />
         {topic.audio.length > 0 && (
           <section className="stack">
             <h2>{t.modelAudio}</h2>
