@@ -11,7 +11,7 @@ export default function ReciterPage() {
       level="basic"
       title="activityHearing"
       hint="reciterHint"
-      cards={(_, lang) => ayahCards(RECITER_CARDS, lang, RECITER_TYPES)}
+      cards={(_, lang) => ayahCards(RECITER_CARDS, lang, RECITER_TYPES, undefined, { fullAyahOnly: true })}
       rounds
     />
   )

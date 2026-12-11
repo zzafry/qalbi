@@ -73,12 +73,14 @@ export async function ActivityPage({
  * Cards for an ayah deck: the ayah (from quran.com) with the focus marked and a ▶ button; the answer on the back.
  * With `choicesFrom`, each card also gets three tap-to-answer options.
  * With `tones`, the options keep the pool's order and get one colour each (left to right).
+ * With `fullAyahOnly`, the card shows the full ayah, large, without the word on its own above it.
  */
 export async function ayahCards(
   cards: AyahCard[],
   lang: Lang,
   choicesFrom?: Text[],
   tones?: string[],
+  { fullAyahOnly = false }: { fullAyahOnly?: boolean } = {},
 ): Promise<Card[]> {
   return Promise.all(
     cards.map(async (card, i) => {
@@ -94,12 +96,15 @@ export async function ayahCards(
             : threeChoices(card.answer, choicesFrom, i).map((c) => ({ label: c.label[lang], correct: c.correct }))),
         front: (
           <div className="stack">
-            <p className="focus-word" dir="rtl" lang="ar">
-              {card.focus}
-            </p>
+            {/* The word on its own, unless the page shows the full ayah only (it still shows if the ayah can't load). */}
+            {(!fullAyahOnly || !line) && (
+              <p className="focus-word" dir="rtl" lang="ar">
+                {card.focus}
+              </p>
+            )}
             {line && (
               <p
-                className="ayah-text deck-ayah"
+                className={fullAyahOnly ? 'ayah-text deck-ayah big' : 'ayah-text deck-ayah'}
                 lang="ar"
                 dangerouslySetInnerHTML={{ __html: highlightFocus(line.text, card.focus) }}
               />
