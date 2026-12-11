@@ -3033,3 +3033,8 @@ button.icon-only {
   text-decoration-thickness: 3px;
   text-underline-offset: 0.45em;
 }
+
+/* Home: clear space between the banner, the "how it works" picture and the two big buttons. */
+.page.home {
+  gap: var(--space-7);
+}

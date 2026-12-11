@@ -10,7 +10,7 @@ export default async function Home() {
   return (
     <>
       <AppBar />
-      <main className="page stack projector">
+      <main className="page stack projector home">
         <div className="hero stack-sm">
           <h1>{t.appName}</h1>
           <p className="lead">{t.homeIntro}</p>
