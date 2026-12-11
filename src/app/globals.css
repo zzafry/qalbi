@@ -1920,11 +1920,6 @@ button.danger-outline:hover,
   display: grid;
   gap: var(--space-3);
 }
-@media (min-width: 720px) {
-  .learn-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 .card.topic-card {
   flex-direction: row;
   align-items: center;
@@ -2945,4 +2940,43 @@ button.icon-only {
 }
 .deck-verdict.wrong {
   color: var(--danger);
+}
+
+/* Topic page: previous / next topic, in teaching order, so a teacher can step through the lesson. */
+.topic-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.topic-nav a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 64px;
+  padding: var(--space-3) var(--space-4);
+  color: var(--green-900);
+  text-decoration: none;
+  background: var(--white);
+  border: 2px solid var(--green-700);
+  border-radius: var(--radius);
+}
+.topic-nav a.next {
+  grid-column: 2;
+  justify-content: flex-end;
+  text-align: end;
+  color: var(--white);
+  background: var(--green-700);
+}
+.topic-nav a span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.topic-nav small {
+  font-weight: 600;
+  opacity: 0.85;
+}
+.topic-nav strong {
+  overflow-wrap: anywhere;
 }

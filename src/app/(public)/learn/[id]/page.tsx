@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
@@ -10,14 +11,18 @@ import { getStrings } from '@/lib/i18n'
 import { LEVEL_LABELS } from '@/lib/progress'
 import { notesAreEmpty } from '@/lib/notes'
 import { idSchema } from '@/lib/validation/children'
-import { getPublicTopic } from '@/server/data/content'
+import { getPublicTopic, getPublicTopics } from '@/server/data/content'
 
 // One topic, sized for projecting during a teaching session. English notes fall back to Malay.
 export default async function TopicPage({ params }: PageProps<'/learn/[id]'>) {
   const id = idSchema.safeParse((await params).id)
   if (!id.success) notFound()
-  const [topic, { t, lang }] = await Promise.all([getPublicTopic(id.data), getStrings()])
+  const [topic, topics, { t, lang }] = await Promise.all([getPublicTopic(id.data), getPublicTopics(), getStrings()])
   if (!topic) notFound()
+  // Previous and next in teaching order (level, then position), across levels.
+  const at = topics.findIndex((x) => x.id === topic.id)
+  const [previous, next] = [topics[at - 1], topics[at + 1]]
+  const title = (x: { titleMs: string; titleEn: string }) => (lang === 'en' ? x.titleEn : x.titleMs)
   const notes = lang === 'en' && !notesAreEmpty(topic.notesEn) ? topic.notesEn : topic.notesMs
   return (
     <>
@@ -48,6 +53,26 @@ export default async function TopicPage({ params }: PageProps<'/learn/[id]'>) {
             ))}
           </section>
         )}
+        <nav className="topic-nav no-print" aria-label={t.learn}>
+          {previous && (
+            <Link href={`/learn/${previous.id}`} rel="prev">
+              <ChevronLeft aria-hidden />
+              <span>
+                <small>{t.previousCard}</small>
+                <strong>{title(previous)}</strong>
+              </span>
+            </Link>
+          )}
+          {next && (
+            <Link className="next" href={`/learn/${next.id}`} rel="next">
+              <span>
+                <small>{t.nextCard}</small>
+                <strong>{title(next)}</strong>
+              </span>
+              <ChevronRight aria-hidden />
+            </Link>
+          )}
+        </nav>
       </main>
     </>
   )
