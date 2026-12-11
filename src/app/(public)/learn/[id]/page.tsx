@@ -9,7 +9,7 @@ import { Notes } from '@/components/public/notes'
 import { SURAH_PREVIEW } from '@/lib/ayah-text'
 import { getStrings } from '@/lib/i18n'
 import { LEVEL_LABELS } from '@/lib/progress'
-import { notesAreEmpty } from '@/lib/notes'
+import { arabicHeading, notesAreEmpty, withoutArabicHeading } from '@/lib/notes'
 import { idSchema } from '@/lib/validation/children'
 import { getPublicTopic, getPublicTopics } from '@/server/data/content'
 
@@ -24,6 +24,8 @@ export default async function TopicPage({ params }: PageProps<'/learn/[id]'>) {
   const [previous, next] = [topics[at - 1], topics[at + 1]]
   const title = (x: { titleMs: string; titleEn: string }) => (lang === 'en' ? x.titleEn : x.titleMs)
   const notes = lang === 'en' && !notesAreEmpty(topic.notesEn) ? topic.notesEn : topic.notesMs
+  // The hukum's Arabic name sits next to the title, so the notes don't repeat it.
+  const nameAr = arabicHeading(notes)
   return (
     <>
       <AppBar />
@@ -33,10 +35,17 @@ export default async function TopicPage({ params }: PageProps<'/learn/[id]'>) {
         </Link>
         <div className="stack-sm">
           <span className={`badge level-${topic.level}`}>{t[LEVEL_LABELS[topic.level]]}</span>
-          <h1>{lang === 'en' ? topic.titleEn : topic.titleMs}</h1>
+          <h1 className="topic-title">
+            <span>{lang === 'en' ? topic.titleEn : topic.titleMs}</span>
+            {nameAr && (
+              <span className="topic-title-ar" lang="ar" dir="rtl">
+                {nameAr}
+              </span>
+            )}
+          </h1>
           {topic.surahRange && <p className="lead muted">{topic.surahRange}</p>}
         </div>
-        <Notes value={notes} />
+        <Notes value={withoutArabicHeading(notes)} />
         {topic.audio.length > 0 && (
           <section className="stack">
             <h2>{t.modelAudio}</h2>

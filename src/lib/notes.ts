@@ -58,3 +58,15 @@ export function arabicHeading(html: string): string | null {
   }
   return null
 }
+
+/** The notes without the heading that arabicHeading() found, for a page that shows that name next to its title. */
+export function withoutArabicHeading(html: string): string {
+  const name = arabicHeading(html)
+  if (!name) return html
+  for (const m of html.matchAll(/<h[23][^>]*>(.*?)<\/h[23]>/g)) {
+    if (sanitizeHtml(m[1], { allowedTags: [], allowedAttributes: {} }).trim() === name) {
+      return html.slice(0, m.index) + html.slice(m.index + m[0].length)
+    }
+  }
+  return html
+}

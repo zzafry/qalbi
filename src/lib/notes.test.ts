@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('server-only', () => ({}))
-const { arabicHeading, cleanNotes, notesAreEmpty } = await import('@/lib/notes')
+const { arabicHeading, cleanNotes, notesAreEmpty, withoutArabicHeading } = await import('@/lib/notes')
 const { plainToHtml } = await import('@/lib/notes-format')
 
 describe('topic notes', () => {
@@ -42,5 +42,10 @@ describe('topic notes', () => {
     expect(arabicHeading('<h2>Mad Asli</h2><h3>إِظْهَارٌ</h3><h2>قَلْقَلَة</h2>')).toBe('إِظْهَارٌ')
     expect(arabicHeading('<h2>Intro</h2><p>نْ</p>')).toBeNull()
     expect(arabicHeading('<h3>Huruf alif (ا) sukun</h3>')).toBeNull()
+  })
+
+  it('drops only that Arabic name heading when the page shows it by the title', () => {
+    expect(withoutArabicHeading('<h2>إِظْهَارٌ</h2><p>Maksud</p><h2>قَلْقَلَة</h2>')).toBe('<p>Maksud</p><h2>قَلْقَلَة</h2>')
+    expect(withoutArabicHeading('<h2>Intro</h2><p>x</p>')).toBe('<h2>Intro</h2><p>x</p>')
   })
 })
