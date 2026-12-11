@@ -3038,3 +3038,92 @@ button.icon-only {
 .page.home {
   gap: var(--space-7);
 }
+
+/* Topic examples as a slider: one big example at a time, ‹ › on its sides, a dot per example under it. */
+.example-slider {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-2);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.example-slider > ul {
+  margin: 0;
+  padding: 0;
+}
+.rich:not(.editor-surface) .example-slider li.example,
+.rich:not(.editor-surface) .example-slider li.example + li.example {
+  padding: var(--space-4) 0;
+  border-top: 0;
+}
+.rich .example-slider li.example[data-hidden] {
+  display: none;
+}
+.slider-arrow {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0 0 6px;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--white);
+  background: var(--green-700);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.slider-arrow:disabled {
+  color: var(--line);
+  background: var(--green-50);
+  cursor: default;
+}
+.slider-dots {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+/* A 44px tap area around a small dot. */
+.slider-dots button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.slider-dots button::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: var(--line);
+  border-radius: 999px;
+}
+.slider-dots button[aria-current]::before {
+  width: 32px;
+  background: var(--gold-500);
+}
+@media (max-width: 599px) {
+  .slider-arrow {
+    width: 44px;
+    height: 44px;
+    font-size: 2rem;
+  }
+}
+@media print {
+  .rich .example-slider li.example[data-hidden] {
+    display: flex;
+  }
+  .slider-arrow,
+  .slider-dots {
+    display: none;
+  }
+}
