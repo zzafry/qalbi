@@ -73,14 +73,12 @@ export async function ActivityPage({
  * Cards for an ayah deck: the ayah (from quran.com) with the focus marked and a ▶ button; the answer on the back.
  * With `choicesFrom`, each card also gets three tap-to-answer options.
  * With `tones`, the options keep the pool's order and get one colour each (left to right).
- * With `audio: false`, the reference shows as plain text, with no ▶ button.
  */
 export async function ayahCards(
   cards: AyahCard[],
   lang: Lang,
   choicesFrom?: Text[],
   tones?: string[],
-  { audio = true }: { audio?: boolean } = {},
 ): Promise<Card[]> {
   return Promise.all(
     cards.map(async (card, i) => {
@@ -107,13 +105,9 @@ export async function ayahCards(
               />
             )}
             <p className="center">
-              {audio ? (
-                <button type="button" className="ayah-play" data-ayah={card.ref}>
-                  ▶ {refLabel(ref.surah, ref.ayah)}
-                </button>
-              ) : (
-                <span className="muted">{refLabel(ref.surah, ref.ayah)}</span>
-              )}
+              <button type="button" className="ayah-play" data-ayah={card.ref}>
+                ▶ {refLabel(ref.surah, ref.ayah)}
+              </button>
             </p>
           </div>
         ),
