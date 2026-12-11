@@ -27,7 +27,11 @@ describe('activity cards', () => {
   })
 
   it('has every Dengar answer among its six choices', () => {
-    for (const card of RECITER_CARDS) expect(RECITER_TYPES.map((t) => t.ms), card.ref).toContain(card.answer.ms)
+    for (const card of RECITER_CARDS)
+      expect(
+        RECITER_TYPES.map((t) => t.ms),
+        card.ref,
+      ).toContain(card.answer.ms)
   })
 
   it('gives every makhraj set 6 letters, each placed at least once', () => {
