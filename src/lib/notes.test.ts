@@ -28,6 +28,11 @@ describe('topic notes', () => {
     expect(cleanNotes(dirty)).toBe('<p>Hilink</p>')
   })
 
+  it('keeps a known diagram marker and drops an unknown or tampered one', () => {
+    expect(cleanNotes('<figure data-figure="jauf"></figure>')).toBe('<figure data-figure="jauf"></figure>')
+    expect(cleanNotes('<figure data-figure="evil" onclick="x"><img src="https://evil"></figure>')).toBe('')
+  })
+
   it('treats an editor with no text as empty', () => {
     expect(notesAreEmpty('<p></p>')).toBe(true)
     expect(notesAreEmpty('<p>ا</p>')).toBe(false)

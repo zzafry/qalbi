@@ -6,6 +6,7 @@
 // - Ikhfa' Haqiqi: the module says 15 letters but lists 13; ط and ظ are added.
 // - Idgham Bi Ghunnah: the module writes "مَن مَّقَامِ"; the ayah (al-Baqarah 2:125) reads "مِن مَّقَامِ".
 // - Mad Lin: the huruf lin wording comes from the ENG module.
+import { figureMarker } from '../src/lib/figures'
 import { refLabel } from '../src/lib/quran'
 
 type Level = 'basic' | 'intermediate' | 'advanced'
@@ -537,6 +538,7 @@ export const MODULE_TOPICS: ModuleTopic[] = [
       '<h3>1. Al-Jauf (الْجَوْف)</h3>' +
       p('Maksud', 'rongga mulut.') +
       '<p>Dari rongga kerongkong hingga rongga mulut, keluar daripadanya huruf mad: alif (ا), wau (و), ya (ي).</p>' +
+      figureMarker('jauf') +
       '<h3>2. Al-Halq (الْحَلْق)</h3>' +
       p('Maksud', 'kerongkong.') +
       '<ul>' +
@@ -544,9 +546,11 @@ export const MODULE_TOPICS: ModuleTopic[] = [
       '<li><strong>Tengah kerongkong:</strong> ‘ain (ع) dan ha (ح)</li>' +
       '<li><strong>Hujung kerongkong</strong> (sebelah atas, dekat anak lidah): ghain (غ) dan kha’ (خ)</li>' +
       '</ul>' +
+      figureMarker('halq') +
       '<h3>3. Al-Lisan (اللِّسَان)</h3>' +
       p('Maksud', 'lidah.') +
       p('18 huruf', 'ق ك ج ش ي ض ل ن ر ط د ت ص ز س ظ ذ ث') +
+      figureMarker('lisan') +
       '<h3>4. Asy-Syafatain (الشَّفَتَان)</h3>' +
       p('Maksud', 'bibir.') +
       p('4 huruf', 'ف و م ب') +
@@ -554,15 +558,18 @@ export const MODULE_TOPICS: ModuleTopic[] = [
       '<li>Bibir bawah ditekan ke gigi kapak atas: ف</li>' +
       '<li>Bibir bawah dan atas rapat: ب م و</li>' +
       '</ul>' +
+      figureMarker('syafatain') +
       '<h3>5. Al-Khaisyum (الْخَيْشُوم)</h3>' +
       p('Maksud', 'rongga hidung.') +
-      '<p>Hanya huruf mim (م) dan nun (ن) yang bersifat dengung.</p>',
+      '<p>Hanya huruf mim (م) dan nun (ن) yang bersifat dengung.</p>' +
+      figureMarker('khaisyum'),
     notesEn:
       '<h2>مَخَارِجُ الْحُرُوفِ</h2>' +
       p('Meaning', 'the articulation points of the Arabic letters.') +
       '<h3>1. Al-Jawf (الْجَوْف)</h3>' +
       p('Meaning', 'the empty space of the mouth and throat.') +
       '<p>The three mad letters come from here: Alif (ا), Wau (و), Ya’ (ي).</p>' +
+      figureMarker('jauf') +
       '<h3>2. Al-Halq (الْحَلْق)</h3>' +
       p('Meaning', 'the throat.') +
       '<ul>' +
@@ -570,9 +577,11 @@ export const MODULE_TOPICS: ModuleTopic[] = [
       '<li><strong>Middle of the throat:</strong> ‘Ain (ع) and Ha (ح)</li>' +
       '<li><strong>Upper part of the throat</strong>, near the tongue: Ghain (غ) and Kha’ (خ)</li>' +
       '</ul>' +
+      figureMarker('halq') +
       '<h3>3. Al-Lisan (اللِّسَان)</h3>' +
       p('Meaning', 'the tongue.') +
       p('18 letters', 'ق ك ج ش ي ض ل ن ر ط د ت ص ز س ظ ذ ث') +
+      figureMarker('lisan') +
       '<h3>4. Ash-Shafatain (الشَّفَتَان)</h3>' +
       p('Meaning', 'the two lips.') +
       p('4 letters', 'ف و م ب') +
@@ -580,8 +589,10 @@ export const MODULE_TOPICS: ModuleTopic[] = [
       '<li>Lower lip touches the upper front teeth: ف</li>' +
       '<li>Both lips come together or close: ب م و</li>' +
       '</ul>' +
+      figureMarker('syafatain') +
       '<h3>5. Al-Khaishum (الْخَيْشُوم)</h3>' +
       p('Meaning', 'the nasal cavity.') +
-      '<p>Only Noon (ن) and Mim (م) carry nasalisation (ghunnah).</p>',
+      '<p>Only Noon (ن) and Mim (م) carry nasalisation (ghunnah).</p>' +
+      figureMarker('khaisyum'),
   },
 ]
