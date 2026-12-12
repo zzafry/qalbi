@@ -1,10 +1,17 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 // Drag 1-10 to rate mastery. Until the teacher drags it, nothing is sent, so an untouched slider never saves a made-up 5.
+// It saves itself a moment after the teacher stops dragging, so they don't have to press Save.
 export function MasterySlider({ saved, label, notRated }: { saved: number | null; label: string; notRated: string }) {
   const [value, setValue] = useState<number | null>(saved)
+  const input = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    if (value === null || value === saved) return
+    const timer = setTimeout(() => input.current?.form?.requestSubmit(), 600)
+    return () => clearTimeout(timer)
+  }, [value, saved])
   return (
     <label className="mastery">
       <span className="mastery-head">
@@ -12,6 +19,7 @@ export function MasterySlider({ saved, label, notRated }: { saved: number | null
         <output>{value ?? notRated}</output>
       </span>
       <input
+        ref={input}
         type="range"
         min={1}
         max={10}
