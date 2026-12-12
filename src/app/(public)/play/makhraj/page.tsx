@@ -1,43 +1,50 @@
-import Image from 'next/image'
-import { ActivityPage } from '@/components/public/activity-page'
+import Link from 'next/link'
+import { AppBar } from '@/components/public/app-bar'
+import { MakhrajGame } from '@/components/public/makhraj-game'
 import { MAKHRAJ_PLACES, MAKHRAJ_SETS, PLACE_LABELS } from '@/lib/activities/makhraj'
 import { FIGURES } from '@/lib/figures'
+import { getStrings } from '@/lib/i18n'
+import { LEVEL_LABELS } from '@/lib/progress'
 
 export const metadata = { title: 'Mystery Makhraj' }
 
-// Touch (Advanced): six letters per card; the answer sorts them into the five places, each with the module's diagram.
-export default function MakhrajPage() {
+// Touch (Advanced): touch a letter card in the room, tap that letter, then tap where it comes from (each place with
+// the module's diagram).
+export default async function MakhrajPage() {
+  const { t, lang } = await getStrings()
   return (
-    <ActivityPage
-      level="advanced"
-      title="activityTouch"
-      hint="makhrajHint"
-      sets
-      cards={(_, lang) =>
-        MAKHRAJ_SETS.map((set) => ({
-          front: (
-            <ul className="letter-grid" dir="rtl" lang="ar">
-              {set.letters.map((l, i) => (
-                <li key={i}>{l}</li>
-              ))}
-            </ul>
-          ),
-          back: (
-            <ul className="makhraj-answer">
-              {MAKHRAJ_PLACES.map((place) => (
-                <li key={place}>
-                  <Image src={FIGURES[place].src} alt="" width={FIGURES[place].width} height={FIGURES[place].height} />
-                  <strong>{PLACE_LABELS[place].name}</strong>
-                  <span className="muted small">{PLACE_LABELS[place][lang]}</span>
-                  <span className="makhraj-letters" dir="rtl" lang="ar">
-                    {set.answer[place].join(' ')}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ),
-        }))
-      }
-    />
+    <>
+      <AppBar />
+      <main className="page stack projector">
+        <Link className="back no-print" href="/play">
+          ← {t.backToActivities}
+        </Link>
+        <div className="stack-sm">
+          <span className="badge level-advanced">{t[LEVEL_LABELS.advanced]}</span>
+          <h1>{t.activityTouch}</h1>
+          <p className="lead">{t.makhrajHint}</p>
+        </div>
+        <MakhrajGame
+          sets={MAKHRAJ_SETS}
+          places={MAKHRAJ_PLACES.map((key) => ({
+            key,
+            name: PLACE_LABELS[key].name,
+            meaning: PLACE_LABELS[key][lang],
+            ...FIGURES[key],
+          }))}
+          labels={{
+            set: t.cardSet,
+            chooseSet: t.chooseSet,
+            pickLetter: t.makhrajPickLetter,
+            pickPlace: t.makhrajPickPlace,
+            right: t.answerRight,
+            wrong: t.answerWrong,
+            nextLetter: t.nextLetter,
+            otherLetter: t.otherLetter,
+            setDone: t.makhrajSetDone,
+          }}
+        />
+      </main>
+    </>
   )
 }
