@@ -6,8 +6,8 @@ export type MakhrajPlace = (typeof MAKHRAJ_PLACES)[number]
 
 export type MakhrajSet = { letters: string[]; answer: Record<MakhrajPlace, string[]> }
 
-// TODO(content): some letters sit in two places (ن in Lisan and Khaisyum, و in Jauf and Syafatain, ي in Jauf and
-// Lisan), as in the file. Ask the ustaz whether both count.
+// Some letters sit in two places (ن in Lisan and Khaisyum, و in Jauf and Syafatain, ي in Jauf and Lisan), as in the
+// file. The touch letters have no baris, so either place counts as right (Iman, 12 Dec).
 export const MAKHRAJ_SETS: MakhrajSet[] = [
   {
     letters: ['ف', 'ن', 'ع', 'ق', 'ا', 'م'],
@@ -33,4 +33,9 @@ export const PLACE_LABELS: Record<MakhrajPlace, { name: string; ms: string; en: 
   lisan: { name: 'Al-Lisan', ms: 'lidah', en: 'tongue' },
   syafatain: { name: 'Asy-Syafatain', ms: 'bibir', en: 'lips' },
   khaisyum: { name: 'Al-Khaisyum', ms: 'rongga hidung', en: 'nasal cavity' },
+}
+
+/** Every place the file gives for `letter` in this set: one, or two for a letter like ن. */
+export function placesOf(set: MakhrajSet, letter: string): MakhrajPlace[] {
+  return MAKHRAJ_PLACES.filter((place) => set.answer[place].includes(letter))
 }

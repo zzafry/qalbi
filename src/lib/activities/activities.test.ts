@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { HUKUM_MAD_CARDS } from './hukum-mad'
-import { MAKHRAJ_PLACES, MAKHRAJ_SETS } from './makhraj'
+import { MAKHRAJ_PLACES, MAKHRAJ_SETS, placesOf } from './makhraj'
 import { QALQALAH_CARDS } from './qalqalah'
 import { RECITER_CARDS, RECITER_TYPES } from './reciter'
 import { parseRef } from '@/lib/quran'
@@ -32,6 +32,11 @@ describe('activity cards', () => {
         RECITER_TYPES.map((t) => t.ms),
         card.ref,
       ).toContain(card.answer.ms)
+  })
+
+  it('gives each makhraj letter its places, two for letters like ن', () => {
+    expect(placesOf(MAKHRAJ_SETS[0], 'ن')).toEqual(['lisan', 'khaisyum'])
+    expect(placesOf(MAKHRAJ_SETS[0], 'ع')).toEqual(['halq'])
   })
 
   it('gives every makhraj set 6 letters, each placed at least once', () => {
